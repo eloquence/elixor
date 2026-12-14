@@ -17,13 +17,18 @@ var ECA = {};
   $('#fps').val(fps);
   updateLink();
   updateMultiverse();
-  if (showECA)
-    updateECA();
+
+  function validSize(size) {
+    // Each frame visits size squared cells per universe.
+    return Number.isInteger(size) && size > 0 && size <= 4096;
+  }
+
+  function resetECA() {
+    ECA.data = new Array(ECA.size).fill(0);
+    ECA.data[0] = 1;
+  }
 
   function makeUniverseGrid() {
-    if (settings.size === undefined && Array.isArray(settings.data))
-      settings.size = settings.data.length;
-
     var uc = 0;
 
     ['1l', '1r', '2l', '2r'].forEach(function(variant) {
@@ -35,7 +40,7 @@ var ECA = {};
       if (settings[variant]) {
         var universe = {};
         universe.size = settings.size;
-        universe.data = settings.data;
+        universe.data = settings.data ? settings.data.slice() : new Array(settings.size).fill(undefined);
         uc++;
         setVariant(universe, variant);
         if (!godmode)
@@ -44,10 +49,9 @@ var ECA = {};
       }
     });
 
-    if(!godmode && showECA) {
+    if (!godmode && showECA) {
       ECA.size = settings.size;
-      ECA.data = new Array(settings.size);
-      ECA.data[0]=1;
+      resetECA();
       $('#universes').append('<div class="container"><canvas id="ECA" width="' + settings.size + '" height="' + settings.size + '"></canvas><br></div>');
     }
   }
@@ -83,6 +87,10 @@ var ECA = {};
         uri.addQueryParam(variant, null);
     });
     uri.addQueryParam('size', settings.size);
+    if (settings.data)
+      uri.addQueryParam('data', settings.data.join(''));
+    if (showECA)
+      uri.addQueryParam('ECA', settings.rule);
     $('#universeLabel').wrap('<a href="' + uri.toString() + '" id="universeLink">');
   }
 
@@ -103,8 +111,14 @@ var ECA = {};
     });
 
     $('#current').blur(function() {
-      settings.size = Number($(this).val());
-      settings.data = undefined;
+      var size = Number($(this).val());
+      if (!validSize(size)) {
+        $(this).val(settings.size);
+        return;
+      }
+      if (size !== settings.size)
+        settings.data = undefined;
+      settings.size = size;
       if (!godmode) {
         cleanUp();
         updateLink();
@@ -125,7 +139,10 @@ var ECA = {};
     });
 
     $('#fps').blur(function() {
-      fps = Number($(this).val());
+      var value = Number($(this).val());
+      if (Number.isInteger(value) && value >= 1 && value <= 60)
+        fps = value;
+      $(this).val(fps);
     });
 
     $('#slower').click(function() {
@@ -156,7 +173,7 @@ var ECA = {};
         });
 
       });
-      if (showECA && ECA.data.length) {
+      if (showECA && !godmode) {
         ECA.data.forEach(function(ele, ind, arr) {
           arr[ind] = Math.round(Math.random());
         });
@@ -167,6 +184,8 @@ var ECA = {};
       multiverse.forEach(function(universe) {
         universe.data.fill(1);
       });
+      if (showECA && !godmode)
+        resetECA();
     });
 
     $('#godmode').click(function() {
@@ -190,20 +209,20 @@ var ECA = {};
 
     var queryData = uri.getQueryParamValue('data');
     var querySize = Number(uri.getQueryParamValue('size'));
-    if (queryData !== undefined && queryData.match(/[^0-1]/g) === null) {
+    if (queryData && validSize(queryData.length) && /^[01]+$/.test(queryData)) {
       rv.size = queryData.length;
-      rv.data = queryData.split('');
-    } else if (querySize > 0) {
+      rv.data = queryData.split('').map(Number);
+    } else if (validSize(querySize)) {
       rv.size = querySize;
     } else {
       rv.size = defaultSize;
     }
 
     var queryECA = uri.getQueryParamValue('ECA');
-    if (Number(queryECA) >= 0 && Number(queryECA) <= 255) {
+    if (/^\d+$/.test(queryECA) && Number(queryECA) <= 255) {
       showECA = true;
-      ECA.size = rv.size;
-      var rule = Number(queryECA).toString(2).split('').map(function(ele) { return Number(ele); } );
+      rv.rule = Number(queryECA);
+      var rule = rv.rule.toString(2).split('').map(function(ele) { return Number(ele); } );
       while (rule.length < 8)
         rule.unshift(0);
       ECA.rule = rule;
@@ -247,9 +266,6 @@ var ECA = {};
     }
 
     $('#universes').append('<div class="container' + linebreak + '" id="container' + index + '"' + title + '><canvas id="universe' + index + '" width="' + size + '" height="' + size + '"></canvas><br></div>');
-    if (universe.data === undefined) {
-      universe.data = [];
-    }
     multiverse.push(universe);
   }
 
@@ -259,10 +275,6 @@ var ECA = {};
   }
 
   function updateECA() {
-    setTimeout(function() {
-      requestAnimationFrame(updateECA);
-    }, 1000 / fps);
-    if (paused) return;
     var ctx = $('#ECA')[0].getContext('2d');
     ctx.clearRect(0, 0, ECA.size, ECA.size);
     var y = 0;
@@ -311,14 +323,17 @@ var ECA = {};
     if (paused)
       return;
 
-    multiverse.forEach(function(universe, index) {
+    if (showECA && !godmode)
+      updateECA();
+
+    multiverse.forEach(function(universe) {
 
       var ctx = $('#universe' + universe.index)[0].getContext('2d');
       ctx.clearRect(0, 0, universe.size, universe.size);
       var y = 0;
 
       for (var i = 0; i < universe.size; i++) {
-        var j = universe.moveLeft ? universe.size : 0;
+        var j = universe.moveLeft ? universe.size - 1 : 0;
         var breakCondition = universe.moveLeft ? -1 : universe.size;
         while (1) {
           var val;
