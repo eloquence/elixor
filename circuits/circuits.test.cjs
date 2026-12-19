@@ -1,0 +1,72 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const { survey, stream, inside, information } = require('./model');
+test('the interior reproduces every independent seed', () => {
+  for (let i = 0; i < 249; i++) {
+    const row = Array.from({ length: 249 }, (_, j) => Number(j === i));
+    const h = stream(inside(row), 499);
+    assert(row.every((v, k) => (h[k] ^ h[k + 250]) === v));
+  }
+});
+for (const [t, length, count, wound] of [
+  [0n, 85818, 16439, 3],
+  [64n * 62001n, 74370, 17689, 2],
+  [10n ** 70n, 86430, 22419, 0],
+]) {
+  test('complete circuits and path information at bit ' + t, () => {
+    const s = survey(t, 0);
+    assert.equal(s.loops[0].count, length);
+    assert.equal(s.loops.length, count);
+    assert.equal(s.loops.filter((l) => l.wind).length, wound);
+    const paths = [s.loops[0], s.loops.at(-1)];
+    for (const loop of paths) {
+      const path = s.lift(loop);
+      const multiplicity = new Map(),
+        vertices = new Set();
+      let min = Infinity,
+        max = 0;
+      for (let i = 0; i < path.length - 1; i++) {
+        const { node, k, x, y } = path[i],
+          j = node >> 1;
+        vertices.add(j);
+        const z = path[i + 1];
+        assert.equal((z.x - x) ** 2 + 3 * (z.y - y) ** 2, 4);
+        const edge = (node & 1 ? z.node : node) >> 1;
+        const bit = edge - [0, 1, 249][k];
+        assert.equal(s.bits[bit + 249], 1);
+        multiplicity.set(bit, (multiplicity.get(bit) || 0) + 1);
+        min = Math.min(j, min);
+        max = Math.max(j, max);
+      }
+      // At every visited vertex the two occupied ports determine the third.
+      const masks = Array.from({ length: 249 }, (_, j) => 1n << BigInt(j));
+      for (let i = 249; i <= max - min + 249; i++) masks.push(masks[i - 1] ^ masks[i - 249]);
+      const pivots = new Map();
+      for (const j of vertices) {
+        for (let v of [masks[j - min + 249], masks[j - min + 248]]) {
+          while (v) {
+            const bit = v & -v;
+            if (!pivots.has(bit)) {
+              pivots.set(bit, v);
+              break;
+            }
+            v ^= pivots.get(bit);
+          }
+        }
+        if (pivots.size === 249) break;
+      }
+      assert.equal(information(path), pivots.size);
+      assert.equal(pivots.size, loop.count === 6 ? 8 : 249);
+      console.log(
+        t,
+        loop.count,
+        'distinct faces',
+        vertices.size,
+        'rank',
+        pivots.size,
+        'bits with an edge elsewhere',
+        [...multiplicity.values()].filter((m) => m < 3).length,
+      );
+    }
+  });
+}
