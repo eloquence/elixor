@@ -1,6 +1,6 @@
 # Elixor · The Obvious Strangeness of Being
 
-[Explore event circuits](circuits/index.html) · [Watch the original film](index.html) · [Earlier hypotheses](#earlier-hypotheses) · [Technical reference](#technical-reference)
+[Explore event circuits](circuits/index.html) · [Watch the original film](index.html) · [Molecule novelty assessment](#novelty-assessment-for-molecules) · [Earlier hypotheses](#earlier-hypotheses) · [Technical reference](#technical-reference)
 
 ## H0. Event circuits
 
@@ -46,7 +46,7 @@ Following, iterating and playing are three different operations.
 Confusing them would prejudge the question of what plays the role of
 time at this level.
 
-### The experiment to do next
+### The prediction question
 
 Take a circuit and ask **which parts of the next circuit field does
 its presence force?** The first experiment can be exact.
@@ -67,13 +67,11 @@ its presence force?** The first experiment can be exact.
   the observation window from one that closes, and record which
   conclusions require absolute addresses.
 
-**Novelty and scope.** The claim to investigate is the specific link
-between three-event dependence, circuit winding, and an iterable
-Elixor interior. Binary boundaries and reversible linear filters each
-have elementary explanations. The earlier literature review in
-section 20 predates this construction. Priority for H0 is unassessed.
-An undirected path through addresses does not establish a physical
-worldline, an independent time dimension or quantum equivalence.
+**Novelty and scope.** We call a folded event circuit a *molecule*.
+The [molecule assessment](#novelty-assessment-for-molecules) identifies
+the three interchangeable pairings and the exact constraints on motion
+and encounters as the strongest candidates for original work. Historical
+priority remains open. Section 20 covers the earlier investigation.
 
 ### The rule in one line
 
@@ -222,12 +220,388 @@ just the circuit would violate these identifications. It remains
 open whether the family of circuits has a useful evolution in its
 own vocabulary and what, if anything, persists under iteration.
 
+### Folding and a third pairing
+
+The visual resemblance to folded chains suggested looking for contacts
+between distant stretches. The rule itself supplies a contact criterion.
+At hexagon d, inspect the sides facing d+247, d+250 and d−497. These
+are alternating sides. The boundary bits there are S[d−1], S[d] and
+S[d−249]. Their XOR vanishes. Either none are occupied or exactly two
+are. Pair those two. Every edge belongs to one such triple because the
+opposite directions are the other three sides.
+
+There is a symmetry here. Each bit S[i] occurs on three edges. Read
+their addresses in the order (face, check, selected hexagon).
+
+    X   (i,     i+1,   i+N)
+    Y   (i+1,   i+N,   i)
+    Z   (i+N,   i,     i+1)
+
+Each column applies the same XOR rule. The first two pairings trace
+the circuit. The third pairs edges across folds. Cycling the columns
+just permutes copies of the same bit. All three choices of two columns
+therefore give isomorphic circuit systems.
+
+**No nonempty finite family of complete circuits can contain all its
+contacts** on the unrolled address axis. Take the largest bit index i
+represented by any edge in the family. One column for this edge reads
+i+N. Its partner in that column must carry bit i+N or i+N−1, both
+larger than i. Since the family is closed under the face and check
+pairings, the missing partner must be across a hexagon. The same
+argument at the minimum forces contact in the other direction. This
+uses absolute addresses even when the underlying stream is periodic.
+
+For each window's longest circuit, count each internal pair once.
+A bend has cyclic separation two edges. Other internal pairs are
+self-contacts. External contacts count pairs with another complete
+circuit. Unresolved edges have no identified complete partner in the
+crop. Distances count individual edges, two per event.
+
+| Start | Bends | Self-contacts | External contacts | Distinct other circuits | Unresolved | Maximum internal distance |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 47,082 | 31,369 | 14,734 | 3,028 | 0 | 83,926 |
+| Frame 64 | 40,599 | 26,295 | 14,952 | 3,395 | 0 | 57,158 |
+| Bit 10^70 | 43,977 | 32,059 | 20,728 | 4,518 | 60 | 81,502 |
+
+In the first circuit, edges 21,398 and 109,108 meet at hexagon
+525,438. They are nearly opposite on a chain of 171,636 edges.
+These are geometric and logical contacts. No force or exchange of
+signals between the stretches has been inferred.
+
+### What a fold fixes in the next history
+
+Take the band of hexagons touching a circuit. The two sides of each
+occupied edge differ. Consecutive edges share a hexagon, so one bit
+determines the entire band. A contact between circuits gives them a
+shared hexagon. Consequently **a connected family has at most one
+unresolved binary choice across all its bands together**. Additional
+constraints of 1L can remove even that choice.
+
+Use the N independent initial bits of H as coordinates. Every occupied
+edge requires H[i] + H[i+N+1] = 1 for its stream bit i. Two occupied
+ports force the third to be empty, so this specifies the entire
+anchored path. Reduce one touching hexagon's mask against those rows.
+If independent, both complementary bands occur equally often among
+compatible seeds. If dependent, the entire band is fixed.
+
+| Start | Both bands possible | Fixed band, multiple seeds | Unique seed |
+|---|---:|---:|---:|
+| 0 | 16,400 | 0 | 39 |
+| Frame 64 | 17,662 | 0 | 27 |
+| Bit 10^70 | 22,404 | 1 | 14 |
+
+The [exception](circuits/index.html?t=10000000000000000000000000000000000000000000000000000000000000000000000&index=14)
+begins at offset 22,022 and runs for 1,698 events. Its rank is 248.
+Two distinct interior histories agree on all 2,508 touching hexagons.
+The difference of the two seeds is printed by the survey. This is a
+counterexample to the idea that fixing a band requires fixing the
+universe. It leaves only one free bit, so the stronger question is
+how early a family of contacting loops can fix its band. Compare with
+sets of separated loops at equal rank. The band concerns specific
+bits in the next history. Identity of a successor circuit remains open.
+
+### Persistence under the interior operation
+
+Take S → H as one tick. This is a choice of clock. First require a
+literal copy of the occupied edges. **A finite circuit cannot stay in
+place for one tick.** Translate its least vertex address to zero. A
+check there would have just one available neighbor, so it is a face.
+The only available edges are X and Y, occupying S[0] and S[−1].
+Check 1 must exit to face 250 because its other exit would go below
+zero. Face 250 must occupy S[250] or S[249]. We therefore have two
+occupied bits separated by 250. They cannot both be occupied at the
+same addresses in H since S[i] = H[i] + H[i+250].
+
+Allow a translation by one step of the hexagon center lattice. Anchor
+each path at its smallest occupied bit a. Exhaustive simple path
+enumeration through 12 edges, starting at the least face and taking X
+first, gives just two realizable circuits up to translation and reversal.
+Both have six events. The entries are occupied bit offsets in path order.
+
+    A   1  2  250  499  747  995  746  745  496  247  248  0
+    B   1  2  251  252  500  748  747  995  746  497  249  0
+
+Test both target types at offsets 0, ±247, ±250 and ±497 by joint
+affine consistency over all 249-bit seeds. Each has one possible
+continuation in this test. Write all indices relative to a.
+
+| Source | Destination | Necessary and sufficient conditions given the source |
+|---|---|---|
+| A | A at −247 | S[3] = 0 and (H[0], H[1]) = (1, 1) |
+| B | B at +497 | S[1244] = 0 and (H[0], H[1]) = (1, 0) |
+
+Each source fixes eight independent constraints. Three of its contact
+choices remain free, at centers (3, 247, 1244) for A and (0, 253, 1244)
+for B. Those choices and the two H bits are jointly independent given
+the source. The program checks equality of the augmented row spaces
+for the rule and the full destination. It also constructs two histories
+per type agreeing on the loop, the two H bits and every other incident
+contact. Switching the indicated contact changes whether the step occurs.
+Bits elsewhere may change. The two H bits still require information
+beyond the current incident contacts. This is a conditional continuation
+law. It leaves the autonomy problem open.
+
+### Duration
+
+For n steps ending at anchor zero, write every constraint on the final
+history. At lag k the earlier history is (1 + R^250)^k applied to it,
+where R advances one bit. The anchor at that lag is −k times the step.
+For both types, the combined system is consistent with rank 8 + 3n
+for every n from 0 through 80. At 81 its coefficient rank is 249 and
+augmented rank 250. **Exactly two seeds per type and fixed anchor
+support 80 steps. None support 81.** One seed per type was constructed
+and replayed through all 80 inverse operations. At a fixed anchor under
+uniform seeds conditioned on the source, the fraction lasting at least
+n steps is 8^(−n) through 80. This does not imply random evolution.
+
+Start with complete minimal loops in the original 16-frame windows.
+Extend the target windows so a translation can cross the original crop.
+
+| Start | Sources | ≥1 step | ≥2 | ≥3 | ≥4 | ≥5 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 3,308 | 304 | 22 | 0 | 0 | 0 |
+| Frame 64 | 4,135 | 451 | 77 | 5 | 2 | 0 |
+| Bit 10^70 | 7,806 | 908 | 95 | 10 | 1 | 0 |
+
+### Contact and joint continuation
+
+Two distinct compatible loops are in contact when they use the same
+selected hexagon for a third pairing. Enumerate differences of their
+center addresses and exclude incompatible sources. For identical types
+keep positive offsets only. A is first in a mixed pair.
+
+| Types | All possible touching offsets | Can both take their step? |
+|---|---|---|
+| AA | 253, 991, 1244 | Yes at all three |
+| BB | 244, 997, 1241 | Yes at all three |
+| AB | −1241, −997, −6, 3, 991, 1244 | No at all six |
+
+For like types the pair fixes rank 13. One move raises this to 15,
+the other to 16, and both together to 16. The more restrictive move
+forces the other. For mixed pairs at −6, 991 and 1244, each move is
+possible separately and both destinations are compatible in isolation.
+The transition itself forbids their joint occurrence.
+
+For example, take A at 0 and B at −6. For every history,
+
+    S[1] + S[250] + S[246] + H[748] + H[742] = 0.
+
+The source loops occupy the first three bits. A at −247 would occupy
+the fourth and B at 491 the fifth. Five ones violate the identity.
+This exclusion has an exact microscopic explanation.
+
+For comparison, among 2,871 compatible AB offsets without a direct
+contact in [−1500, 1500], 81 also forbid joint continuation. At 2,771
+the source rank is 16 and each move adds three independent constraints
+even given the other move. Contact is informative and does not account
+for every exclusion. The controls differ in rank from the touching pairs.
+
+These are constraints on exact copies under a chosen clock. They do
+not identify a conserved individual or demonstrate causal scattering.
+The next question is whether the two missing H bits can be replaced
+by observations of neighboring circuits before recovering the entire
+seed. Also look for changed shapes that continue after a blocked step.
+
+### Composition of the large folded circuits
+
+[Explore composition](circuits/composition.html). Apply S[i] =
+H[i] + H[i+250] at the stream address of each occupied edge. Exactly
+one copy supplies that edge. The address shift preserves the port
+and vertex class. At each change of copy the unused third port must
+be present in both copies by even parity. Their shared stretch cancels
+until the paths diverge. A change of copy can involve the same
+underlying circuit twice.
+
+All 171,636 edges of the opening path trace to 4,911 complete circuits
+in the next interior. The leading contributor supplies 31,673 edges,
+15,733 direct and 15,940 shifted. There are 85,872 changes of copy,
+including the join across the winding seam. Counts refer to positions
+on the original path. A single interior edge can contribute in both
+copies. At bit 10^70 the longest path has 5,643 edges whose source
+paths leave the crop. Keep those identities unresolved. The contributor
+relation is an exact decomposition, with no assumption that the largest
+contributor is the same individual at the next step.
+
+### Interior space · a geometric spike
+
+[Separate](circuits/depth/index.html) pulls the two contributions
+apart for inspection. Starting from a switch, follow the unused port
+shared by the copies until they split. Count a shared stretch once
+even if both ends land on the selected circuit. In the opening example
+85,872 switches give 50,406 stretches with no exits from the crop.
+Thus 35,466 return to the selected circuit and 14,940 lead elsewhere.
+The continuous separation is illustrative. The two sources and the
+result of cancellation are exact.
+
+[Cylinder](circuits/depth/index.html?mode=cylinder) uses the Euclidean
+period vector (1491, 3√3). Its length is the circumference. Projection
+onto the perpendicular gives an axial coordinate proportional to
+the bit address. Rotation and tilt keep the history fixed.
+
+[Membrane](circuits/depth/index.html?mode=surface) puts the interior
+bits in hexagonal prisms. A vertical wall separates unlike neighbors.
+Horizontal faces separate successive layers wherever their bits differ.
+For step d a power of two, that difference is exactly the deeper bit
+shifted by 250d. Every horizontal section through a layer reproduces
+the corresponding circuit field. The cut and the outer boundary of
+the displayed patch are observer choices.
+
+An internal edge can have four incident faces when two neighboring
+hexagons exchange their unlike values. There are 661 such junctions
+in the opening radius-eight patch of ten layers at step one, with
+2,977 walls and 979 changes of bit. The interface therefore needs
+extra information to specify how to follow a sheet through every
+junction. A unique smooth surface has yet to be established.
+
+[Sections](circuits/depth/index.html?mode=slice) compares that circuit
+plane with three directions through the interior sequence. Let R
+advance one address. On 249-bit histories the same map from the
+deeper layer to the shallower can be written three ways.
+
+    I + R^250 = R + R^248 = R^(−248) + R^249
+
+These are the three pairs of neighboring hexagons reading one bit
+on its three edges. At stride d = 2^k, raise the map to power d.
+The exponent pairs scale by d. With the first exponent supplying
+the row drift, the horizontal separations are 250d, 247d and 497d.
+Each section therefore obeys a nearest-neighbor triangular XOR law.
+The appearance of triangles in those views has a direct explanation.
+Neither the drift nor the third coordinate supplies an independent
+degree of freedom.
+
+### One contact between large circuits
+
+[Compare the two choices](circuits/encounters/index.html). In the
+opening window, circuits #40 and #474 have 2,684 and 300 edges. They
+meet through 11 third pairings. Their edges recur in two closed paths
+in the next interior, #165 and #562, with 648 and 220 edges. All
+indices here are the one-based ranks shown in the explorer.
+
+Fix H[326137] and H[326138] at their observed values. With these two
+bits given, #40 alone leaves one independent constraint unresolved
+for each target. The neighbor alone leaves 52 and 21 respectively.
+Together they force both targets at rank 217 of 249. This is a joint
+constraint on the next geometry while 32 seed bits remain free.
+
+In fact, the relevant information from the neighbor can be reduced
+to **one choice at hexagon 326138**. Keep the port of #40 occupied.
+One of the other two ports must be active. Select which one. The
+constraints from #40, the two H bits and the selected pairing have
+rank 206. One choice forces both original targets. The other rules
+out 418 edges of the first and 148 of the second and forces an
+808-edge loop sharing 123 edges with the first. These counts use
+physical edge locations on the lattice, with no translation. The
+808-edge example is one of several closures.
+
+For a matched comparison also hold fixed the other 1,487 incident
+pairing sites of #40. This raises rank to 208. Both alternatives
+still occur, each on 2^41 seeds. The viewer shows the observed
+neighbor on the original side. Only its contacting port is required
+for the result above. The switched view shows forced paths touching
+surviving edges of the examples, ending a trace whenever either exit
+is possible. The other three examples exhibit the opposite extreme,
+with a single edge lost from an otherwise forced target.
+
+The search used complete touching pairs with at least 100 edges per
+member, each below full rank, in the three standard windows. It
+considered complete next-interior paths of at least 24 edges with
+three or more exact edges from each source. Among these candidates,
+when both sources together forced a whole target that neither forced
+alone, their joint rank was 249. The two H bits at the earliest shared
+center and its predecessor were introduced to look for conditional
+examples below that threshold. The examples are selected witnesses.
+The switch may change the rest of the history. It proves conditional
+dependence across interiors and leaves physical causation, continuity
+of individual objects and prediction from current circuits alone open.
+
+Run `node --test circuits/encounters/encounters.test.cjs` to check the
+four cases. The tests construct an alternate seed, replay the XOR
+history, compare contact choices and verify the forced paths.
+
+### Novelty assessment for molecules
+
+**The strongest candidate for a standalone contribution is the link
+between how a circuit closes, how it contacts other circuits and how
+long its shape can persist through successive interiors.** A targeted
+literature search found precedents for each broad idea. We found no
+account of this particular construction together with its continuation
+laws. This is a preliminary assessment. An equivalent description under
+different terminology could change it.
+
+#### Closest precedents
+
+- [Franks and Kra, *Polygonal ℤ²-subshifts*, example 3.4](https://arxiv.org/abs/1901.10432)
+  describe the Ledrappier three-dot constraint and its row evolution.
+  Elixor imposes an additional identification through the ring.
+- [Quint, *Percolation on the three dot system*](https://imag.umontpellier.fr/~quint/Publications/percoe.pdf)
+  is the closest comparison for connectivity. Quint follows the unique
+  active successor in a chosen direction and studies merging paths,
+  trees and ribbons under invariant measures. H0 uses two undirected
+  pairings to trace a circuit and a third to identify contacts. A
+  direct comparison should establish which H0 invariants can already
+  be recovered from Quint's components.
+- [*Macroscopic loops in the loop O(n) model at Nienhuis' critical point*](https://arxiv.org/abs/1707.09335)
+  describes the correspondence between honeycomb loops and boundaries
+  of binary regions. [Wilson, *XOR-Ising Loops and the Gaussian Free Field*](https://arxiv.org/abs/1102.3782)
+  studies interfaces formed by XOR of independent Ising configurations.
+  Our two inputs are translated copies of a single constrained history.
+  No equivalence of their statistical distributions has been shown.
+- [*Computational Mechanics of Cellular Automata: An Example*](https://www.sciencedirect.com/science/article/pii/S016727899600259X)
+  and [*Local Causal States and Discrete Coherent Structures*](https://csc.ucdavis.edu/~cmg/compmech/pubs/dcs.htm)
+  give precedents for identifying localized structures and their
+  interactions. H0 specifies continuation by exact circuit constraints
+  under a chosen change of history. Whether this clock supports an
+  autonomous description remains open.
+
+#### Which claims merit priority?
+
+The ratings estimate potential originality. The linked sections give
+the evidence and the limits of each claim.
+
+| Potential | Claim | Assessment |
+|---|---|---|
+| Low | Folded appearance, degree two, binary interiors and XOR cancellation | Familiar contour mechanisms. Visual resemblance to molecules is a discovery aid. |
+| Low to moderate | [Cylinders, membranes and perpendicular sections](#interior-space--a-geometric-spike) | Useful representations. The period and triangular section laws follow directly from the geometry and linear rule. |
+| Moderate | [Recovery of the interior](#a-second-reading-and-a-way-to-iterate) | The interior is itself a 1L history. The period-three obstruction follows from a short kernel calculation. |
+| Moderate to high | [Derivation from three-event dependencies](#the-smallest-three-way-constraints) | The minimal placements select the geometry under the stated symmetric metric. A different metric can select different placements. |
+| High | [Three interchangeable pairings](#folding-and-a-third-pairing) | The same cyclic incidence rule supplies continuity and contact. No finite family closes under all contacts on the unrolled address axis. |
+| High | [Minimal circuits](#persistence-under-the-interior-operation) and [duration](#duration) | At 249 each of the two minimal types admits one neighboring translation. Rank grows as 8 + 3n through 80 steps. Step 81 is inconsistent. |
+| High | [Joint continuation](#contact-and-joint-continuation) | For all compatible touching placements tested exhaustively at 249, like types can move together and mixed types cannot. In three mixed cases the obstruction lies in the transition even though the destinations can coexist. |
+| High as a conditional result | [One contact between large circuits](#one-contact-between-large-circuits) | With two interior bits supplied, switching one pairing changes forced closures across two families of 2^41 seeds each. Other parts of the history can change. |
+
+These results establish constraints on exact copies and on alternative
+histories. They leave open whether an individual survives deformation
+or an encounter. They establish neither physical scattering nor quantum
+exclusion. The elementary update remains linear.
+
+#### Research priorities
+
+1. **Explain the three constraints per move.** Derive the rank increment
+   for general N and identify its first failure. Test the conjectured
+   duration bound ⌊(N−8)/3⌋ only where the interior is unique and the
+   same minimal shapes exist. Rank saturation alone cannot prove the
+   next step inconsistent. Record the augmented rank and exceptions.
+2. **Predict an encounter from present circuits.** Withhold the two H
+   bits. Add neighboring pairings in order of contact distance and seek
+   the smallest set that decides closure below full seed rank. Compare
+   separated controls of equal rank. Save two compatible histories with
+   different outcomes whenever the proposed description fails.
+3. **Test what survives a change of pairing.** Cycle the choice of
+   contact column. Determine which statements about persistence,
+   exclusion and identity can be recovered without naming the original
+   column or supplying absolute addresses. Compare these invariants
+   with those of the directed three-dot paths.
+
 ### Reproduction
 
 Run `node --test elixor.test.cjs circuits/circuits.test.cjs` to
 check the players' models, the basis seeds, and the short and long
 circuit examples. Run `python3 circuits/survey.py` for the independent
 placement search, interior checks and three complete window counts.
+Run `node circuits/folds.cjs` for the contact and band tables.
+Run `node --test circuits/depth/geometry.test.cjs` for the geometry spike.
+Run `python3 -B circuits/persistence.py` for loop enumeration,
+counterfactuals, duration bounds, pair tests and orbit replay.
 
 ## Earlier hypotheses
 
@@ -1643,7 +2017,9 @@ a third spatial dimension, a physical theory of time, an internal
 observer nor equivalence of classical and quantum computation follows
 from the results here.
 
-## 20. Novelty assessment
+## 20. Earlier novelty assessment
+
+For H0 see the [novelty assessment for molecules](#novelty-assessment-for-molecules).
 
 The initial review covered the foundations and thread analogies.
 A narrower follow-up checked the geometric constructions below.
