@@ -5,13 +5,38 @@ difference. It makes the evolution reversible, lets a later bit encode
 comparisons between distant events, and gives a natural way to trace how
 a parity observation depends on the evolving state.
 
-Two questions guide the investigation. **Which properties of the ring
-can be recovered from relationships among its events?** And **when does
-the ring itself use a relationship that an observer can recover?**
-Sections 6–8 give geometric invariants, including a way to recover the
-circumference from directed active connections. Sections 9–11 explain
-how moving observations can distinguish input combinations that no
-fixed wire can, and why that alone does not establish communication.
+**What does the transition from bits to triangles teach us about the
+transition from triangles to an unknown Level 3?** At Level 1 a local
+XOR rule advances a ring. At Level 2 the N by N film makes extended
+objects visible. Their boundaries, growth, closure and composition
+admit exact rules. We want to know whether those processes in turn
+form a vocabulary with comparable symmetry and predictive power.
+
+The strongest current candidate is a circuit that survives changes
+of resolution. A nonlinear bit marks where it branches in its refinement
+history. The marks obey an exact four-way parity law and the complete
+finest mark stream preserves all information at size 249. Two identical
+births can nevertheless develop very differently. **We have a law
+across scales. Autonomous evolution of the new objects in time and
+their precise relation to the triangle processes remain open.**
+
+### Reading guide
+
+| Sections | Question |
+|---|---|
+| 1–4 | What does the rule preserve, repeat and remember? |
+| 5–8 | How do observations trace paths, compare durations and recover geometry? |
+| 9–12 | What can fixed wires, moving observations and the quantum correspondence express? |
+| 13–14 | How did a visible growth pattern lead to a smaller recurrence inside the film? |
+| 15–16 | How do triangles compose, and how can widths generate the whole history? |
+| 17 | What geometry and information follow from sharing dyadic equations? |
+| 18 | What forces circuits to persist, and what does their nonlinear mark preserve? |
+| 19–21 | What must Level 3 explain, what may be novel, and which tests come next? |
+
+For the shortest route to the structural results read sections 1–3,
+then 13–19. The derivations use the original 1L rule throughout.
+Masks, searches, measurements and one-time interventions are explicitly
+introduced by the investigator.
 
 These notes distinguish derivations, finite computations and conjectures.
 All indices start at zero. Addition of bits means XOR, products of bits
@@ -694,10 +719,694 @@ The binary dynamics alone supply neither coherent preparation nor a
 measurement rule. The sign above follows from the Pauli representation.
 It does not derive quantum amplitudes from thread topology.
 
-## 13. Novelty assessment
+There is also an exact change of basis. Let H be the single-qubit
+Hadamard, W its N-fold tensor product, and U(F) the permutation above.
+Then W U(F) W = U(F^(−T)). Indeed the coefficients of W|g⟩ are
+2^(−N/2) times the characters (−1)^(g·x). Replacing x by F⁻¹x
+transforms their labels by F^(−T), just as for observation masks.
 
-The initial literature search covered the foundations and thread
-analogies. Priority remains open, especially for sections 8–11.
+**A limit on reconstruction.** The positive and negative GHZ states
+and an equal incoherent mixture of their two basis branches have the
+same basis histories with the same weights under every such circuit.
+The expectation of X on all qubits jointly is respectively +1, −1 and
+0. A function of those histories and identically supplied masks must
+give the same answer in all three cases. A reversal sign in operator
+propagation cannot supply the missing initial coherence. Efficient
+simulation of this restricted circuit family leaves the computational
+power of general quantum circuits unresolved.
+
+## 13. Discovering processes in the film
+
+The film already changes the unit of observation. Placing N consecutive
+sweeps in a square exposes extended structures that a single row obscures.
+Stacking frames or changing coordinates can reveal relationships, but
+adds no independent state. A stronger test for a new description is
+whether its objects can predict the next objects under a repeatable rule.
+
+### Sampling the size-249 orbit
+
+For direct access to frame f, compute X^(−62001f mod M) modulo q by
+binary powering (section 2). For 0≤k<N, applying B^k to the all-ones
+seed gives k zeros followed by ones. Hence the prefix XORs of the
+reduced polynomial's coefficients, in increasing degree, give the
+starting row. Generate the following rows by the ordinary rule. This
+uses exact integer addresses even near the end of the period.
+
+A discovery experiment combined local scans, distant jumps and adaptive
+follow-ups. Each visit examined two full consecutive frames. Candidate
+features included frequencies of six-bit words, pairs of three-bit words
+one frame apart and distances between occurrences of identical 20-bit
+words. Each word voted for the distance to its nearest previous copy.
+At the winning distance all matches were counted directly, including
+overlaps. This can miss other strong distances.
+
+Novelty measured distance to the closest member of a changing bank of
+up to 96 examples. An increase in the peak count of a repeated patch
+also favored a return visit nearby. Every third visit could follow a
+previous find. A mixed survey from frame 32 made 1366 local visits,
+1365 distant jumps and 1365 follow-ups. Its distant stride was
+
+    1 + floor(M × 0.618033988749894848204586834365638117720309179805762862135448622705260462).
+
+The added 1 makes the stride coprime to M. The unadjusted stride shared
+a factor of seven. Coprimality allows access to every address in principle.
+These visits sample a minute, deliberately biased subset of one orbit.
+Novelty is a search heuristic. Neither a high score nor a repeat count
+establishes an independent process.
+
+One follow-up found 64503 matching 20-bit windows at spacing 8192 in
+frames 31–32, with a longest run of 248 bits. In frames 32–33 the winner
+changed to 8068, with 21991 matches and a longest run of 168. A distant
+example had 379 matches at spacing 17468 and a longest run of 41,
+beginning the pair at frame
+
+    158418254613252031028429476785771536731060893406992449712799938314370588
+
+### From square patches to a candidate law
+
+The row immediately above a given row is its adjacent XOR. A side-k
+square is therefore determined by 2k−1 stream bits ending at its lower
+right corner. Conversely, the bottom row and the left edge recover
+the missing prefix, one bit per row. This gives an exact patch index.
+
+One 16 × 16 patch at top left (14,15) in frame 64 has the key of
+30 zeros followed by 1. Its apparent abundance changes sharply.
+Group copies with consecutive lower-right rows in the same column.
+
+| Frame | Patch copies | Vertical runs of copies |
+|---:|---:|---:|
+| 61 | 35 | 5 |
+| 62 | 74 | 9 |
+| 63 | 65 | 7 |
+| 64 | 129 | 15 |
+| 65 | 99 | 6 |
+| 66 | 0 | 0 |
+
+Compare every pair of runs in successive frames 61–66, excluding runs
+touching the vertical limits for a complete patch. The most frequent
+change in (column, top row, bottom row) was (0,−1,+7), occurring 16
+times. The next most frequent changes occurred four times each. At
+columns 200 and 150 two runs grew through lengths 4, 12, 20 and 28.
+
+| Frames compared within interval | Eligible predictions | Predicted start found | Both ends correct |
+|---|---:|---:|---:|
+| 61–66 | 39 | 16 | 16 |
+| 67–511 | 416 | 114 | 114 |
+| 512–4095 | 325 | 58 | 58 |
+
+Require both the source and predicted run to fit strictly within the
+vertical limits. All 172 later start matches also gave the predicted
+length. Most eligible predictions had no such match. This distinction
+motivated looking at what fills the region when the patch disappears.
+
+## 14. Empty triangles and their successor textures
+
+### What counts as one object?
+
+Use the unrolled 1L film. One step right adds 1 to an address, one down
+adds N. Continue across display seams with those same displacements.
+A lower-right corner b has frame floor(b/N²), column b mod N and row
+floor(b/N) mod N. Count an object once by its corner even if its tip
+or base falls outside that displayed square.
+
+In a nonzero history a **maximal empty triangle** of side h has a
+maximal run of h zeros ending at b and a 1 immediately below b.
+Its row k up from the base has h−k zeros ending at b−kN, for 0≤k<h.
+Indeed taking adjacent XOR shortens a maximal run by one from the left.
+In the row below a run, the control propagates unchanged across the
+zeros, so the region either grows by one or closes. Runs have length
+at most N−1. Every zero belongs to exactly one maximal triangle. This
+is the same run geometry used in the circumference proof in section 8.
+
+The section 13 patch marks right boundaries where a run has reached
+width 30. A complete triangle of side h≥30 contributes h−29 copies
+before display clipping. The patch corner is one column to the right
+of the triangle. Thus the lengths 4, 12, 20 and 28 correspond to sides
+33, 41, 49 and 57. A patch count alone misses the smaller objects.
+
+### A smaller recurrence inside the next region
+
+**Exact identity.** At N=249 put Y[t]=S[t+63744]. Section 3 with
+stride 256 gives S[t]=Y[t]+Y[t−256]. Since 256=249+7, one ordinary
+update expands the last term. Thus
+
+    S[t] = Y[t] + Y[t−7] + Y[t−8].
+
+An empty triangle ending at b constrains a larger triangle of side
+h+8 ending at b+63744. Relative to one frame later its right corner
+moves down seven rows and its tip moves up one. The two displacements
+are 63744 and 61752 stream positions, respectively.
+
+Read the eight leftmost bits of the larger base, at addresses
+b+63744−h−7 through b+63744−h, as a **texture code**. Extend this
+word z from left to right. The h zeros of the old base give exactly
+the h equations needed to finish the new base.
+
+    z[j] = z[j−7] + z[j−8]    for j ≥ 8.
+
+This is the size-8 1L stream read backwards. Row k up from the new
+base has length h+8−k and starts at z[8k]. To see the skew, extend
+the recurrence as far as necessary. Adjacent XOR gives
+z[j]+z[j−1]=z[j+7], and each row starts one column farther right.
+This is a constrained region of the size-249 film. Its eight initial
+bits come from the later region, so the empty shape alone does not
+forecast the code.
+
+**Growth and contraction.** Code 00000000 gives an empty larger
+triangle. Every other code puts some ones inside it. Conversely any
+empty triangle of side H≥9 gives an empty predecessor of side H−8
+under this alignment. When both bases are empty, substituting at the
+two exterior positions of the shorter base gives the corresponding
+exterior bits of the longer base. Below the right corner, the three
+Y terms are equal because the row above is empty there. Their XOR
+equals that common bit. Hence maximality passes both ways.
+
+For example, in frame 64 two side-49 triangles end at (199,66) and
+(149,132). In frame 65 they have grown to side 57 at (199,73) and
+(149,139). In frame 66 the corresponding side-65 regions have codes
+10011001 and 10001000. Each reconstructs all 2145 pixels of its crop.
+This explains the loss of the large white areas without assuming an
+individual object persists inside a texture.
+
+**General family.** For N=2^m−e+1 with 2≤e<N, use displacement N·2^m
+and substitute e for 8. The two lags are e−1 and e. The same relation
+holds on arbitrary patterns. Two enlarged windows with identical
+smaller patterns differ by a reversed size-e texture. This gives a
+recursive question about regions, without adding independent bits.
+
+### Checks at 249
+
+| Starting frame | Frames | Minimum source side | Examined | Empty successors | Distinct codes | Pixel comparisons |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 4096 | 8 | 377674 | 16741 | 256 | 65390273 |
+| 0 | 4096 | 30 | 1146 | 342 | 132 | 1182419 |
+| 10^70 | 128 | 8 | 7860 | 40 | 256 | 1211966 |
+
+All pixels matched. The second row is a subset of the first. Overlapping
+windows contribute separately. All 217618 maximal triangles of side ≥9
+in the first interval passed the predecessor check. In each scan retain
+extra frames on both sides for complete unrolled comparisons.
+
+## 15. Composition of extended regions
+
+A record consists of a maximal empty triangle's corner, side and
+texture code. The code becomes available after the corner. We can
+combine two such records to predict another under specific alignments.
+
+### A symmetric rule for the three edges
+
+For a power of two d, align parent A by advancing its stream address
+by d and B by Nd. Section 3 gives S[i]=S[i−d]+S[i−Nd]. Take the
+translated corner of A as (0,0). For B try each (x,y) satisfying
+
+    x + Ny = bB + Nd − bA − d
+
+whose bounding box overlaps A's. This allows for the seam. A triangle
+is defined by column ≤ R, row ≤ D and column+row ≥ C. Intersect the
+two by taking the tighter bound in each direction.
+
+    CA = 1−hA,  CB = x+y+1−hB
+    R = min(0,x),  D = min(0,y),  C = max(CA,CB)
+    h = R+D−C+1,  b = bA+d+R+ND.
+
+Skip h≤0. The overlap is empty in the output. Test the first positions
+b+1, b+N and b−h outside the three edges. At an untied bound one input
+is on its occupied border and the other inside its zero region, giving
+1. At a tie both borders are occupied and cancel. With no ties (b,h)
+therefore specifies the full maximal triangle.
+
+The rule has a symmetric form. From a point in the common region,
+measure distances to corresponding edges in all three triangles.
+For each direction, two unequal distances give their minimum in the
+third, while equal distances give a strictly greater third distance.
+**The minimum occurs exactly twice in each direction.** This statement
+does not designate which triangle was constructed last.
+
+### Texture composition at size 249
+
+Crop each enlarged parent to the enlarged common triangle. Advance
+its eight-bit word using the reversed size-8 recurrence by eight times
+the number of rows up, plus the offset within the row. The advances are
+
+    A: C−CA−8D
+    B: C−CB+8(y−D).
+
+XOR the aligned words to get the common crop's code. This works
+because the same stride identity holds at every position in the
+enlarged crop. Each input record needs only eight texture bits.
+
+**Example.** Use d=131072 and the following two earlier records.
+
+| Region | Frame | Corner (column,row) | Side | Original code | Advance | Aligned code |
+|---|---:|---|---:|---|---:|---|
+| A | 653 | (191,208) | 31 | 00000001 | 40 | 00110011 |
+| B | 129 | (50,134) | 56 | 11111111 | 20 | 00110000 |
+| Result | 655 | (40,232) | 26 | 00000011 | 0 | 00000011 |
+
+Here (x,y)=(10,−5) and (R,D,C)=(0,−5,−30). A supplies two edges,
+B the base. The result predicts the side-26 empty region and the
+595 pixels of its side-34 successor.
+
+### How far do coincident boundaries extend?
+
+An isolated pair of tied records gives only a lower bound. Use the
+surrounding triangle widths along three rays from the exterior points
+above, continuing in directions +1, +N and −1 respectively. At a tied
+edge both input profiles start with a 1. In each profile measure the
+distance to the next 1, equal to one plus the intervening empty width.
+
+- If equal, accumulate that distance and repeat from the two new ones.
+- If unequal, add the smaller distance and stop. Exactly one input
+  is occupied there. The accumulated distance is the extension.
+- An untied side needs no extension.
+
+The output remains empty exactly as long as the input profiles agree.
+Each ray exits through its corresponding edge. For extensions r down
+the +1 ray, u down the +N ray and l down the −1 ray, the full triangle
+has corner b+r+Nu and side h+r+u+l. Rewind the common crop's code
+by l+8u steps for the full code. The size-8 texture period divides 63
+since X^8=X+1 for its inverse shift implies X^64=X.
+
+### Predictions and reconstruction are different tests
+
+In corner frames 0 through 4095 of the all-ones 249 orbit, require
+both parents and the common triangle to have side at least eight.
+Enumerate from the input records, then check the output against the
+film. The last column requires both parent codes to be available
+strictly before the predicted tip, at address b−N(h−1).
+
+| d | Tied overlaps | Untied | Untied, smaller than both parents | Untied, both codes before tip |
+|---:|---:|---:|---:|---:|
+| 65536 | 16292 | 7962 | 5055 | 2247 |
+| 131072 | 12440 | 7114 | 4019 | 7114 |
+| 262144 | 10338 | 6092 | 3598 | 6092 |
+| 524288 | 5961 | 3961 | 2282 | 3961 |
+
+All untied predictions agreed. The 19414 early predictions covered
+18698 distinct corners among 377674 qualifying triangles, about 5%.
+Assign each predicted record depth one plus the maximum depth of
+its parents, taking the longest path when several predictions agree.
+The longest path had eight steps. Each step still needs a second parent.
+
+The width profiles resolved all 45031 tied overlaps, including 28454
+with one tie, 13262 with two and 3315 with three. Corners, sizes and
+full codes agreed. One side-eight core gained (32,23,1), giving side
+64 at (15,105) in frame 1035. This check used surrounding slices of
+all sizes. It did not impose the early availability test. Neither scan
+derives the choice of stride or the registration of the two regions.
+
+## 16. A complete evolution rule for triangle widths
+
+There is a second way to move up from pixels. It has a different
+strength from the spatial composition rule. It determines its own next
+event, using only an ordered list of positive integers summing to N−1.
+
+### The queue and its inverse
+
+A part a represents a gap of width a−1 between ones. A unit is an
+empty gap and must be retained. At each event take the first two
+parts a,b and place replacements at the back.
+
+    [a, b, rest]  →  [rest, a+1, 1 repeated b−1 times]
+
+The first width grows by one. The second closes a triangle of side
+h=b−1, releasing h units. Side zero emits no triangle. The sum of
+the parts stays fixed while their number changes. At N=8, for example,
+
+    [2,3,2] → [2,3,1,1] → [1,1,3,1,1] → [3,1,1,2].
+
+When only [N−1] remains, emit side N−1 and replace the list by N−1
+units. For the inverse remove the trailing r units and preceding
+nonunit c, then prepend c−1,r+1. Reverse an all-unit list to [N−1].
+This includes the one-part fixed queue at N=2.
+
+For the default history start with N−1 units and t=0. For plotting,
+advance t by a+b, or 2N−1 in the single-part case. Each positive
+emission places an empty triangle of side h with corner t−1. Fill
+the complement with ones. The queue uses neither t nor the rendered
+film to select a transition. A triangle is placed on completion, so
+some of its pixels lie earlier than the event reporting it.
+
+### Why the rule is exact
+
+Take a window S[t] through S[t+N−1] with both ends 1. Distances
+between successive ones give the ordered list. Every nonzero orbit
+contains such a window. Otherwise the two XOR inputs never both equal
+1. Summing the recurrence as ordinary addition over a stream period
+would equate the number of ones with twice itself.
+
+For two parts a,b the window starts with
+
+    1, (a−1 zeros), 1, (b−1 zeros), 1.
+
+Starting with control 1, the next a+b writes give a zeros then b ones.
+No earlier shifted window has both ends 1. The only possible intermediate
+start at shift a has far end zero. At shift a+b the retained suffix gives
+the remaining parts, then a distance a+1 and b−1 unit distances. The
+b−1 zeros just before the shift have ones on either side and a one
+below their right corner. The preceding a−1 zeros have zeros below and
+continue growing. With one part the next writes are N−1 zeros then N
+ones. The new gap closes and the all-ones window returns.
+
+Thus the queue is the exact **first-return map** on windows with both
+ends 1. Every step processes two occupied positions and the intervening
+gaps. Every maximal run grows or closes, giving the decomposition in
+section 14. For a general nonzero seed choose a return window and
+retain its phase to recover the original time origin. The all-zero
+orbit has no such window and is handled separately.
+
+There are 2^(N−2) ordered compositions of N−1, exactly as many as
+windows with both ends fixed at 1. The queue changes the vocabulary
+and clock without losing that information. Dropping small gaps, the
+ordering or the front of the list is a separate reduction problem.
+
+### Counting elapsed time from completed shapes
+
+For a complete nonzero stream period of m gates, count each completed
+positive side h once by its corner. The number of parts changes by h−1
+per event, including zero emissions and the single-part case. The net
+change is zero over the cycle. Each event accounts for two ones and
+the empty triangles partition the zeros. Consequently
+
+    queue events       = sum h
+    occupied positions = 2 sum h
+    zero positions     = sum h(h+1)/2
+    m                  = sum h(h+5)/2.
+
+The unordered multiset of completed side lengths suffices for the
+last identity. A cropped frame can cut through open regions and need
+not satisfy it. The identity recovers duration, not event order.
+
+**Verification.** In default size-249 frames 0 through 4095 the queue
+completed 60,880,557 events. All 29,489,194 positive triangles agreed
+in corner and size with direct evolution. Of these 377,674 had side
+at least eight and the largest had side 64. At sizes 2 through 16,
+all 32,767 return windows matched the binary dynamics and inverse
+tests. The clock identity held on all 303 nonzero stream orbits.
+
+## 17. From triangle composition to a branching geometry
+
+Section 15 starts by choosing which triangles to align. What if we keep
+*all* the dyadic alignments supplied by the rule and ask which equations
+belong together? A local answer follows from canceling their shared bits.
+It gives both a new geometry and a way of testing whether a proposed
+structural vocabulary is just another copy of the original stream.
+
+### Four equations on six addresses
+
+Write F(t,d) for the face with bits S[t], S[t−d], S[t−Nd], whose sum
+vanishes for d a power of two. Use the actual stride as the second
+argument. Group these four faces as a tetrahedron T(t,d).
+
+    F(t,d)      F(t−d,d)      F(t−Nd,d)      F(t,2d)
+
+The first three sum to the fourth. Write a,m,b for S at t,t−d,t−2d.
+The other three edge values at t−Nd,t−(N+1)d,t−2Nd are a+m,m+b,a+b.
+Each pair of faces shares an edge address. Glue copies of the *same
+equation at the same addresses*. For N≥5 the owners of F(t,d) are
+
+    T(t,d), T(t+d,d), T(t+Nd,d), and, if d>1, T(t,d/2).
+
+Join every pair of owners. The bottom has nine neighbors per node,
+higher layers twelve. This graph exists before the bits are chosen.
+The tetrahedron records incidences. Even transporting the endpoints
+of edge zero around T(1,1), T(N,1), T(N+1,1), T(1,1), matching edge
+addresses on each shared face, exchanges them. A Euclidean embedding
+or a physical spin does not follow.
+
+**Geometry tests.** On eleven finite cylinders with shuffled node
+names and adjacency lists, a decoder recovered all 826,758 locations
+up to a translation per cylinder. It used the known graph family and
+visible scale boundaries. The lower rim is distinguished by degree
+and triangle counts, distance from it gives scale, and straight rays
+on the rim meet after N−1 steps. Common neighbors above it distinguish
+the address direction. This experiment used the complete graph.
+
+In the unlimited, unwrapped graph one ascent from T(t,d) can land at
+T(t,2d) or T(t+2d,2d). After r ascents there are 2^r distinct addresses.
+From stride one the radius-r volume is at most (r+1)(1+4Nr·2^r) by
+bounding the largest possible displacement. Its r-th root tends to 2.
+Any fixed scale ceiling instead gives asymptotically linear growth.
+At 249 with four layers, the volume ratios for successive doublings
+from radius eight are 8.06 and 3.88. The first alone looks cubic.
+
+Keeping only crossings through faces with two ones makes connectivity
+state dependent. For odd N, from an anchor carrying one choose either
+to ascend there or to move to its unique occupied input and ascend
+there. Both anchors carry one and differ by d modulo 2d. Later choices
+preserve that distinction. Thus even this restricted graph reaches
+at least 2^r nodes within 2r crossings from such a root. Graph distance
+counts crossings, with no charge for obtaining long-stride observations.
+
+### A shape that obeys the original clock
+
+Color the occupied edges. The eight allowed states are cuts of the four
+vertices into two binary classes, modulo exchanging the classes. There
+is one empty state, four three-edge stars and three four-edge loops.
+The star indicator is the parity of the three spokes m,a+m,m+b.
+
+    H(t,d) = a + m + b
+    H(t,2d) = H(t,d) + H(t−(N+1)d,d).
+
+At fixed stride H is a sum of translates of S, so it obeys 1L even
+at unit time steps. Among binary functions of the three shape names
+only zero and H obey the two-input XOR rule on every attainable triple
+at 249. Two star inputs allow either empty or loop as the output.
+The distinction between empty and loop is nonlinear and the two input
+shapes alone fail to predict it.
+
+The kernel of the bottom star stream consists of solutions of
+S[t]+S[t−1]+S[t−2]=0. Its nonzero possibilities are the three phases
+of repeating 011. They satisfy 1L exactly when N ≡ 2 (mod 3). Then the
+rank is N−2 and all three phases give loops everywhere. Otherwise N
+consecutive bottom stars determine the seed, including at 249.
+
+**Exact ranks at 249.** Express the stars at identified nodes as linear
+forms in the seed. Around T(0,1) the ranks for radii zero through six
+are 1, 7, 16, 34, 70, 142, 249. At five crossings even the central
+shape can be ambiguous between empty and loop. At six, 249 selected
+readings in a ball of 11,325 recover everything. Restricting to paths
+with nonincreasing anchors first gives full rank at nine crossings,
+and staying at stride one takes 83. Anonymous active neighborhoods
+remain a separate problem.
+
+**Quantum check.** At 249 each valid stride-two face allows all 16
+joint choices of its four owners' star bits over arbitrary seeds
+(joint rank six including two face bits). They coexist in a single
+classical assignment once the seed is fixed. For two distinct basis
+completions, the equal positive and negative superpositions and their
+incoherent mixture have identical sampled basis statistics. A quantum
+observable flipping the three differing edges exchanges the completions
+and has expectations +1, −1 and 0 respectively. No statistic of sampled
+classical histories can recover that sign. This limits the branching
+analogy and leaves the complexity question in section 12 open.
+
+## 18. A nonlinear bit and a persistent circuit
+
+Stars reproduce the original law, yet plotting them still shows
+triangles. To look for a counterpart of an *extended* triangle, ask
+what the local constraints force to persist across many tetrahedra.
+
+### Resolve a face toward smaller strides
+
+Take a coarse face F(t,D), D=2d. Join its two occupied address labels
+by a segment, leaving 000 blank. Follow its unique finer owner T(t,d)
+and replace the face by its three stride-d faces. Each occupied inner
+address is shared by exactly two pieces and each occupied outer address
+by one. There is no choice of route once this direction is selected.
+
+| a,m,b | Coarse face | Finer segments | Mark q |
+|---|---|---|---:|
+| 000 | blank | none | 0 |
+| 001, 100, 111 | occupied | two in series | 0 |
+| 011, 101, 110 | occupied | three in series | 1 |
+| 010 | blank | three forming a closed circuit | 1 |
+
+A blank face can therefore hide a circuit. Once born it stays connected
+and closed because every segment is replaced by a path with the same
+endpoints. For D<N the addresses t−x−Ny with x,y≥0 and x+y≤D are
+distinct. The three half-size patches meet only at corners, recursively,
+so the circuit stays simple. Count births under other blank faces
+separately. This argument uses a directed part of the network. A
+four-edge loop inside one tetrahedron and a circuit traced through
+many refinements are different objects.
+
+### Any three marks determine the fourth
+
+Mark a tetrahedron if all three finer faces are occupied. This uses
+the distinguished coarse face, unlike the star test. The table gives
+
+    q(a,m,b) = m + ab.
+
+For D divisible by four let a,u,m,v,b be five bits at successive
+quarter-stride offsets from t toward the past. The three child triples
+are (a,u,m), (m,v,b), (a+m,u+v,m+b). Their marks sum to
+
+    (u + am) + (v + mb) + (u + v + (a+m)(m+b)) = m + ab.
+
+**Uniqueness within this question.** Enumerate the 256 Boolean functions
+of the ordered triple. Require even parity on the parent and three
+children for each of the 32 words. With truth-table index 4a+2m+b the
+only masks are 0, 108, 147, 255, giving the constants, q and its
+complement. The observation is quadratic in the bits. The underlying
+update remains linear. The symmetric four-place constraint relates
+scales and supplies no choice of finer history from a parent alone.
+
+A marked parent has one or three marked children. All are three-step
+passages on the very same path because all its fine faces are occupied.
+At least one uninterrupted lineage of marks therefore reaches the
+last split. The lineage can branch while the circuit itself has degree
+two. An unmarked parent can generate two marks, one possibly a separate
+birth. Parity applies to all children together, including such births.
+
+### What the law forces and what the orbit does
+
+For a birth at D=2^k the first perimeter is three. Each refinement
+doubles the length and adds the number of three-step passages, at
+least one. Hence the final unit perimeter L satisfies
+
+    2D−1 ≤ L ≤ 3^k.
+
+Both bounds are attainable over arbitrary seeds for D<N. In the D+1
+consecutive bits from t to t−D put a single one at the midpoint for
+the minimum. This gives two single-endpoint pulses and a double-endpoint
+word. Each single pulse splits in two, while the double reproduces that
+same trio. For the maximum set bit i to one when min(i,D−i) is nonzero
+modulo three. The two halves and their XOR are three phases of repeating
+011, forcing three-way splits throughout this finite patch.
+
+At D=4 only 7 and 9 occur. At D=8 the exact list is 15, 16, 17, 18,
+19, 21, 23, 27. An independent construction joining unit faces checked
+the traces for all 512 nine-bit inputs.
+
+**Survey.** Two blocks of 63,489,024 consecutive anchors each on the
+249 all-ones orbit, with preceding history included at block boundaries.
+For every dyadic stride through 128, add the three finer open lengths.
+Pass that sum upward only for an open face. For a birth record it as
+a separate perimeter and pass zero. At stride 128 the results were
+
+| Block start in bits | Births | Shortest | Mean | Longest |
+|---|---:|---:|---:|---:|
+| 0 | 7,691,057 | 274 | 683.648 | 1,400 |
+| 10^70 | 7,936,610 | 406 | 732.339 | 1,449 |
+
+For uniform independent seed bits conditioned on a birth the mean is
+3(5/2)^(k−1), about 732.422 here. Given the coarser boundary word,
+each new midpoint is a nonempty XOR of still-unrevealed odd positions
+in the finer word by iterated adjacent differences. Each active segment
+thus has mean offspring 2.5. Siblings need not be independent. The
+survey windows contain overlapping patches from one deterministic orbit.
+
+Two births with identical six initial bits in the first block illustrate
+the remaining freedom. Their successive perimeters are
+
+    t =  4,031,873       3    7   15   31   63   127    274
+    t = 35,536,805       3    9   27   81  211   561  1,400
+
+Even the first refinement after birth is undetermined by that local
+state. The law constrains possibilities without selecting the history.
+
+### The finest marks retain the entire 249 stream
+
+Suppose two streams agree on q at d=1 everywhere. Their difference Z
+obeys 1L. It cannot contain 010 because flipping just the central bit
+flips q. It cannot contain 0011 because adjacent differences would
+give 010 shifted by N. A nonzero Z is periodic by finite reversibility
+and contains both symbols. A run of at least two zeros would end in
+0011 since isolated ones are forbidden. Finally 111 would give 00 by
+adjacent differences. Thus zeros occur singly and ones in pairs.
+
+The only nonzero candidate is repeating 011 up to shift, possible
+exactly for N ≡ 2 (mod 3). There all three phases indeed have constant
+q=1. At 249 only Z=0 remains. The nonlinear and linear descriptions
+therefore have the same exceptional sizes for injectivity. This proof
+uses the complete indexed mark stream. It gives no fixed local decoder,
+no claim about 249 consecutive marks, and no reconstruction from one
+circuit.
+
+## 19. What would count as Level 3?
+
+The square film works because a row spans the delay of the rule.
+Successive comparisons line up and a single run forces a whole region.
+A viewer can track a growing boundary before knowing its individual
+bits. The transferable lesson is to find which relations make many
+events behave as one object. Neither another axis of length N nor a
+particular screen shape is required.
+
+### Working requirements
+
+1. **Derive the objects.** Use the same history and specify how to
+   recognize an instance, its neighbors, and its continuation or end.
+   State which choices of origin, orientation, alignment and scale the
+   observer supplies. Test what survives changing those choices.
+2. **Explain Level 2.** Identify what a new object groups or predicts
+   about triangle births, motions, contacts, textures or closures.
+   An exact recoding of individual bits can still leave this whole
+   question unanswered. Check whether the correspondence works both
+   ways and identify any lost distinctions.
+3. **Recover a symmetry.** Exhibit a uniform local composition law
+   and specify which roles can be exchanged or inferred. Test the
+   allowed configurations, including ties and empty regions. A visual
+   resemblance or a correlation on one orbit is insufficient.
+4. **Show coherent behavior and predictive closure.** Name the clock,
+   give the state available to the observer and predict what happens
+   next using that vocabulary. Distinguish a constraint on allowed
+   refinements from a generator of refinements and from time evolution.
+   Account for any extra boundary data and for the cost of obtaining it.
+5. **Test generality and explanatory gain.** Check arbitrary small
+   seeds and distant full-resolution windows at 249, vary N and keep
+   exceptional families visible. Show what becomes easier to predict
+   or explain. Compression is welcome but optional. A lossless change
+   of variables can expose a new law.
+
+A useful candidate can meet only some of these requirements. Reserve
+the stronger claim of an autonomous Level 3 for a description that
+meets them together. Three-dimensional appearance, physical realism
+and quantum behavior are separate hypotheses.
+
+The same history now has several exact descriptions. They retain
+different information and answer different questions.
+
+| Description | What it explains | What it still assumes |
+|---|---|---|
+| Stream | Every event from N successive bits | The gate order |
+| Threads | Continuity, encounters and windings | A mask and a rule for reading the path |
+| Directed active graph | Circumference | Event identity and local arrows |
+| Aligned triangles | Three-way constraints on edges and textures | Registration, codes and neighbors at ties |
+| Width queue | Every next structural event and its duration | Ordered gaps of all sizes and a front |
+| Stars | Exact 1L evolution of a geometric bit | Identified locations, no new triangle dynamics |
+| Circuit marks | Symmetric parity and persistent lineages | A scale direction and unresolved finer choices |
+
+### Test for autonomy
+
+For a proposed description D of a state, choose its clock first. Let
+F advance the underlying state by the corresponding interval, possibly
+to a specified return event. Exact closure asks for a rule G such that
+
+    D(F(U)) = G(D(U)).
+
+A decisive counterexample is a pair U,V with D(U)=D(V) but different
+next descriptions. If durations are observable, they must agree too.
+For approximate laws report predictive errors on unseen histories and
+the cost of retaining residual information. A fit conditional on the
+object surviving should be scored separately from survival itself.
+
+This gives a concrete test for proposed analogues of physical objects.
+Specify how to identify a structure through change, which perturbations
+preserve it, and how an encounter affects a subsequent process. To test
+for emergent geometry, define neighbors by those interactions, measure
+how many distinct objects are reachable within a given number of steps,
+and check whether independent types of object agree. Control for the
+ring seam, finite size, chosen clock and the alignment rule. Neither
+a third spatial dimension, a physical theory of time, an internal
+observer nor equivalence of classical and quantum computation follows
+from the results here.
+
+## 20. Novelty assessment
+
+The initial review covered the foundations and thread analogies.
+A narrower follow-up checked the geometric constructions below.
+This is a ranking of claims worth investigating. Priority remains open.
 
 **Established foundations.** Sequential 1L uses the local function of
 elementary cellular automaton Rule 60. Update order is essential when
@@ -736,33 +1445,101 @@ in other terminology. Compare with homology of periodic circuit flows,
 binary vertex models and sequential dynamical systems before claiming
 novelty. The numerical size of a period alone is weak evidence.
 
-## 14. Recommended research programs
+**Structural results to investigate for prior art.** The texture rule
+specializes the dyadic identity. The queue has a short derivation from
+runs and a first-return condition. The combination of boundary extension,
+texture transport, reversible width evolution and a period formula in
+terms of completed shapes is worth comparing with existing work on
+additive cellular automata, run-length encodings, induced maps, integer
+compositions and substitution systems. Reproducing a large finite search
+validates examples. It does not establish historical priority.
 
-1. **Follow the reversal.** Start at gate 501 in the altered case of
-   section 11. Trace both marked inputs backwards to their next turns.
-   Record reconnections and compare with the original history. At the
-   intervention specify how to treat the changed wire at the boundary,
-   since an external flip need not conserve its mark. Seek a structural
-   explanation or a counterexample to the loss of forward readings.
-2. **Test internal use.** Specify the receiver, event selection and
-   readout before varying the inputs. Seek a consequence at a later
-   ordinary gate, with a fixed-gate control experiment. Separate an
-   altered value, a missing event and a different route. Ask whether
-   data alone can supply the observation, respecting the decoder
-   restriction in section 5. A backward trace cannot by itself establish
-   a forward causal effect.
-3. **Reduce the information needed for reconstruction.** Remove arrows
-   from the active graph. Can distinct valid orientations yield different
-   circumferences? Bound the neighborhood needed to recover N. Compare
-   what survives in the triple system, a single mask and the full union,
-   and under different schedules realizing the same end-to-end map.
-4. **Prove or disprove unequal forward reunions.** For every nonzero
-   seed and N ≥ 3, must two fixed masks give such a pair? The 54 late
-   cases in section 7 test proposed bounds. A closed walk in section 8
-   may switch masks and reverse direction, so a separate argument is
-   needed.
-5. **Classify periodic threads.** Prove or disprove the Q and Q+1
-   conjectures of section 6. Use gate translation symmetry to reduce
-   the torus to one stream period. Seek an exact winding algorithm
-   that avoids tracing an exponentially long orbit. Compare the
-   resulting invariants with Pauli propagation in CNOT circuits.
+**Revised assessment of the branching geometry.** The local cuts
+are the standard cases of [marching tetrahedra](https://davc.hpc.mil/gettingStarted/Marching_Tetrahedra.html).
+The recursively joined corner patches have the geometry of a finite
+Sierpiński gasket, where [self-avoiding paths](https://www.ms.u-tokyo.ac.jp/journal/pdf/jms070105.pdf)
+are already studied. The star field is a linear filter. Its closure,
+the existence of short and long paths, and an attractive rendering
+are weak claims to novelty. The geometry is selected by a precise
+gluing convention whose physical significance remains unestablished.
+
+**Highest priority for comparison.** The most promising result is the
+combination of a uniquely selected quadratic parity under refinement,
+its interpretation as a forced lineage on a circuit, and the criterion
+for recovering the full stream from the finest marks. The common
+period-three obstruction for two very different observations is
+especially specific. The truth-table search alone is small. A stronger
+contribution would classify which contour histories are realizable and
+relate their evolution to the triangle queue. Check prior work on
+nonlinear observations of additive automata, symbolic dynamics,
+parity constraints on recursive lattices and contour models. The
+six-crossing rank threshold is an exact result for a particular graph,
+sensor and N. Its scaling and dependence on labeled locations matter
+more than the number six in isolation.
+
+Nothing here establishes new fundamental physics, nonlinear elementary
+dynamics, or a classical simulation of general quantum computation.
+
+## 21. Recommended research programs
+
+**First test for the next investigation.** At a fixed stride and
+anchor, encode the ordered splits around a circuit, including their
+ancestry. Compare histories up to cyclic shift and reversal, retaining
+orientation separately as a control. Enumerate short boundary words
+and group identical partial histories. Find the first pairs that
+disagree about the next splits, then test which adjacent marks or
+boundary observations resolve the disagreement. Section 18 already
+rules out the birth state alone. Check whether parity suffices for
+realizability or whether overlapping patches impose further constraints.
+
+**Connect that test back to the film.** At a queue event record the
+incident circuits and which triangle boundaries they touch. Withhold
+the next event. Ask whether this information predicts the side, location
+and elapsed time of the next closure, or resolves an edge tie in section
+15. Compare with widths alone at equal information cost. Test nearby
+anchors and distant blocks at 249 before choosing a display. If the
+only successful predictor reconstructs the full stream first, record
+that dependency. It leaves the object-level question open.
+
+**Geometry control.** Remove addresses, stride labels, face roles and
+inactive crossings. Group rooted active neighborhoods by isomorphism.
+Check for matches with different central shapes or different subsequent
+changes. Compare with the labeled rank thresholds of section 17.
+
+### Complementary programs
+
+1. **Find a smaller closed state.** Start from the exact queue. Delete
+   unit gaps or merge widths below a threshold, then enumerate small
+   return windows looking for the first pair with identical descriptions
+   and different futures. Record what restores predictability. Compare
+   clocks based on all events and on positive closures only.
+2. **Connect the queue to symmetric composition.** Follow the growing
+   entry at each event and record which closure produced each new unit.
+   Determine which aspects of this genealogy survive changes of phase.
+   Test whether local relations among these events select parent pairs
+   and displacements for section 15 without global stream addresses.
+   Establish which boundary profiles suffice at ties.
+3. **Predict textures prospectively.** Take identical empty shapes in
+   different neighborhoods. Predict all eight bits before they appear.
+   Measure coverage, timing, counterexamples and the information cost
+   of the neighborhood. Repeat across N=2^m−e+1 and test whether a
+   second level of composition closes. Separate ordinary overlap from
+   an interaction whose effect a later structure can use.
+4. **Test persistence and intrinsic geometry.** Compare an interaction
+   network formed from queue events with one inferred from the film.
+   Avoid circularity by withholding the original coordinates when
+   testing their recovery. Repeat across sizes, seeds, scales and
+   mirrored or reversed schedules. Look for geometric quantities that
+   independent definitions of an object recover consistently.
+5. **Resolve the moving observation experiment.** Follow the two marked
+   inputs at gate 501 in the altered case of section 11. Specify the
+   intervention boundary since a flip need not conserve its mark. Seek
+   a proof or counterexample for the loss of forward continuation.
+   Test a later fixed-wire consequence separately. A mask supplied
+   externally remains an assumption even if fixed throughout.
+6. **Finish the thread problems.** Prove or disprove the Q and Q+1
+   conjectures of section 6, seek an efficient winding calculation,
+   and determine whether every nonzero seed at N≥3 admits unequal
+   forward reunions. The 54 late cases in section 7 test proposed
+   bounds. Section 8 allows changes of mask and direction. Investigate
+   whether removing the arrows still permits reconstruction of N.
