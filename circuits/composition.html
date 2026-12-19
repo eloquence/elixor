@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Composition · Event circuits · Elixor</title>
+<style>
+*{box-sizing:border-box}
+body{background:#080e15;color:#e5edf1;max-width:1760px;margin:auto;padding:16px 3vw;font:15px/1.45 system-ui}
+header,nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header,nav,button,select,output,small{font:13px/1.45 ui-monospace,monospace}
+header{border-bottom:1px solid #293847;padding-bottom:12px;letter-spacing:1.5px;color:#95b9c9}
+a,.mint{color:#75eed2}.amber{color:#ffb773}.pink{color:#f3a5db}
+h1{font:normal clamp(30px,4vw,47px)/1.1 Georgia,serif;margin:16px 0}
+p,small{color:#a7bdcd;margin:8px 0}
+button,select{cursor:pointer;background:#162431;border:1px solid #344858;color:inherit;padding:6px 10px;border-radius:5px;max-width:100%}
+button:hover,select:hover{border-color:#75eed2}button:disabled{opacity:.45}
+button[aria-pressed=true],#enter{background:#7ce6c8;color:#09171b;border-color:#7ce6c8}
+main{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:13px;margin:12px 0}
+section,aside{background:#101a24;border:1px solid #293847;border-radius:9px;min-width:0;padding:12px}
+canvas{display:block;width:100%;background:#050a10;border-radius:4px;margin:10px 0}
+#map{height:clamp(380px,61vh,870px);touch-action:none;cursor:crosshair}
+#sourceMap{height:190px}
+#key{display:grid;gap:3px;margin:10px 0}
+#key button{display:flex;justify-content:space-between;background:#111e29;border:1px solid transparent;text-align:left;padding:4px 8px;position:relative}
+#key button:hover,#key button.active{border-color:currentColor}
+#key button::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--share);background:currentColor;opacity:.1}
+#message{min-height:42px}
+#preview{display:block;min-height:40px}
+output{overflow-wrap:anywhere}
+#totals{color:#a5c1d2}
+@media(max-width:900px){main{grid-template-columns:1fr}#map{height:50vh;min-height:320px}header{letter-spacing:0}#sourceMap{height:240px}}
+</style>
+<header><a id="back" href="index.html">← EVENT CIRCUITS</a><span>ELIXOR &nbsp; / &nbsp; 249</span><a id="depth" href="depth/index.html">INTERIOR SPACE →</a></header>
+<div class="bar"><h1>Composition</h1>
+<nav><button id="up">← Previous layer</button><output id="title"></output><button id="enter">Enter contributor →</button></nav>
+</div>
+<output id="totals"></output>
+<main>
+<section>
+<div class="bar">
+<nav><button id="sources">Contributors</button><button id="copies">Two copies</button><button id="solo">Isolate</button></nav>
+<nav><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></nav>
+</div>
+<canvas id="map" aria-label="Folded circuit colored by the contributing circuits from the next interior"></canvas>
+<nav><button id="prev" aria-label="Previous switch">←</button><button id="jump">Inspect switch</button><button id="next" aria-label="Next switch">→</button><output id="position"></output></nav>
+<p id="message"></p>
+</section>
+<aside>
+<div class="bar"><span>Next interior</span><output id="number"></output></div>
+<canvas id="sourceMap" aria-label="Selected interior circuit with contributions highlighted"></canvas>
+<output id="preview"></output>
+<div id="key"></div>
+<nav><button id="less">↑</button><button id="more">↓</button><output id="page"></output></nav>
+<p id="other"></p>
+</aside>
+</main>
+<p>Choose a contributor to isolate its pieces in the large circuit. The small map shows its entire path. Bright edges there supply the large circuit in at least one copy. Enter the contributor to repeat the operation on that path.</p>
+<p>The two copies read the same interior history at bit addresses <i>t</i> and <i>t</i> + 250. Where both have an edge, XOR erases it. A switch marks where the route passes from one copy to the other. Counts refer to individual edges, two per event.</p>
+<script src="model.js"></script><script src="composition-view.js"></script>
+</html>

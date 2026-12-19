@@ -79,8 +79,7 @@ function survey(t, level) {
       if (k < 0) return;
       const sign = node & 1 ? -1 : 1;
       const dx = sign * (k === 0 ? -2 : 1);
-      if (path)
-        path.push({ node, x: turn, y: (2 * ((node >> 1) - (start >> 1)) + turn) / 497, k });
+      if (path) path.push({ node, x: turn, y: (2 * ((node >> 1) - (start >> 1)) + turn) / 497, k });
       turn += dx;
       node = (node ^ 1) + 2 * sign * step[k];
       count++;
@@ -123,5 +122,39 @@ function information(path) {
   }
   return pivots.size;
 }
+
+// Each occupied edge of S is supplied by exactly one of H and H shifted
+// by 250. Translation preserves the vertex class and port number.
+function decompose(path, dual, interior) {
+  const size = path.length - 1;
+  const owners = new Uint32Array(2 * lengthBits);
+  for (const [i, loop] of interior.loops.entries()) {
+    for (const p of interior.lift(loop)) owners[p.node] = i + 1;
+  }
+  const ids = new Uint32Array(size),
+    copies = new Uint8Array(size);
+  const groups = new Map(),
+    switches = [];
+  for (let i = 0; i < size; i++) {
+    const { node, k } = path[i];
+    const bit = N + (node >> 1) - offset[k] - (node & 1 ? step[k] : 0);
+    if ((dual[bit] ^ dual[bit + 250]) !== 1) throw Error('Inconsistent interior');
+    const copy = (copies[i] = dual[bit + 250]);
+    // Zero denotes an unresolved path. Both ends must belong to a closed
+    // loop in the interior crop for a positive circuit identification.
+    const id = (ids[i] = owners[node + 500 * copy] || 0);
+    if (!groups.has(id)) groups.set(id, { id, count: 0, first: i, direct: 0 });
+    const group = groups.get(id);
+    group.count++;
+    if (!copy) group.direct++;
+  }
+  for (let i = 0; i < size; i++) {
+    const prev = (i + size - 1) % size;
+    if (copies[i] !== copies[prev]) switches.push(i);
+    else if (ids[i] !== ids[prev]) throw Error('Disconnected source');
+  }
+  const ranked = [...groups.values()].filter((g) => g.id).sort((a, b) => b.count - a.count);
+  return { ids, copies, ranked, groups, switches };
+}
 if (typeof module !== 'undefined')
-  module.exports = { survey, inside, seed, stream, information };
+  module.exports = { survey, inside, seed, stream, information, decompose };

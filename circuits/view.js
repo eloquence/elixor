@@ -15,6 +15,8 @@ let t,
   anim;
 function sync() {
   const params = new URLSearchParams({ t, level, index, entry });
+  $('depth').href = 'depth/index.html?' + params;
+  $('composition').href = 'composition.html?' + new URLSearchParams({ t, level, index });
   try {
     history.replaceState(null, '', '?' + params);
   } catch {}

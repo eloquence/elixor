@@ -70,3 +70,43 @@ for (const [t, length, count, wound] of [
     }
   });
 }
+
+test('composition assigns edges and detects cancellation across the winding seam', () => {
+  const { decompose } = require('./model');
+  for (const t of [0n, 64n * 62001n, 10n ** 70n]) {
+    const current = survey(t, 0),
+      interior = survey(t, 1);
+    const p = current.lift(current.loops[0]);
+    const { ids, copies, switches, groups, ranked } = decompose(p, current.dual, interior);
+    assert.equal(
+      [...groups.values()].reduce((sum, g) => sum + g.count, 0),
+      p.length - 1,
+    );
+    if (!t) {
+      assert.equal(ranked.length, 4911);
+      assert.equal(ranked[0].count, 31673);
+      assert.equal(switches.length, 85872);
+      assert.equal(switches[0], 0);
+      assert.ok(!groups.has(0));
+    }
+    if (t === 10n ** 70n) assert.equal(groups.get(0).count, 5643);
+    // Index actual interior edges by face and port, independently of vertex ownership.
+    const edge = (path, i) =>
+      3 * ((path[i].node & 1 ? path[i + 1] : path[i]).node >> 1) + path[i].k;
+    const owner = new Uint32Array(3 * 16 * 62001);
+    for (const [id, loop] of interior.loops.entries()) {
+      const q = interior.lift(loop);
+      for (let i = 0; i < q.length - 1; i++) owner[edge(q, i)] = id + 1;
+    }
+    for (let i = 0; i < p.length - 1; i++) {
+      assert.equal(ids[i], owner[edge(p, i) + 750 * copies[i]] || 0);
+    }
+    for (const i of switches) {
+      const k = 3 - p[i].k - p[(i + ids.length - 1) % ids.length].k;
+      const bit = 249 + (p[i].node >> 1) - (p[i].node & 1 ? [1, 249, 0] : [0, 1, 249])[k];
+      assert.equal(current.bits[bit], 0);
+      assert.equal(current.dual[bit], 1);
+      assert.equal(current.dual[bit + 250], 1);
+    }
+  }
+});
