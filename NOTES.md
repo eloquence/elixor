@@ -32,9 +32,12 @@ their precise relation to the triangle processes remain open.**
 | 17 | What geometry and information follow from sharing dyadic equations? |
 | 18 | What forces circuits to persist, and what does their nonlinear mark preserve? |
 | 19–21 | What must Level 3 explain, what may be novel, and which tests come next? |
+| 22 | Where should we look for the equivalent of the film operation? Ten ranked hypotheses. |
+| 23 | Which research tools are worth rebuilding, and how should we check them? |
 
 For the shortest route to the structural results read sections 1–3,
-then 13–19. The derivations use the original 1L rule throughout.
+then 13–19. For the next discovery experiment start with section 22.
+The derivations use the original 1L rule throughout.
 Masks, searches, measurements and one-time interventions are explicitly
 introduced by the investigator.
 
@@ -1359,6 +1362,13 @@ particular screen shape is required.
    or explain. Compression is welcome but optional. A lossless change
    of variables can expose a new law.
 
+Distinguish three milestones. **Emergence** means we can recognize
+coherent behavior before we have a rule for it. **Symmetry** means
+we can state and test relations between instances. **Autonomy** means
+we can continue the history in this vocabulary alone, possibly on a
+clock of its own. We saw triangles long before finding the queue.
+Require the same patience here. Seek emergence and symmetry first.
+
 A useful candidate can meet only some of these requirements. Reserve
 the stronger claim of an autonomous Level 3 for a description that
 meets them together. Three-dimensional appearance, physical realism
@@ -1482,7 +1492,7 @@ dynamics, or a classical simulation of general quantum computation.
 
 ## 21. Recommended research programs
 
-**First test for the next investigation.** At a fixed stride and
+**First test for the circuit candidate.** At a fixed stride and
 anchor, encode the ordered splits around a circuit, including their
 ancestry. Compare histories up to cyclic shift and reversal, retaining
 orientation separately as a control. Enumerate short boundary words
@@ -1543,3 +1553,249 @@ changes. Compare with the labeled rank thresholds of section 17.
    forward reunions. The 54 late cases in section 7 test proposed
    bounds. Section 8 allows changes of mask and direction. Investigate
    whether removing the arrows still permits reconstruction of N.
+
+## 22. Ten hypotheses for the next film operation
+
+**What relation between processes could do what the delay N did for
+bits?** The original film put related events next to each other without
+specifying a triangle. Try to repeat that act of discovery. Choose
+what is adjacent and what advances, expose every event, and leave the
+shape of any resulting object unspecified.
+
+The ranking is a judgment of elegance, independent of likelihood.
+Prefer a relation already used by the dynamics, an intrinsic clock,
+few choices for the observer and a rule that works across sizes.
+Break ties in favor of a representation readable in both directions.
+These are untested proposals. The identities they use are established
+in the preceding sections.
+
+### 1. Put each event beside the events that use its outputs
+
+The film's fixed delay may become a variable delay at the next level.
+Give each part appended by the width queue a ticket in order of issue.
+When it reaches the front, record the consuming event and whether the
+part grows or closes. Draw a point at (issuing event, consuming event)
+for every ticket, distinguishing the two roles. Keep repeated points
+and single-part returns visible. Advance both axes in queue events.
+
+FIFO order guarantees a monotone band. Between resets, output counts
+and alternating input slots even fix the immediate roles. To see beyond
+that bookkeeping, follow each event's outputs to their consumers, then
+those consumers' outputs onward. Record where distinct routes first
+reach the same event. Keep both inputs when tracing the diagram back.
+
+**Prediction.** Groups repeatedly separate and reunite in the same
+order despite changes in widths and delays. Compare the order and depth
+of reunions with a FIFO control that permutes output counts within a
+cycle, rejecting orders that exhaust the queue prematurely. If similar
+reunions are equally common there, FIFO alone may explain the display.
+
+### 2. Let the queue choose when a row ends
+
+At an event boundary mark the rear of the current queue. End the row
+at the first event that has consumed every part present at the start.
+Mark the new rear and repeat. Draw one cell per consumed part in order,
+showing its width and role. When an event straddles the mark, keep the
+pair together and flag the extra part. Leave rows at their true lengths.
+
+**Prediction.** A whole sweep of the current population is the natural
+tick. Neighboring groups drift, divide or rejoin over several sweeps.
+Move the initial mark through every possible phase on small orbits.
+Discard patterns tied to the left margin, excess part or padding.
+
+### 3. Use returns to the same population as parentheses
+
+Let K be the number of queue parts. At each event K changes by h−1,
+where h is the emitted side including zero. Draw the walk of K. For
+each upward crossing of an integer level, join it to the first downward
+crossing back through that level. A large closure opens several such
+intervals at once. Order the resulting nested intervals by event time.
+
+**Prediction.** A large triangle initiates a reproducible sequence of
+smaller processes before the population returns. Nesting itself is
+automatic. Compare the ordered contents and durations at equal initial
+height and jump against permutations of the emissions over a cycle.
+Keep intervals crossing the observation boundary open.
+
+### 4. Read the film by contacts between completed triangles
+
+Use the exact partition of zero sites in section 16. For every occupied
+site inspect the three lines through it in the film's edge directions.
+On each line record the two triangle identities if the immediately
+opposite sites belong to distinct triangles. Join those triangles,
+retaining direction and multiplicity. Reveal contacts in order of the
+later completion, using unwrapped addresses across frame edges.
+
+**Prediction.** Chains of contacts carry a recurring orientation or
+width pattern through replacement of every original triangle. Test
+whether a chain's earlier contacts predict the next participant's
+side beyond the last pair's sizes and orientation. Check against
+reassigning contacts while retaining each triangle's contact counts.
+
+### 5. Follow the partners of a growing gap
+
+Each ordinary queue event continues a as a+1 while b closes. Follow
+that growing part until it closes in turn. Write the successive partner
+sides b−1, including zeros, along one row per lifetime. Order rows by
+birth, breaking simultaneous births by queue order. End all remaining
+lifetimes at the single-part reset and start fresh with its units.
+
+**Prediction.** Different triangles undergo the same ordered sequence
+of encounters while growing to different final sizes. Length alone
+reports the number of growth steps. Withhold the last encounter and
+test what the earlier partner sequence adds to knowing age and current
+queue length. Check both birth and closure alignment.
+
+### 6. Put equal stretches of process history beside one another
+
+Index every queue event by i and write its emission h[i], retaining
+zeros. Mark (i,j) exactly when h[i]=h[j]. Consecutive diagonal marks
+give the length of a shared history without choosing a word length.
+Repeat for full event pairs (a,b), giving the reset its own symbol.
+
+**Prediction.** Entire episodes recur, diverge and resume in the same
+order at different times. Look for repeated sequences of diagonal
+runs separated by the same interruptions. Exclude self-matches and
+whole-period copies. Compare with controls preserving frequencies
+of adjacent emissions, especially long stretches dominated by zeros.
+
+### 7. Let every admissible triangle alignment participate
+
+For each dyadic displacement in section 15 keep every nonempty
+overlap. Record a relation between its two parents and the maximal
+output triangle containing the overlap. Retain the three edge ties
+and the stride. Inspect successive layers of doubled stride, joining
+relations that share an actual triangle. Begin with all powers below
+N, then extend the ceiling and check which features survive.
+
+**Prediction.** The many possible registrations organize into families
+that repeatedly select the same edge roles. Withhold one layer and
+test whether adjacent layers predict which ties extend and by how
+far. Control for the greater number of overlaps available to large
+triangles and for the chosen scale ceiling.
+
+### 8. Read circuit refinement across successive anchors
+
+For every t place the marks q(t,d) of section 18 in a column, one
+row per dyadic d with 2d<N. Move by one address. Keep blank faces
+and births distinguishable. Between neighboring scales use the three
+actual child addresses for adjacency, including children outside the
+visible window. No circuit is selected in advance.
+
+**Prediction.** Marks from different births share extended histories
+that recur as the anchor advances. Separate meetings forced by shared
+addresses and four-way parity from additional regularities. Test
+whether a neighborhood predicts a later triangle closure better than
+the same number of finest marks. Do not count the guaranteed survival
+of one lineage as a discovery of temporal persistence.
+
+### 9. Use the smaller recurrence as a clock inside the larger one
+
+At 249 attach the eight-bit successor code of section 14 to every
+completed triangle. Partition codes into cycles under the reversible
+size-eight recurrence. Use one column per closure and one row per
+successive recurrence step, marking the steps at which that column's
+code reaches the least word of its cycle. Keep the cycle identity.
+Use the corresponding code lengths at other sizes in the same family.
+
+**Prediction.** Neighboring closures maintain or recover relative
+phase even when their sizes and positions change. Within each cycle
+change the reference word and test which relationships survive.
+Compare with codes permuted among equal sides. Exclude phase matches
+already forced by overlapping crops. A successor code becomes available
+only when its later bits have been observed.
+
+### 10. Identify histories by the futures they permit
+
+For a fixed N enumerate small return windows. Group past emission
+words of length r when they admit exactly the same set of next s
+emissions considered as words. Assign one symbol per group. Read
+the sequence of symbols along each orbit, then increase r and s.
+For large N keep observed continuations separate from proved ones.
+
+**Prediction.** A small number of recurring states organize many
+different triangle histories into the same sequences of transitions.
+Look for states stable as both horizons grow. Check withheld orbits
+and measure how many bits the state names require. If the partition
+approaches one name per queue, the apparent simplification came from
+the short horizon. This ranks last because the observer chooses two
+memory lengths and must first build a catalogue of alternatives.
+
+### Where to resume
+
+Start with 1 and 2 on the same queue trace. The first asks which
+events belong together, the second when to advance. Neither assumes
+a shape. Retain the original event indices so any surprising region
+can be traced back to the film. Compare all small nonzero orbits with
+full-resolution windows at 249 near zero and far along the orbit.
+Use permutations only as separate controls. Never feed them back into
+Elixor.
+
+The most interesting human test is whether one can recognize the
+same organization after **all its original constituent triangles have
+been replaced**. Record what lets a viewer follow it, hide a later
+interval and ask what the identification predicts on the other side.
+A novel appearance is a lead. A repeatable relationship that survives
+these checks earns a search for a law of its own.
+
+## 23. What to rebuild if the investigation resumes
+
+The experiments that led to these notes were exploratory. Their code
+and generated results are outside the retained application. The counts
+above document earlier runs. Recompute them before relying on them as
+regression checks. Keep the original Elixor film as an independent
+reference. For section 22, rebuild the following in order of need.
+
+1. **A reversible queue trace with a link back to the film.** Start
+   with the N−1 units of section 16. Give each appended part a unique
+   serial number. Record the event number, starting bit address, parts
+   consumed and issued in order, emitted side and elapsed gates. Log
+   zero emissions and the single-part return. This one trace supports
+   both leading hypotheses without deciding what an object looks like.
+   Verify the inverse on every composition through N=16 and compare
+   positive closures with maximal zero runs in a separately generated
+   stream. The ticket history is a proposed extension to the tested
+   queue, not a result of the earlier experiment.
+2. **Exact access to distant windows.** For the all-ones 1L orbit,
+   compute the inverse shift B using B^N=B+1 over GF(2). Reduce B^(−t)
+   by repeated squaring, using B^(−1)=1+B^(N−1). For 0≤i<N, applying
+   B^i to the seed gives i leading zeros followed by ones. Thus prefix
+   XOR of the reduced coefficients in ascending order gives the N bits
+   beginning at signed address t. Continue by ordinary 1L. Use exact
+   integers for addresses. Cross-check forward, backward and overlapping
+   windows against direct stepping. When entering the queue from a
+   distant window, locate a return with both ends one and retain its
+   offset. Mark unknown origins of existing parts as such.
+3. **A full-resolution survey with replay.** Scan contiguous blocks,
+   carrying enough history across boundaries to cover each comparison.
+   Count a result once by its anchor. Save the size, seed, address,
+   span, clock and exact witness for each finding. A useful interface
+   lets one jump from a surprising aggregate to the contributing events
+   and their original film region. Separate bit, frame and queue-event
+   addresses. A frame at 249 spans 62,001 bits. The two starts in
+   section 18 are bit addresses. Check that changing block size leaves
+   the results unchanged.
+4. **Discovery followed by independent verification.** The most useful
+   feature of the observatory was its ability to surface unfamiliar
+   patches and repeated displacements before we had a vocabulary.
+   Let new examples enter a growing comparison set, retain coordinates
+   and replay exact matches. Then replace a promising score with a
+   testable rule. Overlapping copies of one boundary once looked like
+   a population of separate objects (section 14). Report occurrences,
+   distinct objects and coverage separately. Freeze a proposed rule
+   before evaluating it on distant windows.
+5. **Small exhaustive checks before specialized viewers.** Enumerate
+   local truth tables for candidate symmetries and group histories
+   with equal proposed descriptions to find conflicting successors.
+   Save the smallest counterexample. For linear observations, propagate
+   seed masks and compute rank over GF(2). For contours, compare the
+   fast length recurrence in section 18 against an independent graph
+   assembled from unit faces. Neither linear rank nor a few visually
+   compelling examples certify a nonlinear decoder.
+
+Defer elaborate renderers. The most useful first display would put
+the two proposed arrangements in section 22 beside the same unaltered
+film window, with a shared event selection and exact replay. The
+earlier projections often made the imposed geometry more visible
+than the process. Preserve the ability to inspect unexpected patterns
+before adding detectors for any particular shape.
