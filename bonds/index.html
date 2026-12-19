@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bonds · Elixor</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#83ebcf;--muted:#a0b7c8;--line:#283948;--base:#080e15}
+body{margin:0;background:var(--base);color:#e8f0f3;font:14px/1.5 system-ui}
+main{width:100%;max-width:1800px;margin:auto;padding:0 3vw;background:var(--base);display:flex;flex-direction:column;height:100dvh;min-height:570px}
+header,footer,.row,form,label,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+h1{font:normal clamp(30px,3vw,42px)/1 Georgia,serif;margin:0}
+header a{letter-spacing:1.6px}
+a{color:var(--mint);text-underline-offset:3px}
+a,button,input,select,label,output,.tag,small{font:13px/1.5 ui-monospace,monospace}
+button,input,select{background:#121f2b;color:inherit;border:1px solid #385063;border-radius:6px;padding:7px 11px}
+label,small,.tag{color:var(--muted)}
+label,nav{gap:7px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+input[type=number]{width:84px}
+#stage{position:relative;flex:1;min-height:255px;background:radial-gradient(ellipse at center,#101d2d,#060b12 78%);isolation:isolate;overflow:hidden}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#stamp,#stats,#tools,#status{position:absolute;background:#060b12c9;padding:5px 9px;border-radius:5px}
+#stamp,#stats{left:12px;pointer-events:none}
+#stamp{top:12px;color:var(--mint);letter-spacing:1px}
+#stats{bottom:12px;color:#c4d6e3}
+#tools{bottom:12px;right:12px;background:none;padding:0}
+#status{max-width:75%;width:max-content;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;padding:12px 20px}
+#progress{height:3px;background:#233445}
+#progress div{background:var(--mint);height:100%;transform-origin:left;transform:scaleX(0)}
+footer{padding:14px 0}
+#play{background:var(--mint);color:#071914;min-width:92px;font-weight:bold}
+#slide{font-variant-numeric:tabular-nums}
+#timing{gap:6px}
+#seconds{width:77px}
+#note{margin:0 auto 9px;color:#ffc587}
+#bottom{border-top:1px solid var(--line);padding:10px 0 15px}
+#bottom small{max-width:85ch}
+details{margin:0 3vw;padding:16px 0 30px;max-width:95ch;color:#b5c8d6}
+summary{cursor:pointer;color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ main{min-height:650px;padding:0 12px}
+ header,footer{padding:10px 0;gap:9px}
+ header form{width:100%}
+ form,footer,nav,label{gap:6px}
+ button,input,select{padding:6px 8px}
+ #bottom small{font-size:11px}
+ #stamp,#stats{font-size:11px;left:4px;padding:3px}
+ #tools{right:4px;bottom:5px}
+ #stats{bottom:8px;max-width:53%}
+}
+@media(max-width:520px){
+ main{min-height:720px}
+ #size{width:68px}
+ #bottom{padding-bottom:8px;gap:5px}
+ #sequence{max-width:140px}
+ #timing{width:100%;justify-content:space-between}
+ #play{min-width:75px}
+}
+</style>
+</head>
+<body>
+<main id="player">
+<header>
+<nav><a href="../index.html">← ELIXOR</a><h1>Bonds</h1></nav>
+<form id="settings">
+<label>Universe <input type="number" id="size" min="3" max="4096" required value="249"></label>
+<label>Sequence <select id="sequence"><option value="interiors">Interiors</option><option value="rank">By length</option></select></label>
+</form>
+</header>
+<section id="stage" aria-label="Rotating contact fold">
+<canvas id="view" aria-label="Molecule drawn as bonds in three dimensions"></canvas>
+<output id="stamp"></output>
+<output id="stats"></output>
+<div id="status" role="status">Folding the first molecule…</div>
+<nav id="tools"><button id="fit" title="Reset zoom and rotation">Fit</button><button id="screen">Full screen</button></nav>
+</section>
+<div id="progress"><div id="elapsed"></div></div>
+<footer>
+<nav aria-label="Playback">
+<button id="reset" title="Back to the first slide">First</button>
+<button id="prev" title="Previous slide" aria-label="Previous slide">←</button>
+<button id="play">Pause</button>
+<button id="next" title="Next slide" aria-label="Next slide">→</button>
+<output id="slide"></output>
+</nav>
+<nav id="timing" aria-label="Slide duration">
+<button id="faster" title="Halve the duration">Faster</button>
+<label><input id="seconds" type="number" value="10" min="0.25" max="3600" step="any" required> s / slide</label>
+<button id="slower" title="Double the duration">Slower</button>
+</nav>
+</footer>
+<p id="note" hidden></p>
+<div id="bottom" class="row"><small id="description"></small><a id="inspect" href="../circuits/space/index.html" hidden>Inspect this fold →</a></div>
+</main>
+<details>
+<summary>How the slideshow works</summary>
+<p>Each slide draws all the bonds of one complete circuit from the 1L universe. Color follows the number of hops from its first site. The fold uses equal springs for face, check and hexagon bonds. The 3D coordinates help show the connections.</p>
+<p>Interiors replaces the current ring with its unique interior at the same starting bit and selects the longest complete circuit again. By length walks through the circuits of a single history from longest to shortest, then repeats. Ties follow their first appearance. Sizes that leave remainder two when divided by three use By length because the interior is ambiguous or absent.</p>
+<p>The survey reads 16 full frames through size 512. Above that it reads as many complete rows as fit in 4,194,304 bits. Every bit in the indicated window is used. A circuit crossing the edge of the survey is excluded.</p>
+<p>Each slide makes one turn over the chosen duration. The next fold is prepared in the background. If it needs more time, the current molecule keeps turning. Drag to turn, shift-drag to pan or use the wheel to zoom. Space pauses and the arrow keys change slides.</p>
+</details>
+<script src="../circuits/model.js"></script>
+<script src="../circuits/space/graph.js"></script>
+<script src="../circuits/space/layout.js"></script>
+<script src="../circuits/space/render.js"></script>
+<script src="deck.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

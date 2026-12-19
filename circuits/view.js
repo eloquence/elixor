@@ -15,6 +15,8 @@ let t,
   anim;
 function sync() {
   const params = new URLSearchParams({ t, level, index, entry });
+  $('slideshow').href = '../bonds/index.html?' + new URLSearchParams({ t, level, index, sequence: index ? 'rank' : 'interiors' });
+  $('space').href = 'space/index.html?' + params;
   $('depth').href = 'depth/index.html?' + params;
   $('composition').href = 'composition.html?' + new URLSearchParams({ t, level, index });
   try {

@@ -31,12 +31,14 @@ const N = 249,
 const step = [1, N - 1, -N],
   offset = [0, 1, N];
 function stream(row, length) {
+  const N = row.length;
   const b = new Uint8Array(length);
   b.set(row);
   for (let i = N; i < length; i++) b[i] = b[i - 1] ^ b[i - N];
   return b;
 }
 function inside(row) {
+  const N = row.length;
   // Solve (1 + R^(N+1)) H = S from two tentative initial bits.
   const answers = [];
   for (let i = 0; i < 4; i++) {
@@ -48,11 +50,33 @@ function inside(row) {
   if (answers.length !== 1) throw Error('Ambiguous interior');
   return answers[0];
 }
-function survey(t, level) {
-  let row = seed(N, t - BigInt(N));
+function startingRow(t, level, size = N) {
+  let row = seed(size, t - BigInt(size));
   for (let i = 0; i < level; i++) row = inside(row);
-  const bits = stream(row, lengthBits + N);
+  return row;
+}
+function survey(t, level) {
+  return surveyRow(startingRow(t, level));
+}
+function adjacentRow(data, direction) {
+  if (direction === 1) return data.dual.slice(0, N);
+  // S = H + R^(N+1) H recovers the previous iteration at the same bit.
+  return data.bits.slice(0, N).map((v, i) => v ^ data.bits[i + N + 1]);
+}
+// A movie advances from the preceding survey's interior, without replaying
+// all earlier iterations. The row precedes the first displayed bit.
+function surveyRow(row) {
   const dual = stream(inside(row), lengthBits + 2 * N + 1);
+  return { ...circuitWindow(row, lengthBits), dual };
+}
+// Tracing the original sites is possible even for sizes with no unique interior.
+function circuitWindow(row, lengthBits) {
+  const N = row.length;
+  const step = [1, N - 1, -N], offset = [0, 1, N];
+  const height = 2 * N - 1;
+  // The two lattice steps N-2 and N+1 share a factor of three at N = 2 mod 3.
+  const circumference = height * (N % 3 === 2 ? 1 : 3);
+  const bits = stream(row, lengthBits + N);
   const loops = [],
     seen = new Uint8Array(2 * lengthBits);
   // Even vertex IDs are events. Odd IDs are the translated parity checks.
@@ -79,15 +103,15 @@ function survey(t, level) {
       if (k < 0) return;
       const sign = node & 1 ? -1 : 1;
       const dx = sign * (k === 0 ? -2 : 1);
-      if (path) path.push({ node, x: turn, y: (2 * ((node >> 1) - (start >> 1)) + turn) / 497, k });
+      if (path) path.push({ node, x: turn, y: (2 * ((node >> 1) - (start >> 1)) + turn) / height, k });
       turn += dx;
       node = (node ^ 1) + 2 * sign * step[k];
       count++;
       prev = k;
     } while (node !== start);
-    if (turn % 1491 || count % 2) throw Error('Open circuit');
-    if (path) path.push({ node, x: turn, y: turn / 497, k: port(start, -1) });
-    else loops.push({ start, count: count / 2, wind: turn / 1491 });
+    if (turn % circumference || count % 2) throw Error('Open circuit');
+    if (path) path.push({ node, x: turn, y: turn / height, k: port(start, -1) });
+    else loops.push({ start, count: count / 2, wind: turn / circumference });
   }
   for (let i = 0; i < seen.length; i++) if (!seen[i]) trace(i);
   loops.sort((a, b) => b.count - a.count);
@@ -96,7 +120,7 @@ function survey(t, level) {
     trace(loop.start, path);
     return path;
   }
-  return { loops, lift, dual, bits };
+  return { loops, lift, bits };
 }
 
 // Measure an anchored path, including the intervening check vertices.
@@ -157,4 +181,4 @@ function decompose(path, dual, interior) {
   return { ids, copies, ranked, groups, switches };
 }
 if (typeof module !== 'undefined')
-  module.exports = { survey, inside, seed, stream, information, decompose };
+  module.exports = { survey, startingRow, surveyRow, adjacentRow, circuitWindow, inside, seed, stream, information, decompose };

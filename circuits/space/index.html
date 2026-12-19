@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molecular space · Elixor</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#83ebcf;--gold:#ffbf78;--muted:#a3b8c9;--line:#293a49}
+body{max-width:1700px;margin:auto;padding:18px 3.2vw;background:#080e15;color:#e3edf3;font:15px/1.5 system-ui}
+header,nav,.row,label,.strip{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row,.strip{justify-content:space-between}
+header,button,input,select,output,small,label,figcaption,.tag{font:13px/1.45 ui-monospace,monospace}
+header{border-bottom:1px solid var(--line);letter-spacing:1.6px;padding-bottom:13px}
+a,.mint{color:var(--mint)}.gold{color:var(--gold)}
+h1{font:normal clamp(32px,4vw,47px)/1.1 Georgia,serif;margin:17px 0}
+h2{font:normal 23px/1.2 Georgia,serif;margin:0 0 7px}
+p,small,header,label,figcaption,.tag{color:var(--muted)}
+p{margin:8px 0}output{overflow-wrap:anywhere}
+button,select,input[type=number]{border:1px solid #395064;background:#17232f;color:#e3edf3;padding:6px 10px;border-radius:5px}
+button,select{cursor:pointer}button:hover{border-color:var(--mint)}
+button[aria-pressed=true],#wave{background:var(--mint);color:#09171b;border-color:var(--mint)}
+input{accent-color:var(--mint);min-width:0}input[type=number]{width:88px}button:disabled{opacity:.45}
+.strip,figure,aside{background:#101a24;border:1px solid var(--line);border-radius:8px}
+.strip{padding:10px 12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 309px;gap:14px;margin:14px 0}
+figure{margin:0;min-width:0;overflow:hidden;position:relative}
+#stage{position:relative;background:radial-gradient(ellipse at center,#101d2d,#040910 78%)}
+#styles{padding:10px 12px;border-bottom:1px solid var(--line);gap:6px}
+#styles button{padding:5px 10px}
+#styles button[aria-pressed=true]{background:#263f49;color:var(--mint);border-color:#65bcab}
+#traceTools{padding:9px 12px;border-top:1px solid var(--line)}
+#description{margin:8px 0 0;color:#dbe7f0}
+#traceCount{font-size:12px;color:var(--gold)}
+canvas{display:block;width:100%}
+#view{height:clamp(415px,59vh,820px);cursor:grab;touch-action:none}
+#view:active{cursor:grabbing}
+#stamp,#busy{position:absolute;pointer-events:none;top:12px;left:14px;background:#050b13ce;padding:4px 8px;border-radius:4px}
+#busy{top:45%;left:50%;transform:translateX(-50%);padding:10px 16px}
+figcaption{padding:11px 14px;border-top:1px solid var(--line)}
+aside{padding:15px;min-width:0;font-size:14px}
+#plot{height:140px;margin:8px 0;cursor:crosshair;touch-action:none}
+#radius{width:100%;margin:12px 0}
+hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+#totals{display:block;margin:10px 0 4px;color:var(--mint);font-size:15px}
+#method{color:#dbe7f0}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;max-width:110ch}
+#comparison{display:grid;grid-template-columns:1fr minmax(50%,550px);align-items:start;gap:24px;border-top:1px solid var(--line);margin:18px 0;padding-top:20px}
+table{border-collapse:collapse;font:13px/1.5 ui-monospace,monospace;text-align:right}
+th,td{font-weight:normal;border-bottom:1px solid var(--line);padding:4px 6px}
+th{color:var(--muted)}td:nth-child(4){color:var(--mint)}
+td:last-child{background:linear-gradient(to right,#264354 var(--fill),transparent var(--fill))}
+summary{cursor:pointer;color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:940px){main,#comparison{grid-template-columns:minmax(0,1fr)}#view{height:50vh;min-height:320px}#plot{max-width:550px}table{font-size:11px}th,td{padding:4px 2px}}
+@media(max-width:620px){body{padding:11px}header{letter-spacing:0}.strip,.row,nav{gap:7px}button,select{padding:6px 8px}.strip{margin-top:12px}}
+</style>
+<header><a id="back" href="../index.html">← EVENT CIRCUITS</a><span>ELIXOR / 249 &nbsp; · &nbsp; EXPERIMENT</span></header>
+<div class="row"><h1>Molecular space</h1>
+<nav aria-label="Embedding"><button id="fold">Contact fold</button><button id="spectral">Spectral</button><button id="metric">Distances</button></nav></div>
+<div class="strip">
+<nav>
+<label>Circuit # <input type="number" id="rank" min="1"></label>
+<button id="prev" aria-label="Previous circuit">←</button><button id="next" aria-label="Next circuit">→</button>
+<button id="largest">Largest</button><button id="small">Smallest</button>
+<button id="example" title="Try a medium-sized fold">Example #40</button>
+</nav>
+<nav>
+<label>Scope <select id="scope"><option value="0">One molecule</option><option value="16">All paths · 16 hops</option><option value="32">All paths · 32 hops</option><option value="64">All paths · 64 hops</option><option value="128">All paths · 128 hops</option></select></label>
+<label>Color <select id="color"><option value="distance">Hop distance</option><option value="pair">Pairing</option><option value="cut">Open bonds</option><option value="ink">One ink</option></select></label>
+</nav>
+</div>
+<main>
+<figure>
+<nav id="styles" aria-label="Drawing style">
+<button id="wire">Bonds</button><button id="strand">Filaments</button><button id="weave">Weave</button><button id="facets">Facets</button><button id="parity">XOR fill</button><button id="beads">Beads</button>
+</nav>
+<div id="stage">
+<canvas id="view" aria-label="Rotatable three-dimensional layout of the graph"></canvas>
+<output class="mint" id="stamp"></output><output id="busy" hidden>Calculating…</output>
+</div>
+<nav id="traceTools" hidden>
+<label id="routeLabel">Trace <select id="omit"><option value="2">Face + check</option><option value="0">Check + hexagon</option><option value="1">Hexagon + face</option></select></label>
+<label id="closedLabel"><input type="checkbox" id="closed">Closed only</label>
+<output id="traceCount"></output>
+</nav>
+<figcaption>
+<div class="row"><nav><button id="spin">Rotate</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></nav>
+<span>Drag to turn · wheel to zoom · click a site to measure</span></div>
+<p id="description"></p><p id="key"></p></figcaption>
+</figure>
+<aside>
+<h2>How far can you reach?</h2>
+<p id="source"></p>
+<div class="row"><button id="wave">Send wave</button><button id="full">Show all</button></div>
+<input type="range" min="0" id="radius" aria-label="Distance in hops">
+<div class="row"><output id="hops" class="gold"></output><output id="volume" class="mint"></output></div>
+<canvas id="plot" aria-label="Logarithmic plot of reachable sites versus distance"></canvas>
+<div class="row"><small class="mint">All bonds</small><small class="gold">Path alone</small></div>
+<p id="growth"></p>
+<hr>
+<output id="totals"></output>
+<p id="contacts"></p>
+<button id="home">Return to starting site</button>
+</aside>
+</main>
+<p id="method"></p>
+<p id="scopeNote"></p>
+<section id="comparison">
+<div>
+<h2>What happens when the radius doubles?</h2>
+<output id="reference" class="gold"></output>
+<p>Count sites reached along the original path, within the molecule, and across every pairing. This comparison extends beyond the displayed patch and the 16-frame window.</p>
+<p>For all paths, a growth factor near 4× is typical of a plane. Near 2× is typical of a line. Each hop can move at most 249 bit addresses, with three sites per address, so quadratic growth cannot continue indefinitely.</p>
+<button id="compare">Compare from selected site</button>
+</div>
+<table aria-label="Reachable sites by hop radius">
+<thead><tr><th>Hops</th><th>Path</th><th>Molecule</th><th>All paths</th><th>Growth</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+</section>
+<details><summary>What is measured and what is drawn?</summary>
+<p>Switch drawing styles to keep the camera, graph and site coordinates fixed. Bonds draws one line per pairing. Filaments and Weave round the turns at sites using the midpoints of adjacent bonds. Facets fills a triangle between the three midpoints at each complete site. Beads adds a sphere at each site.</p>
+<p>Filaments traces two pairings at a time. Weave overlays all three choices. Closed only keeps routes completed inside the current scope. An open route may continue outside it. All distance measurements and the wave still use the full graph in this scope.</p>
+<p>XOR fill uses closed routes from one family. Start at zero outside the projection and flip between zero and one at each crossing of a straight bond. Two overlapping interiors cancel. Counting all three families including open routes would count each bond twice and erase everything. The projection depends on the viewing direction and is separate from the recovered 1L interior. The distance wave overlays the binary image when the hop slider is below its maximum.</p>
+<p>Each occupied edge in Event circuits becomes a site. Each of the three pairings supplies one bond per site. Face and check alternate around the original circuit. The hexagon pairing joins folds or leads to another circuit. Every bond costs one hop.</p>
+<p>The graph and hop counts are exact. The three layouts put the same sites in 3D using different rules. Their coordinates can overlap. A crossing or close approach in the picture only counts as a connection if the graph contains a bond.</p>
+<p>The chart plots cumulative site counts against hops, both on log scales. The local exponent is log₂(V(r) / V(r/2)) for even radii, with the corresponding log ratio for odd radii. A line tends toward 1 and a plane toward 2. Boundaries, bottlenecks and saturation can change it. This is a measurement at one scale, not a dimension assigned to the universe.</p>
+</details>
+<script src="../model.js"></script><script src="graph.js"></script><script src="layout.js"></script><script src="render.js"></script><script src="view.js"></script>
+</html>

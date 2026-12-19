@@ -78,6 +78,7 @@ var ECA = {};
   }
 
   function updateLink() {
+    $('#bonds').prop('href', 'bonds/index.html?size=' + settings.size);
     if ($('#universeLink').length)
       $('#universeLabel').unwrap();
     var uri = new Uri(window.location.href);

@@ -1,6 +1,14 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { survey, stream, inside, information } = require('./model');
+const { survey, surveyRow, adjacentRow, stream, inside, information } = require('./model');
+test('interior playback keeps the address fixed in both directions', () => {
+  const t = 10n ** 70n;
+  const first = survey(t, 3);
+  const next = surveyRow(adjacentRow(first, 1));
+  assert.deepEqual(next.bits, first.dual.slice(0, first.bits.length));
+  assert.deepEqual(next.loops, survey(t, 4).loops);
+  assert.deepEqual(adjacentRow(next, -1), first.bits.slice(0, 249));
+});
 test('the interior reproduces every independent seed', () => {
   for (let i = 0; i < 249; i++) {
     const row = Array.from({ length: 249 }, (_, j) => Number(j === i));

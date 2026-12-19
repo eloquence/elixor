@@ -1,6 +1,6 @@
 # Elixor · The Obvious Strangeness of Being
 
-[Event circuits](circuits/index.html) · [Motion](circuits/motion.html) · [One contact](circuits/encounters/index.html) · [Novelty assessment](#novelty-assessment-for-molecules) · [Research priorities](#research-priorities) · [Earlier discoveries](#earlier-discoveries)
+[Bonds](bonds/index.html) · [Event circuits](circuits/index.html) · [Motion](circuits/motion.html) · [One contact](circuits/encounters/index.html) · [Novelty assessment](#novelty-assessment-for-molecules) · [Research priorities](#research-priorities) · [Earlier discoveries](#earlier-discoveries)
 
 ## H0. Event circuits
 
@@ -213,6 +213,97 @@ On the opening circuit, edges 21,398 and 109,108 meet at hexagon
 525,438. They are nearly opposite on a chain of 171,636 edges.
 These are geometric and logical contacts. No force or exchange of
 signals between the stretches has been inferred.
+
+### Distance when all three pairings count equally
+
+In [Molecular space](circuits/space/index.html) each occupied edge
+becomes a site. Each pairing contributes one bond. From the opening
+circuit's first site (X at bit 409,096), 64 hops reach 129 sites
+along the circuit, 1,003 with its internal hexagon bonds, and 5,018
+when paths may leave the circuit. All counts include the starting site.
+
+Let V(r) count sites within r hops in the unrestricted graph, with
+addresses unrolled. Starting at the first site of each survey window's
+longest circuit gives the following growth factors V(2r)/V(r).
+
+| Window start | 128 → 256 | 256 → 512 | 512 → 1,024 | 1,024 → 2,048 |
+|---|---:|---:|---:|---:|
+| Bit 0 | 4.04 | 3.74 | 2.28 | 1.86 |
+| Frame 64 | 4.04 | 3.66 | 2.25 | 1.93 |
+| Bit 10^70 | 4.03 | 3.75 | 2.26 | 2.06 |
+
+**Long-range growth is linear at fixed N.** At every site carrying
+bit i, the pairing at i+N leads to a strictly larger bit address.
+The pairing at i leads to a strictly smaller one. Following each
+direction for r steps gives two disjoint rays beyond the start.
+No hop moves more than N addresses, each with at most three sites.
+Consequently
+
+    2r + 1 ≤ V(r) ≤ 3(2Nr + 1).
+
+Thus log V(r) / log r tends to one. The roughly quadratic growth at
+intermediate distances is an observation at 249. How its range scales
+with N remains open. These counts use only connectivity and are
+independent of the choice of 3D layout.
+
+### What survives a change of drawing?
+
+Holding the contact fold fixed, **Bonds** draws each pairing once.
+It preserves the symmetry of the three pairings with the fewest
+extra choices. The spring layout still supplies the coordinates.
+**Filaments** instead shows continuity under any two pairings. On the
+opening circuit, switching pairings while retaining the same sites
+gives the following decomposition.
+
+| Pairings traced | Closed routes | Sites on closed routes | Open routes |
+|---|---:|---:|---:|
+| Face and check | 1 | 171,636 | 0 |
+| Check and hexagon | 730 | 15,420 | 7,367 |
+| Hexagon and face | 787 | 15,804 | 7,367 |
+
+The selection itself privileges face and check. Each alternate
+family has 14,734 cut ends, two per open route. Its closed routes
+lie entirely inside the selected molecule. These counts depend
+only on connectivity.
+
+**XOR fill** flips a screen bit at each crossing of a projected
+closed route. The result changes with the camera. There is a reason
+to choose one family here. In the formal sum of all three route
+families each straight bond occurs twice, so their combined crossing
+parity vanishes. Keeping only closed routes can break this cancellation
+where the selection cuts paths. This screen parity is distinct from
+the [unique interior history](#the-interior-clock).
+
+### Filaments and ribbons in the 1,023-bit universe
+
+The [first Bonds slide at size 1,023](bonds/index.html?size=1023)
+shows fine, branching filaments alongside broad, twisting ribbons.
+The spring layout and viewing angle affect those appearances. We
+used them to choose sites, then measured the bonds without coordinates.
+
+Start at bit zero of the all-ones history, before taking any interior.
+The 4,100-row window's longest complete circuit has 188,946 events
+and 377,892 sites. Number sites from zero along the circuit, starting
+at the earliest face and taking X first.
+
+| Starting site | 8 hops | 16 hops | 32 hops | 64 hops | 64 hops across all paths |
+|---|---:|---:|---:|---:|---:|
+| Filament · 80,687 | 32 | 64 | 128 | 256 | 6,240 |
+| Ribbon · 319,443 | 81 | 307 | 1,191 | 4,687 | 4,687 |
+
+The first four counts restrict travel to this molecule. Doubling the
+radius doubles the filament count and nearly quadruples the ribbon
+count. Allowing travel into other circuits reverses the comparison
+at 64 hops. The filament's apparent narrowness depends strongly on
+where we draw the molecule's boundary.
+
+**The same local structure occurs twice.** Sites 319,443 and 164,416
+are 1,879 hops apart within the molecule. Their radius-120 neighborhoods
+each contain 16,349 sites. Exchanging check and hexagon labels in one
+neighborhood while keeping face labels fixed gives an exact match of
+the rooted graphs, including bonds between boundary sites. The match
+concerns connectivity. Whether this pattern is common across other
+molecules or sizes remains open.
 
 ### What a fold fixes in the next history
 
@@ -559,13 +650,14 @@ and whether a prediction remains possible before the whole seed is fixed.
 ## Reproducing the molecule results
 
 Run these commands from the repository root. The tests cover the
-player, circuit construction, depth views and selected encounters.
+player, circuit construction, depth views, selected encounters and
+the graph distances used in Molecular space.
 The remaining commands report the survey and band ranks, fold
 statistics and small-molecule continuation results, respectively.
 The earlier experiments below predate these tools.
 
 ```sh
-node --test elixor.test.cjs circuits/circuits.test.cjs circuits/depth/geometry.test.cjs circuits/encounters/encounters.test.cjs
+node --test elixor.test.cjs bonds/deck.test.cjs circuits/circuits.test.cjs circuits/depth/geometry.test.cjs circuits/encounters/encounters.test.cjs circuits/space/space.test.cjs
 python3 -B circuits/survey.py
 node circuits/folds.cjs
 python3 -B circuits/persistence.py
