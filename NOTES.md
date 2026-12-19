@@ -1,50 +1,280 @@
-# Elixor research notes
+# Elixor · The Obvious Strangeness of Being
 
-Elixor updates one bit at a time on a ring. The update order makes a
-difference. It makes the evolution reversible, lets a later bit encode
-comparisons between distant events, and gives a natural way to trace how
-a parity observation depends on the evolving state.
+[Explore event circuits](circuits/index.html) · [Watch the original film](index.html) · [Earlier hypotheses](#earlier-hypotheses) · [Technical reference](#technical-reference)
 
-**What does the transition from bits to triangles teach us about the
-transition from triangles to an unknown Level 3?** At Level 1 a local
-XOR rule advances a ring. At Level 2 the N by N film makes extended
-objects visible. Their boundaries, growth, closure and composition
-admit exact rules. We want to know whether those processes in turn
-form a vocabulary with comparable symmetry and predictive power.
+## H0. Event circuits
 
-The strongest current candidate is a circuit that survives changes
-of resolution. A nonlinear bit marks where it branches in its refinement
-history. The marks obey an exact four-way parity law and the complete
-finest mark stream preserves all information at size 249. Two identical
-births can nevertheless develop very differently. **We have a law
-across scales. Autonomous evolution of the new objects in time and
-their precise relation to the triangle processes remain open.**
+**Can we follow a process after every visible trace of its original
+triangle has disappeared?** Start with [the first circuit](circuits/index.html).
+It visits 85,818 events, doubles back through the history, and winds
+once around the cylinder. Every turn follows from the same XOR rule
+that drew the triangles. No tracking algorithm decides which triangle
+becomes which.
 
-### Reading guide
+There is a second way to see the very same line. Fill the hexagons
+on either side with the bits of another Elixor history. The line
+runs exactly where the bits differ. At size 249 that history is
+unique, and we can repeat the construction on it.
 
-| Sections | Question |
+**H0 is the starting hypothesis for the new investigation.** The
+family of event circuits may have a recognizable succession of its
+own under this repeated change of history. The construction and the
+equivalence of the two readings are established. Whether a viewer
+can recognize a persistent process, or predict its continuation in
+circuit terms, remains open. This was the experiment originally
+called H14.
+
+### How to read the explorer
+
+1. **Follow** moves along the selected circuit. Watch the signed
+   address change in the local view. The order of visits supplies
+   a coordinate along the line. It need not agree with the order
+   of bit updates.
+2. **Small loop** and **Largest** compare the information fixed
+   by two paths. The rank calculation uses the exact address and
+   the occupied connections at each visit. It makes no claim that
+   a silhouette alone identifies a universe.
+3. **Use interior as next universe** applies the same construction
+   to the bits in the hexagons. The address window stays fixed.
+   Each new list is sorted by length. Equal list positions in two
+   iterations have no assumed identity.
+4. **Play this history in 1L** and **Play the interior in 1L** show
+   the two corresponding triangle movies at the same starting bit.
+   Ordinary playback advances by 62,001 bits per frame.
+
+Following, iterating and playing are three different operations.
+Confusing them would prejudge the question of what plays the role of
+time at this level.
+
+### The experiment to do next
+
+Take a circuit and ask **which parts of the next circuit field does
+its presence force?** The first experiment can be exact.
+
+- Fix the occupied ports of one anchored circuit. Vary the seed over
+  all histories satisfying those constraints. Translate observations
+  of the next interior back to the same seed coordinates using the
+  inverse relation below. Section 28 gives the rank and counterexample
+  test.
+- Start with a short loop. If its constraints fix a connected stretch
+  of the next boundary, measure how far the stretch continues before
+  two compatible histories disagree. Save both witnesses. If nothing
+  is forced, add neighboring circuits one at a time.
+- Use the longest circuit as a control. Once a path fixes all 249
+  independent bits, every future detail is determined. A useful
+  circuit law should explain something before that happens.
+- Repeat near the origin and near bit 10^70. Separate a path exiting
+  the observation window from one that closes, and record which
+  conclusions require absolute addresses.
+
+**Novelty and scope.** The claim to investigate is the specific link
+between three-event dependence, circuit winding, and an iterable
+Elixor interior. Binary boundaries and reversible linear filters each
+have elementary explanations. The earlier literature review in
+section 20 predates this construction. Priority for H0 is unassessed.
+An undirected path through addresses does not establish a physical
+worldline, an independent time dimension or quantum equivalence.
+
+### The rule in one line
+
+Read the all-ones ring from left to right, updating in place. If
+S[t] is the bit at address t and N the ring size, then
+
+    S[t] = S[t−1] XOR S[t−N].
+
+Any N consecutive bits specify the full two-sided history. A film
+row spans N bits, a frame spans N rows. Indices start at zero.
+Addition of binary values below means XOR. A mask records which
+initial bits contribute to an observation. Its rank together with
+other masks counts independent constraints on the seed. Products of
+bits mean AND. Lengths, counts and winding numbers use ordinary integers.
+
+### The event in a triangle
+
+Write the unit face as (X,Y,Z) = (S[t],S[t−1],S[t−N]).
+The beginning of a horizontal zero run is exactly 011. This is
+the first-return event of section 16 shifted forward by N bits.
+Every row of a maximal triangle contributes one such event. Faces
+101 and 110 are the corresponding events for the other two edges.
+The three descriptions are permuted by relabeling the three ports.
+Reversing the horizontal reading exchanges 10 and 01 at a fixed
+pair of sites. Reversing the actual dynamics also reverses gate order.
+
+An event fixes two independent binary constraints. Its three nonzero
+linear observations are just its three ports. Two events can share
+a constraint only by sharing a port mask. At N=249 in the search
+range below, all bit addresses have distinct masks. The only possible
+separations are therefore 1, N−1 and N. For two simultaneous 011
+events, only N−1 is consistent. It joins successive row beginnings
+of one triangle. For 101 and 110 the corresponding distances are N
+and 1. Pairwise dependence recovers the three sides of the familiar
+objects.
+
+### The smallest three-way constraints
+
+Look for three occurrences of the same active label whose masks
+are independent in pairs but dependent together. Search all relative
+placements spanning at most two frames. Each three-way dependence
+must use one nonzero mask from each face. Translate the earliest of
+these three bit addresses to zero. For each other address i look up
+the mask at zero XOR the mask at i in a table of individual masks.
+Allow the extra N addresses needed for the faces' offsets. Assign
+each of the three bits to every possible port, discard shared ports,
+and test the rank of the six constraints with and without their values.
+
+For each active label at 249, 119 placements of rank five are
+consistent, 116 of rank five are inconsistent and ten of rank four
+are inconsistent. The film has three unit directions, 1, N and
+N−1. Use shortest distance in these directions and their negatives.
+Diameter one is excluded by pair independence. Exactly two placements
+have diameter two, up to translation. Put u=N−2 and v=N+1.
+
+    (t, t+u, t+u+v)         (t, t+v, t+u+v)
+
+This same minimum appeared at 31, 127, 250 and 251. The metric
+matters. In stream order alone, the shortest consistent placement
+at 249 is (t,t+247,t+250). We chose the metric treating the three
+film directions equally.
+
+### Two connections at every active event
+
+The two placements give these identities for all face values.
+
+    Y[t] + X[t+u] + Z[t+u+v] = 0
+    X[t] + Y[t+v] + Z[t+u+v] = 0
+
+Each is the original XOR equation read at another address. For
+example the first reads S[t−1], S[t+N−2], S[t+N−1]. Use one
+vertex for each face and another for each check of the first kind.
+Each face contributes each of its three ports to exactly one check.
+When the port is one connect the vertices. Index the check by its
+actual XOR address. From face t the three possible connections go to
+
+    X → t+1,    Y → t+N−1,    Z → t−N.
+
+All vertices now have degree zero or two. Following an occupied edge
+leaves only one exit. The second kind of check gives the same graph
+with the two vertex classes exchanged. All three active orientations
+participate. We used the equal-label test to find the geometry, then
+retained every instance of the resulting identities, including mixed
+labels. This construction needs neither an auxiliary mask as in
+section 6 nor a choice of refinement depth as in section 18.
+
+At 249, u=247 and v=250 are coprime. A hexagonal lattice with face
+addresses increasing by u and v along the two basis directions
+therefore wraps onto a cylinder. Its period in lattice coordinates
+is (250,−247). For drawing, take edge steps (−2,0), (1,1), (1,−1)
+for X,Y,Z from a face and the negatives from a check. Multiply the
+vertical coordinate by √3 to obtain equal lengths. The change in
+bit address is (497Δy−Δx)/2. A closed path lifts to a displacement
+that is an integer multiple of (1491,3). That integer is its winding.
+
+### A second reading, and a way to iterate
+
+The same paths are boundaries between unlike bits of another
+ordinary 1L history H, placed in the hexagons. Solve
+
+    S[t] = H[t] + H[t+N+1].
+
+The three adjacent hexagons at a face t are a=H[t−1], b=H[t−N+1]
+and c=H[t+N]. Direct substitution gives (X,Y,Z)=(b+c,a+c,a+b).
+These equalities were checked at every address in the three windows
+below. The two readings agree edge for edge.
+
+The kernel consists of 1L histories with period dividing N+1.
+For such a history H[t−N]=H[t+1], forcing the period-three recurrence
+H[t+1]=H[t]+H[t−1]. Nonzero solutions occur exactly for N congruent
+to 2 modulo 3. Thus at 249 the interior exists uniquely for every
+seed. To reconstruct it, try the four initial bit pairs, extend via
+H[t−1]+H[t]+H[t+1]=S[t−1]+S[t], and check the defining relation
+on N positions with ordinary 1L continuation. All 249 unit seeds
+passed. The transformation can be repeated on H. It is an invertible
+linear change of history commuting with the original evolution.
+
+### Finite survey
+
+Use the all-ones orbit, 16 consecutive frames per window, with both
+vertex classes inside the same address range. Exclude every path
+that touches an edge leading outside. Count one face vertex per
+event, with one intervening check per step. No claim about infinite
+paths follows from the cropped counts.
+
+| First bit | Complete circuits | Winding | Longest in events | Its absolute winding |
+|---|---:|---:|---:|---:|
+| 0 | 16,439 | 3 | 85,818 | 1 |
+| 64 × 62,001 | 17,689 | 2 | 74,370 | 0 |
+| 10^70 | 22,419 | 0 | 86,430 | 0 |
+
+The first window's longest visits addresses 409,096 through 738,079
+in nonmonotone order. Its 171,636 vertices involve 131,966 distinct
+face addresses because the two classes can refer to the same face.
+The exact anchored path fixes two occupied ports at every vertex.
+Propagating those masks as in section 28 gave rank 249 for the
+longest circuit in each window and rank eight for a six-event
+example in each. The shape without its address was not tested.
+
+This geometry supplies paths with no matching of triangles by eye.
+They are undirected and can turn back in gate time. They also
+share underlying data. Each stream bit appears on three edges.
+For the first window's longest circuit, 92,296 bit addresses have
+some of their edges on that circuit and others elsewhere. Toggling
+just the circuit would violate these identifications. It remains
+open whether the family of circuits has a useful evolution in its
+own vocabulary and what, if anything, persists under iteration.
+
+### Reproduction
+
+Run `node --test elixor.test.cjs circuits/circuits.test.cjs` to
+check the players' models, the basis seeds, and the short and long
+circuit examples. Run `python3 circuits/survey.py` for the independent
+placement search, interior checks and three complete window counts.
+
+## Earlier hypotheses
+
+The original question was what the transition from a binary ring
+to a movie of triangles suggests about a further level. The film
+chooses adjacency and a clock, then lets the objects reveal themselves.
+Stacking frames or decorating the same pixels left the triangles
+visually dominant. Changing what counts as a neighbor proved more
+fruitful. The identifiers below belong to that earlier search.
+
+| ID | Idea | What carried forward |
+|---|---|---|
+| H01 | Connect issuers to consumers | FIFO already explains much of the reunion pattern. A cut survives by following the sweep clock. |
+| H02 | Let the queue end each row | The next row starts at the first return at least N−1 bits later. Different starting phases can merge. |
+| H03 | Nest returns to the same population | Two surviving width differences explain the break in a 402-event repetition. Exact imitation cannot outlast every initial lineage. |
+| H04 | Connect triangles across occupied sites | Proposed. Directional contacts may distinguish genuine interaction from proximity. |
+| H05 | Follow a gap's successive partners | Proposed. Partner histories might predict a closure beyond what age already tells us. |
+| H06 | Compare two histories of emissions | Recurrence exposes long agreements near the origin. Full event pairs separate earlier than sides alone. |
+| H07 | Retain every dyadic alignment | Proposed. The edge laws in section 15 give a baseline for testing chains of alignments. |
+| H08 | Read refinement across anchors | Proposed. Section 18 establishes a scale law. Continuation in time remains open. |
+| H09 | Use the smaller recurrence as a clock | Proposed. At 249 the eight-bit texture of section 14 supplies phases to compare. |
+| H10 | Group histories by their possible futures | Proposed. Increase both observation horizons to expose short-lived equivalences. |
+| H11 | Compare complete rings by XOR | Each cell contains a universe. At 249, 480 pairs coincide throughout the movie by an exact identity relating four rows. |
+| H12 | Change which observations constitute a state | Groups of nine can move through complete sections. The conservation law depends on registration and the motion test depends on an observer protocol. |
+| H13 | Ask which triangles must change together | Ten disjoint groups each recover an event after every individual successor has lost all shared constraints with it. |
+
+H13 suggested looking below the completed triangle. With elementary
+events, pairwise constraints recover triangle edges. Three-way
+constraints supply the connections of H0. That change of question
+marks the start of the present branch.
+
+## Technical reference
+
+The numbering below preserves earlier cross-references. The circuits
+of section 18 concern refinement across scales. H0 uses unit events
+and a second copy of the XOR checks. They are different constructions.
+
+| Sections | Contents |
 |---|---|
-| 1–4 | What does the rule preserve, repeat and remember? |
-| 5–8 | How do observations trace paths, compare durations and recover geometry? |
-| 9–12 | What can fixed wires, moving observations and the quantum correspondence express? |
-| 13–14 | How did a visible growth pattern lead to a smaller recurrence inside the film? |
-| 15–16 | How do triangles compose, and how can widths generate the whole history? |
-| 17 | What geometry and information follow from sharing dyadic equations? |
-| 18 | What forces circuits to persist, and what does their nonlinear mark preserve? |
-| 19–21 | What must Level 3 explain, what may be novel, and which tests come next? |
-| 22 | Where should we look for the equivalent of the film operation? Ten ranked hypotheses. |
-| 23 | Which research tools are worth rebuilding, and how should we check them? |
-
-For the shortest route to the structural results read sections 1–3,
-then 13–19. For the next discovery experiment start with section 22.
-The derivations use the original 1L rule throughout.
-Masks, searches, measurements and one-time interventions are explicitly
-introduced by the investigator.
-
-These notes distinguish derivations, finite computations and conjectures.
-All indices start at zero. Addition of bits means XOR, products of bits
-mean AND, and vectors and matrices use the field GF(2). Counts, lengths
-and winding numbers use ordinary integers.
+| 1–4 | Rule, reversibility, periods and scale symmetries |
+| 5–8 | Observations, masks, threads and recovery of circumference |
+| 9–12 | Moving observations and the CNOT correspondence |
+| 13–16 | Triangles, successor textures, composition and the exact queue |
+| 17–18 | Branching geometry and parity under refinement |
+| 19–20 | Criteria for Level 3 and earlier novelty assessment |
+| 21–23 | Comparisons, unresolved questions and experimental methods |
+| 24–28 | Proofs, examples and controls behind the earlier hypotheses |
 
 ## 1. The rule and its symmetries
 
@@ -1385,7 +1615,8 @@ different information and answer different questions.
 | Aligned triangles | Three-way constraints on edges and textures | Registration, codes and neighbors at ties |
 | Width queue | Every next structural event and its duration | Ordered gaps of all sizes and a front |
 | Stars | Exact 1L evolution of a geometric bit | Identified locations, no new triangle dynamics |
-| Circuit marks | Symmetric parity and persistent lineages | A scale direction and unresolved finer choices |
+| Refinement marks | Symmetric parity and persistent lineages | A scale direction and unresolved finer choices |
+| H0 event circuits | Forced turns and an iterable interior at 249 | An anchored geometry and a choice of what counts as succession |
 
 ### Test for autonomy
 
@@ -1473,7 +1704,7 @@ the existence of short and long paths, and an attractive rendering
 are weak claims to novelty. The geometry is selected by a precise
 gluing convention whose physical significance remains unestablished.
 
-**Highest priority for comparison.** The most promising result is the
+**Earlier priority for comparison.** Section 18 highlights the
 combination of a uniquely selected quadratic parity under refinement,
 its interpretation as a forced lineage on a circuit, and the criterion
 for recovering the full stream from the finest marks. The common
@@ -1490,272 +1721,42 @@ more than the number six in isolation.
 Nothing here establishes new fundamental physics, nonlinear elementary
 dynamics, or a classical simulation of general quantum computation.
 
-## 21. Recommended research programs
+## 21. Questions carried forward
 
-**First test for the circuit candidate.** At a fixed stride and
-anchor, encode the ordered splits around a circuit, including their
-ancestry. Compare histories up to cyclic shift and reversal, retaining
-orientation separately as a control. Enumerate short boundary words
-and group identical partial histories. Find the first pairs that
-disagree about the next splits, then test which adjacent marks or
-boundary observations resolve the disagreement. Section 18 already
-rules out the birth state alone. Check whether parity suffices for
-realizability or whether overlapping patches impose further constraints.
+- Can the ordered splits of a refinement circuit predict its next
+  splits? Section 18 rules out prediction from the birth alone.
+  Test adjoining marks and the effect of removing the absolute anchor.
+- How much of the queue can be discarded before two identical
+  descriptions give different closures? Compare the information
+  needed to resolve a tie in section 15 with the cost of predicting
+  a texture in section 14.
+- Do the winding conjectures in section 6 hold? Can we still recover
+  the circumference in section 8 after removing the arrows? Which
+  conclusions about the moving observation in section 11 depend on
+  where the intervention occurs?
 
-**Connect that test back to the film.** At a queue event record the
-incident circuits and which triangle boundaries they touch. Withhold
-the next event. Ask whether this information predicts the side, location
-and elapsed time of the next closure, or resolves an edge tie in section
-15. Compare with widths alone at equal information cost. Test nearby
-anchors and distant blocks at 249 before choosing a display. If the
-only successful predictor reconstructs the full stream first, record
-that dependency. It leaves the object-level question open.
+## 22. What to compare across hypotheses
 
-**Geometry control.** Remove addresses, stride labels, face roles and
-inactive crossings. Group rooted active neighborhoods by isomorphism.
-Check for matches with different central shapes or different subsequent
-changes. Compare with the labeled rank thresholds of section 17.
+The film separates three choices. The next bit lies one gate away,
+the next row N gates away, and the next frame N² gates away. The
+first three experiments changed how events were arranged. Watching
+the transition between frames exposed how much still came from the
+original triangles. H06 and H11 changed the neighbors enough to
+make other structures visible. They left the choice of a clock open.
 
-### Complementary programs
+For a new proposal, vary the adjacency and the clock separately.
+Keep an exact route back to the same history in 1L. Ask which
+observations remain stable, which change, and whether an apparent
+motion comes from the order chosen to display the data. Sections
+24–28 record the experiments in their original order.
 
-1. **Find a smaller closed state.** Start from the exact queue. Delete
-   unit gaps or merge widths below a threshold, then enumerate small
-   return windows looking for the first pair with identical descriptions
-   and different futures. Record what restores predictability. Compare
-   clocks based on all events and on positive closures only.
-2. **Connect the queue to symmetric composition.** Follow the growing
-   entry at each event and record which closure produced each new unit.
-   Determine which aspects of this genealogy survive changes of phase.
-   Test whether local relations among these events select parent pairs
-   and displacements for section 15 without global stream addresses.
-   Establish which boundary profiles suffice at ties.
-3. **Predict textures prospectively.** Take identical empty shapes in
-   different neighborhoods. Predict all eight bits before they appear.
-   Measure coverage, timing, counterexamples and the information cost
-   of the neighborhood. Repeat across N=2^m−e+1 and test whether a
-   second level of composition closes. Separate ordinary overlap from
-   an interaction whose effect a later structure can use.
-4. **Test persistence and intrinsic geometry.** Compare an interaction
-   network formed from queue events with one inferred from the film.
-   Avoid circularity by withholding the original coordinates when
-   testing their recovery. Repeat across sizes, seeds, scales and
-   mirrored or reversed schedules. Look for geometric quantities that
-   independent definitions of an object recover consistently.
-5. **Resolve the moving observation experiment.** Follow the two marked
-   inputs at gate 501 in the altered case of section 11. Specify the
-   intervention boundary since a flip need not conserve its mark. Seek
-   a proof or counterexample for the loss of forward continuation.
-   Test a later fixed-wire consequence separately. A mask supplied
-   externally remains an assumption even if fixed throughout.
-6. **Finish the thread problems.** Prove or disprove the Q and Q+1
-   conjectures of section 6, seek an efficient winding calculation,
-   and determine whether every nonzero seed at N≥3 admits unequal
-   forward reunions. The 54 late cases in section 7 test proposed
-   bounds. Section 8 allows changes of mask and direction. Investigate
-   whether removing the arrows still permits reconstruction of N.
+## 23. Methods worth keeping
 
-## 22. Ten hypotheses for the next film operation
-
-**What relation between processes could do what the delay N did for
-bits?** The original film put related events next to each other without
-specifying a triangle. Try to repeat that act of discovery. Choose
-what is adjacent and what advances, expose every event, and leave the
-shape of any resulting object unspecified.
-
-The ranking is a judgment of elegance, independent of likelihood.
-Prefer a relation already used by the dynamics, an intrinsic clock,
-few choices for the observer and a rule that works across sizes.
-Break ties in favor of a representation readable in both directions.
-These are untested proposals. The identities they use are established
-in the preceding sections.
-
-### 1. Put each event beside the events that use its outputs
-
-The film's fixed delay may become a variable delay at the next level.
-Give each part appended by the width queue a ticket in order of issue.
-When it reaches the front, record the consuming event and whether the
-part grows or closes. Draw a point at (issuing event, consuming event)
-for every ticket, distinguishing the two roles. Keep repeated points
-and single-part returns visible. Advance both axes in queue events.
-
-FIFO order guarantees a monotone band. Between resets, output counts
-and alternating input slots even fix the immediate roles. To see beyond
-that bookkeeping, follow each event's outputs to their consumers, then
-those consumers' outputs onward. Record where distinct routes first
-reach the same event. Keep both inputs when tracing the diagram back.
-
-**Prediction.** Groups repeatedly separate and reunite in the same
-order despite changes in widths and delays. Compare the order and depth
-of reunions with a FIFO control that permutes output counts within a
-cycle, rejecting orders that exhaust the queue prematurely. If similar
-reunions are equally common there, FIFO alone may explain the display.
-
-### 2. Let the queue choose when a row ends
-
-At an event boundary mark the rear of the current queue. End the row
-at the first event that has consumed every part present at the start.
-Mark the new rear and repeat. Draw one cell per consumed part in order,
-showing its width and role. When an event straddles the mark, keep the
-pair together and flag the extra part. Leave rows at their true lengths.
-
-**Prediction.** A whole sweep of the current population is the natural
-tick. Neighboring groups drift, divide or rejoin over several sweeps.
-Move the initial mark through every possible phase on small orbits.
-Discard patterns tied to the left margin, excess part or padding.
-
-### 3. Use returns to the same population as parentheses
-
-Let K be the number of queue parts. At each event K changes by h−1,
-where h is the emitted side including zero. Draw the walk of K. For
-each upward crossing of an integer level, join it to the first downward
-crossing back through that level. A large closure opens several such
-intervals at once. Order the resulting nested intervals by event time.
-
-**Prediction.** A large triangle initiates a reproducible sequence of
-smaller processes before the population returns. Nesting itself is
-automatic. Compare the ordered contents and durations at equal initial
-height and jump against permutations of the emissions over a cycle.
-Keep intervals crossing the observation boundary open.
-
-### 4. Read the film by contacts between completed triangles
-
-Use the exact partition of zero sites in section 16. For every occupied
-site inspect the three lines through it in the film's edge directions.
-On each line record the two triangle identities if the immediately
-opposite sites belong to distinct triangles. Join those triangles,
-retaining direction and multiplicity. Reveal contacts in order of the
-later completion, using unwrapped addresses across frame edges.
-
-**Prediction.** Chains of contacts carry a recurring orientation or
-width pattern through replacement of every original triangle. Test
-whether a chain's earlier contacts predict the next participant's
-side beyond the last pair's sizes and orientation. Check against
-reassigning contacts while retaining each triangle's contact counts.
-
-### 5. Follow the partners of a growing gap
-
-Each ordinary queue event continues a as a+1 while b closes. Follow
-that growing part until it closes in turn. Write the successive partner
-sides b−1, including zeros, along one row per lifetime. Order rows by
-birth, breaking simultaneous births by queue order. End all remaining
-lifetimes at the single-part reset and start fresh with its units.
-
-**Prediction.** Different triangles undergo the same ordered sequence
-of encounters while growing to different final sizes. Length alone
-reports the number of growth steps. Withhold the last encounter and
-test what the earlier partner sequence adds to knowing age and current
-queue length. Check both birth and closure alignment.
-
-### 6. Put equal stretches of process history beside one another
-
-Index every queue event by i and write its emission h[i], retaining
-zeros. Mark (i,j) exactly when h[i]=h[j]. Consecutive diagonal marks
-give the length of a shared history without choosing a word length.
-Repeat for full event pairs (a,b), giving the reset its own symbol.
-
-**Prediction.** Entire episodes recur, diverge and resume in the same
-order at different times. Look for repeated sequences of diagonal
-runs separated by the same interruptions. Exclude self-matches and
-whole-period copies. Compare with controls preserving frequencies
-of adjacent emissions, especially long stretches dominated by zeros.
-
-### 7. Let every admissible triangle alignment participate
-
-For each dyadic displacement in section 15 keep every nonempty
-overlap. Record a relation between its two parents and the maximal
-output triangle containing the overlap. Retain the three edge ties
-and the stride. Inspect successive layers of doubled stride, joining
-relations that share an actual triangle. Begin with all powers below
-N, then extend the ceiling and check which features survive.
-
-**Prediction.** The many possible registrations organize into families
-that repeatedly select the same edge roles. Withhold one layer and
-test whether adjacent layers predict which ties extend and by how
-far. Control for the greater number of overlaps available to large
-triangles and for the chosen scale ceiling.
-
-### 8. Read circuit refinement across successive anchors
-
-For every t place the marks q(t,d) of section 18 in a column, one
-row per dyadic d with 2d<N. Move by one address. Keep blank faces
-and births distinguishable. Between neighboring scales use the three
-actual child addresses for adjacency, including children outside the
-visible window. No circuit is selected in advance.
-
-**Prediction.** Marks from different births share extended histories
-that recur as the anchor advances. Separate meetings forced by shared
-addresses and four-way parity from additional regularities. Test
-whether a neighborhood predicts a later triangle closure better than
-the same number of finest marks. Do not count the guaranteed survival
-of one lineage as a discovery of temporal persistence.
-
-### 9. Use the smaller recurrence as a clock inside the larger one
-
-At 249 attach the eight-bit successor code of section 14 to every
-completed triangle. Partition codes into cycles under the reversible
-size-eight recurrence. Use one column per closure and one row per
-successive recurrence step, marking the steps at which that column's
-code reaches the least word of its cycle. Keep the cycle identity.
-Use the corresponding code lengths at other sizes in the same family.
-
-**Prediction.** Neighboring closures maintain or recover relative
-phase even when their sizes and positions change. Within each cycle
-change the reference word and test which relationships survive.
-Compare with codes permuted among equal sides. Exclude phase matches
-already forced by overlapping crops. A successor code becomes available
-only when its later bits have been observed.
-
-### 10. Identify histories by the futures they permit
-
-For a fixed N enumerate small return windows. Group past emission
-words of length r when they admit exactly the same set of next s
-emissions considered as words. Assign one symbol per group. Read
-the sequence of symbols along each orbit, then increase r and s.
-For large N keep observed continuations separate from proved ones.
-
-**Prediction.** A small number of recurring states organize many
-different triangle histories into the same sequences of transitions.
-Look for states stable as both horizons grow. Check withheld orbits
-and measure how many bits the state names require. If the partition
-approaches one name per queue, the apparent simplification came from
-the short horizon. This ranks last because the observer chooses two
-memory lengths and must first build a catalogue of alternatives.
-
-### Where to resume
-
-Start with 1 and 2 on the same queue trace. The first asks which
-events belong together, the second when to advance. Neither assumes
-a shape. Retain the original event indices so any surprising region
-can be traced back to the film. Compare all small nonzero orbits with
-full-resolution windows at 249 near zero and far along the orbit.
-Use permutations only as separate controls. Never feed them back into
-Elixor.
-
-The most interesting human test is whether one can recognize the
-same organization after **all its original constituent triangles have
-been replaced**. Record what lets a viewer follow it, hide a later
-interval and ask what the identification predicts on the other side.
-A novel appearance is a lead. A repeatable relationship that survives
-these checks earns a search for a law of its own.
-
-## 23. What to rebuild if the investigation resumes
-
-The experiments that led to these notes were exploratory. Their code
-and generated results are outside the retained application. The counts
-above document earlier runs. Recompute them before relying on them as
-regression checks. Keep the original Elixor film as an independent
-reference. For section 22, rebuild the following in order of need.
-
-1. **A reversible queue trace with a link back to the film.** Start
-   with the N−1 units of section 16. Give each appended part a unique
-   serial number. Record the event number, starting bit address, parts
-   consumed and issued in order, emitted side and elapsed gates. Log
-   zero emissions and the single-part return. This one trace supports
-   both leading hypotheses without deciding what an object looks like.
-   Verify the inverse on every composition through N=16 and compare
-   positive closures with maximal zero runs in a separately generated
-   stream. The ticket history is a proposed extension to the tested
-   queue, not a result of the earlier experiment.
+1. **A reversible queue trace linked to the film.** Give each issued
+   part a serial number. Record the event number, starting address,
+   parts consumed and issued in order, emitted side and elapsed gates.
+   Keep zero emissions and the single-part return. Compare positive
+   closures with maximal zero runs in an independently generated stream.
 2. **Exact access to distant windows.** For the all-ones 1L orbit,
    compute the inverse shift B using B^N=B+1 over GF(2). Reduce B^(−t)
    by repeated squaring, using B^(−1)=1+B^(N−1). For 0≤i<N, applying
@@ -1793,9 +1794,660 @@ reference. For section 22, rebuild the following in order of need.
    assembled from unit faces. Neither linear rank nor a few visually
    compelling examples certify a nonlinear decoder.
 
-Defer elaborate renderers. The most useful first display would put
-the two proposed arrangements in section 22 beside the same unaltered
-film window, with a shared event selection and exact replay. The
-earlier projections often made the imposed geometry more visible
-than the process. Preserve the ability to inspect unexpected patterns
-before adding detectors for any particular shape.
+<details>
+<summary>Earlier experiments, proofs and controls (sections 24–28)</summary>
+
+## 24. The first three observatories
+
+**The Obvious Strangeness of Being.** Can we repeat the move that
+made triangles visible, choosing only a neighborhood and a clock?
+Three independent attempts gave two exact connections and a useful
+obstruction. None has yet produced a convincing Level 3.
+
+### 1. When do neighboring events first share a descendant?
+
+Draw one point per issued part, with issuer and consumer as axes.
+Subtracting issuer from consumer exposes the delay. To follow the
+paths, give each event all its consumers as children. A meeting here
+means a common event after the **same number of steps** on both sides.
+Each interval of parents has an interval of children by FIFO order.
+It suffices to follow the last child on the left and the first on the
+right until they coincide.
+
+Consider the cut just before event i. All K parts then in the queue
+belong to the left side. The first output of i is immediately behind
+them. If K is odd and greater than one, a pair straddles the cut.
+That is a meeting. If K is even, the cut survives at the boundary
+before event i + K/2. With K=1 the single-part event consumes just
+one ticket and the cut survives at i+1. Thus the clock of hypothesis
+2 transports precisely the cuts that survive one more generation.
+
+At N=249 the following counts are out of 20,000 consecutive cuts
+after events 0 through 19,999 at each start. The distant start is
+the first return at or after 10^70, two bits later.
+
+| Start | Survive 1 | 2 | 4 | 8 | 16 | 24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Origin | 11,593 | 7,805 | 3,371 | 219 | 7 | 0 |
+| Distant | 10,017 | 5,036 | 1,233 | 84 | 3 | 0 |
+
+At N=15, over the complete 8,192-event all-ones cycle, 514 cuts
+survived four steps and 34 survived eight. Means over 100 shuffled
+cycles were 518.06 and 33.09. Shuffle ordinary emissions, keep the
+reset last, and reject any order reaching one part prematurely.
+This tests FIFO bookkeeping. Permutations need not be realizable
+width queues and can exceed the physical population bound.
+Reunion frequency alone gives little reason to infer a new object.
+
+### 2. A sweep is a first return with a minimum delay
+
+Let t_i be the bit address of a return and K_i its population.
+Mark the rear and consume complete events until the mark is gone.
+
+    F(i) = i + ceil(K_i / 2)
+    t_F(i) = first return address at or after t_i + N−1
+
+The original parts sum to N−1. Every earlier pair consumes less
+than that total. Even populations hit the bound exactly. For odd
+K greater than one the last pair also consumes the first new part,
+of width a+1. The single-part event takes 2N−1 gates. This proves
+both expressions, including the exception.
+
+There is a direct film test. At a return, S[t] and S[t+N−1] are
+ones. The next N−1 updates XOR in K ones in total, so
+
+    S[t+2(N−1)] = 1 XOR (K mod 2).
+
+Away from resets, long survival in experiment 1 therefore reads
+consecutive ones along a film diagonal. This explains why a change
+of coordinates can make an old structure look new.
+
+We checked the clock at every phase of all 303 nonzero orbits for
+N=2 through 16, including inverse and binary first-return checks.
+On the finite event cycles, repeatedly remove phases with no incoming
+F edge. Of 32,767 phases, 9,342 remain on cycles of F. On 66 orbits
+there is more than one such cycle. The first example size is 14.
+The row clock can discard phase information even though the underlying
+queue is reversible.
+
+At 249, take every possible starting event in the first sweep and
+advance each by F. Count distinct event addresses at equal depth.
+
+| Start | Initial | 1 | 8 | 47 | 191 | 1,024 |
+|---|---:|---:|---:|---:|---:|---:|
+| Origin | 124 | 63 | 17 | 5 | 2 | 2 |
+| Distant | 64 | 49 | 27 | 14 | 9 | 4 |
+
+At the origin the last two marks are already one sweep apart at
+depth 191. They follow the same path one step out of phase. Even the
+distant extremes are one sweep apart at 1,024. Count this distinction
+before interpreting persistent lines as independent histories.
+
+### 3. What breaks a repeating sequence of returns?
+
+Each rise opens one interval per level crossed. Each fall closes the
+most recently opened interval. Leave cropped intervals open. For a
+jump from K, take the outer interval ending at the first fall back
+to K. For every unordered pair with equal starting K and h, compare
+the entire emission word through the final zero. Duration is the
+difference of endpoint event indices.
+
+| 20,000 events at 249 | Complete | Eligible pairs | Same duration | Same word |
+|---|---:|---:|---:|---:|
+| Origin | 3,733 | 95,950 | 60,155 | 57,957 |
+| Distant | 4,976 | 158,149 | 35,545 | 33,880 |
+| Origin, both durations ≥8 | 1,497 | 32,335 | 19,049 | 17,324 |
+| Distant, both durations ≥8 | 1,964 | 15,808 | 352 | 0 |
+
+At size 15 the full cycle gave 29,327 exact matches in 124,453
+eligible pairs. Pooling within-cycle counts from 30 shuffles as in
+experiment 1 gave 46,464 in 210,486. Short words contribute heavily.
+Pairs can overlap and a single repeating stretch contributes many
+pairs. These are descriptive counts, with no independence assumption.
+
+**Replay at bit 60,518.** This is event 12,855 from the origin. The
+longest stretch agreeing at lag 13 in those first 20,000 emissions
+has length 402 including the initial word. It starts here with
+
+    0 1 0 0 3 0 0 1 1 0 0 0 7
+
+Compare the queue here with the queue 13 events later at bit 60,581.
+Both have 103 parts. Exactly two slots differ, counting from zero.
+Slot 70 has widths 1 and 5, slot 96 has 5 and 1. These differences
+travel for 389 matching events. At local event 389 slot 70's lineage
+closes with side 7. Its counterpart at 402 closes with side 11.
+At 402 the last original lineage of the first queue, from slot 96,
+closes. This accounts for the break in the apparent period.
+
+**A general limit on imitation.** Align two queues of the same size
+and population. While their emissions agree, their populations stay
+equal. Write their slotwise integer differences. An ordinary matching
+event necessarily has equal second widths. Its action on differences is
+
+    [d, 0, rest] → [rest, d, 0 repeated h times].
+
+Thus every nonzero difference persists unchanged until it arrives
+second, where it must cause disagreement. A single-part queue admits
+no difference at fixed size. Distinct queues need at least two
+nonzero differences because the sum is zero. Consequently a shared
+emission history at equal population that replaces every original
+lineage forces equal initial queues. For two shifts on one orbit
+that would be a genuine period. An imperfect repetition of this
+kind must retain hidden differences somewhere among the survivors.
+
+This narrows the search. Exact repetition of the full emission word
+is too strong a criterion for a transient object that outlives all
+its parts. A different relation might persist through such replacement.
+One candidate for a further test is to compare **the order in which
+initial slots close**. Equalize the starting population, erase widths
+and record that permutation, then use the last closure as the next
+starting mark. Ask whether successive permutations retain recognizable
+relations across complete replacements and changes of population.
+This clock always advances. FIFO brings each part to the front in
+finite time, each continuation increases its width by one, and at
+width N−1 it must close at the reset. This is a proposal only.
+
+### A strip and a movie ask different questions
+
+The first three displays advanced a long strip by a few events or
+one sweep. Most of the visible material simply moved across the
+screen. Some axes also rescaled between ticks. That is useful for
+inspection but a poor test of the motion seen in Elixor.
+
+In the original movie, cell (x,y) in frame f reads
+
+    S[t₀ + x + Ny + N²f].
+
+No addresses are shared by consecutive frames. Yet a shape can
+appear to move continuously. The observation to explain is the
+relationship **between whole frames**. A candidate needs a reason
+for what goes beside what, what fills one frame, and what takes
+the same place in the next frame.
+
+As a baseline, keep all three original strides 1, N, N² and change
+only the quantity displayed. Cover each event's elapsed bit addresses
+with its incoming cut's reunion depth, its two parts' roles and widths,
+or the durations of the population intervals it opens or closes.
+Keep the scale fixed across frames. The sweep experiment marks the
+rear anew at the first return in each frame. The interval experiment
+colors unmatched endpoints separately and uses the outermost interval
+for simultaneous openings. Those boundary choices can cause apparent
+changes. Compare against the unaltered film at the same addresses.
+
+This tests whether the new quantities carry coherent motion on the
+**inherited clock**. It leaves open the more ambitious question of
+whether any of them supplies its own equivalent of the three strides.
+
+## 25. Two histories as the axes
+
+The visual judgment on the first three experiments was that they
+disturbed familiar triangle motion without revealing a new order.
+The next two experiments change adjacency itself. Take two consecutive
+blocks A and B of N observations. Cell (x,y) compares A[x] with B[y].
+The next frame compares B with C. It shares a block but no ordered
+pair of absolute addresses with its predecessor. Comparing A with
+itself instead exposes the symmetry and identity diagonal forced by
+the construction. The choice of N observations is a trial. In
+particular, no law yet singles out N queue events as a complete state.
+
+### Hypothesis 6. Recurrence of triangle histories
+
+Use the first return on or after the requested bit. Each observation
+is a side h, including zero, or the full pair (a,b) with a separate
+reset symbol. Display equality or the length of forward agreement,
+looking beyond the frame edge up to N comparisons. Advancing one cell
+diagonally consumes one symbol of both histories. Any long match
+therefore forces a diagonal. The issue is where the long matches occur.
+
+The table gives maximum agreement at N=249 in one consecutive-block
+frame at each requested bit. Each control uses the same three blocks
+of symbols, traversing their directed adjacent pairs in a shuffled
+Euler trail. This preserves the first and last symbols and every
+adjacent-pair count. The ranges cover 50 trials per entry. A shuffled
+history need not satisfy the queue rule.
+
+| Bit | Sides | Controls | Full pairs | Controls |
+|---|---:|---:|---:|---:|
+| 0 | 93 | 18–29 | 30 | 12–19 |
+| 60,518 | 153 | 10–15 | 49 | 12–19 |
+| 10^70 | 9 | 7–12 | 6 | 3–5 |
+
+At 60,518, cell (236,0) compares events 236 and 249. Their side
+sequences agree for 153 events, up to the break at event 402 in
+section 24. Their first pairs are already distinct, (5,1) and (9,1).
+The known repetition is a positive control for the display. This
+selected passage gives no estimate of typical recurrence.
+
+### Hypothesis 11. Apply the film operation to relations
+
+Use one complete 1L ring per observation. Write U_i for the ring
+starting i sweeps after the anchor. Each cell now holds the **entire**
+ring D(i,j) = U_i XOR U_j with i=x and j=N+y. Its weight, common
+leading zeros and parity are alternative scalar readings. Selecting
+it gives a 1L film seeded by D. With A the sweep operator,
+
+    D(i+1,j+1) = A D(i,j)
+    D(i+N,j+N) = A^N D(i,j).
+
+Thus a diagonal is an ordinary Elixor evolution. All four corners
+of every rectangle XOR to zero, so a first row and column determine
+the whole field. Parity retains this rectangle law. Hamming weight
+generally loses it. Even the full field is generated from one seed.
+For a fixed orbit, shifting the anchor by any number of bits applies
+the same invertible linear shift to every D. **Identities between
+cells cannot change with the frame.** Equal colors alone do not
+establish identical rings.
+
+**The 249 twins.** At bit zero, exact comparison of all 62,001
+consecutive-block cells gives 61,521 distinct rings. There are 480
+pairs and no higher multiplicities. All pairs follow from one identity.
+Since A=R^N and I+A=R^(N−1), (I+A)^N=A^(N−1). At N=249,
+
+    (I+A)^257 = A^248 (I+A)^8    = A^248 + A^256
+    (I+A)^257 = (I+A)(I+A^256)   = I + A + A^256 + A^257.
+
+Cancel A^256. For every seed and every i,
+
+    U_i XOR U_(i+1) = U_(i+248) XOR U_(i+257).
+
+For 1 ≤ i ≤ 240, the first two indices lie in block A and the
+last two in block B. Rearranging gives two pairs of identical cells
+in local display coordinates.
+
+    (i,i+8) and (i+1,i−1)
+    (i,i−1) and (i+1,i+8).
+
+These account for every observed duplicate on the all-ones orbit.
+For example (1,9) and (2,0) generate exactly the same movie. Other
+seeds can have additional coincidences. The same derivation works
+whenever N=Q+1−d for powers of two Q and d, giving the four sweep
+indices 0, 1, N−1 and Q+1, with possible degeneracies.
+
+The two experiments expose different limits. Agreement of observed
+events can break because of concealed widths. Exact agreement of
+whole difference states persists forever. A Level 3 vocabulary
+would still need a recognizable process with its own succession.
+
+## 26. Hypothesis 12. The movie as a section
+
+The original movie gives three readings of one progression, at
+strides 1, N and N². Could choosing a complete set of observations
+and moving between such sets play the role of playback?
+
+### Can a movie be read sideways?
+
+At N=249, propagate a separate binary coefficient for each initial
+bit through the ordinary 1L recurrence. A section is complete if
+the selected masks span all 249 seed coordinates. This is a test
+over every seed, independent of how the all-ones history looks.
+
+| 249 consecutive readings | Stride in bits | Rank | Terms in first linear relation |
+|---|---:|---:|---:|
+| A row | 1 | 249 | 3 |
+| A column | 249 | 249 | 63 |
+| One pixel through successive frames | 62,001 | 249 | 135 |
+
+Term counts include the value being recovered. Each relation is the
+unique dependence among the first 250 readings. Translation of every
+address by the same amount preserves rank because R is invertible.
+Thus each direction supplies a complete initial condition. They
+differ sharply in the simplicity of the rule for the next sample.
+
+### Nine rows across a frame
+
+In the identity of section 25, cancel I+A, which equals the invertible
+R^(N−1). This gives, for any seed, at every column,
+
+    U_i = U_(i+248) XOR U_(i+249) XOR … XOR U_(i+256)
+    F_f(x,y) = XOR of F_(f+1)(x,y+j) for −1 ≤ j ≤ 7.
+
+Continue row addresses through frame boundaries. Wrapping within
+the same square changes the equation. Direct propagation matched
+all 62,748 tested starting bit addresses, including every initial
+frame position.
+
+**A local equation is weaker than a complete description.** Let Z
+advance one row in a column. The actual degree-249 relation is
+P(Z)=(1+Z)^249 + Z^248. The nine-row equality has polynomial
+
+    1 + Z^248 + … + Z^256 = P(Z) (1 + Z + … + Z^7).
+
+The factors are coprime since the second is (1+Z)^7 and P(1)=1.
+The extra solutions are precisely the freedom to add an eight-periodic
+sequence with even parity per period. Such sequences satisfy the
+second factor, and its degree seven accounts for all 128 choices.
+The only one that is itself a valid Elixor column is zero. A sideways
+simulation using just the nine-row equation and arbitrary initial
+data would quietly introduce seven extra bits.
+
+### A two-frame section with a movable boundary
+
+Fix one column. At each height y choose either the later bit L[y]
+or the earlier bit E[y]. Begin with all later readings. Hold y=0
+and y=242 through 248 fixed for now. Each remaining choice obeys
+
+    E[y] = L[y−1] XOR … XOR L[y+7].
+
+**A section is complete exactly when every maximal run of earlier
+choices has length 0 or 1 modulo 9.** Thus one switch works, two
+adjacent switches lose a bit, and nine adjacent switches work again.
+This tests whether the resulting 249 readings determine the whole
+seed. It makes no assumption that the observer retained old readings.
+
+Proof. The later column is a basis. Eliminate all unchanged coordinates
+from the earlier equations. A gap of even one unchanged height makes
+the matrix block upper triangular since an equation reaches only one
+position to the left. For each run of length r its block has ones
+from one below the diagonal to seven above. Expansion along the first
+row gives, in binary arithmetic,
+
+    D[0]=1, D[r<0]=0, D[r]=D[r−1] XOR … XOR D[r−8].
+
+The first nine determinants are 1,1,0,0,0,0,0,0,0. Subtracting
+successive recurrences gives D[r]=D[r−9] for r≥9. The subdiagonal
+also guarantees rank at least r−1 for each isolated run. In the
+two-sample example, once outside bits are known both equations give
+the same XOR of the two unknowns.
+
+### What can move?
+
+Allow one height to change frames per step, always retaining full
+rank. With the eight boundary heights fixed the integer
+
+    C = sum over earlier runs of floor(length / 9)
+
+is conserved. Insertion joins neighboring lengths a and b, possibly
+zero, into a+b+1. All three are admissible only when a and b are
+both multiples of nine. Removal reverses this argument. A run of
+nine can travel by growing to ten and dropping the opposite end.
+It can change every one of its original positions in this way.
+
+The invariant completely classifies connected components. Shorten
+every run of length 9k+1 at one end. Slide the remaining multiples
+of nine left by extending and trimming. Where just a single gap
+remains, fill it to join the runs, then trim the far end. This
+packs any section into the same leftmost run of length 9C, allowing
+the empty run. There are exactly 27 components on 241 heights.
+
+Enumerating all 524,288 choices on 19 interior heights gave components
+of sizes 10,946, 1,164 and 4, matching the run test. For 241 heights,
+count by appending one choice at a time, keeping current run length
+modulo nine and C. Permit a run to end only at residue 0 or 1. This
+gives about 2.14736 × 10^51 complete interior sections.
+
+### Two controls on the interpretation
+
+**Open the margins.** Direct rank checks of all 31,125 single
+nonempty runs in a full column found 689 exceptions to the interior
+criterion, all involving a margin. Starting entirely later, switch
+the following zero-based heights in order, toggling on every visit.
+
+    233 235 237 239 241 243 234 245 236 243 247 238 240 245 247
+
+Every step retains rank 249. The end has only 233 through 241
+switched. A nine can enter through the boundary. Repeating this
+route with leftward packing connects the interior components.
+For k=0 through 25, start with heights 1 through 9k switched. Use
+the 15 toggles, then for j descending from 232 through 9k+1 toggle
+j and j+9 in that order. This leaves 1 through 9(k+1) switched.
+After those 26 rounds toggle
+
+    0 236 238 242 244 237 245 248 235 241 243 232 246 240 247 239 232
+
+to reach the entire earlier column. All 6,621 steps were rank
+checked. A shorter path simply toggles 248 down through 0, keeping
+249 consecutive sweeps throughout. These witnesses do not classify
+every possible section with free margins.
+
+**Shift the registration.** Replace L[y] by E[y+1] instead, for
+y=0 through 240. Now each replacement uses L[y] through L[y+8].
+Every subset works by triangularity. The nine-position constraint
+depends on comparing the same pixel in consecutive frames.
+
+**Assessment.** This is an exact geometry of possible observations.
+It has movable groups, a conservation law in the interior, and
+exchange with the boundary. All hold even on the zero history
+because the test compares possible seeds. The observer still chooses
+each step. To claim emergent motion we would need to find a way
+Elixor itself selects or relates sections through its changing
+content. The distinction between a possible path and an actual
+process is the central remaining issue for this hypothesis.
+
+## 27. Can the readings move the nine?
+
+### A switch that preserves its reading
+
+Take the earlier frame at nine consecutive interior heights and
+the later frame everywhere else. Restrict attention to moves that
+keep a single contiguous group. A nine can grow at either end.
+A ten can drop either end. Every such section is complete by
+section 26. Introduce a content test by requiring a switch to
+preserve the bit read at that height. With F=249² the test uses
+
+    D(t) = S[t] XOR S[t+F].
+
+The switch is allowed when D(t)=0. D is itself a 1L history. The
+249 masks of D at consecutive sweeps have rank 249, so using this
+comparison does not discard seed information at column scale.
+
+Advance the whole observation by **one gate** after each decision.
+At each step take the sole matching endpoint if there is one.
+Compare two policies when neither or both match. One stops, the
+other waits a gate. These are experimental observer rules. Elixor
+does not specify the initial nine, the endpoint restriction, the
+clock or the policy. There are also legal moves outside the group.
+
+### An exact directional asymmetry under the strict rule
+
+For a nine starting at bit t, a straight positive move extends at
+row offset 9 and drops offset 0. A negative move extends at −1 and
+drops 8. The comparison for removal comes one gate later. To make
+each choice unique, require the two competing endpoints to disagree.
+In each line below the four D values at t plus the given offsets
+must be 0, 0, 1, 1 in order. N=249.
+
+    positive   9N,  1,   −N, 9N+1      then t ← t+N+2
+    negative   −N, 8N+1, 9N,  −N+1     then t ← t−N+2
+
+These are linear constraints on the 249 initial bits with prescribed
+right sides. Add the four constraints at each move until elimination
+produces 0=1. Solve the preceding system and replay the resulting
+seed directly. The following maxima are over **all seeds** for
+uninterrupted straight moves. Each move takes two switches.
+
+| Clock between decisions | Increasing row | Decreasing row |
+|---|---:|---:|
+| One gate forward | 80 | 5 |
+| One gate backward | 4 | 6 |
+
+At 80 forward-clock positive moves the constraint rank is 246,
+leaving eight seeds at a fixed anchor. The next move is inconsistent.
+The negative direction fails on move six. A short certificate uses
+the six groups of four equations in the order above. Numbering
+equations from zero, XOR indices 1, 3, 4, 6, 8, 9, 10, 11, 12, 14,
+17, 19, 20, 22. Their left sides cancel and their right sides XOR
+to one. Reading the clock backward keeps the grow-then-drop protocol.
+This differs from reversing the entire experiment. Freezing the
+clock makes the extension immediately undoable, so removal cannot
+be uniquely directed onward.
+
+### How typical is motion?
+
+Scan every possible first bit of the nine in two windows of 7,936,128
+anchors each, with extra history on both sides. Start at the listed
+bit on the all-ones orbit. The first count allows any matching path
+of nine consecutive positive or negative moves in a fixed direction.
+The next requires a unique direction at each two-switch decision,
+allowing a look ahead by one gate and excluding immediate undo.
+The strict test requires uniqueness at **each individual switch**,
+including the option to undo. Counts are positive / negative.
+
+| Start | Possible straight nine | Unique two-switch nine | Strict nine | Longest strict |
+|---|---:|---:|---:|---:|
+| 0 | 6,037 / 12,133 | 4 / 0 | 0 / 0 | 4 / 5 |
+| 10^70 | 35 / 34 | 2 / 1 | 0 / 0 | 5 / 5 |
+
+For a fixed direction, nine possible moves impose 18 independent
+zero constraints. Uniform random seeds would give about 30.3
+occurrences in a window of this size in expectation. Overlap makes
+these trials dependent. The exceptional origin supports many paths
+but does little to force the choice between them.
+
+For the waiting test start a fresh group at rows 120–128 at each
+of 128 consecutive frame starts per window. Make 249 decisions per
+trial. Every candidate stayed in the interior. Count a replacement
+if at some point the current group has no position in common with
+its starting interval, even if it later comes back.
+
+| Start | Neither matches | Exactly one | Both match | Trials with replacement |
+|---|---:|---:|---:|---:|
+| 0 | 7,631 | 14,868 | 9,373 | 26 / 128 |
+| 10^70 | 7,937 | 16,015 | 7,920 | 29 / 128 |
+
+At 10^70 the first trial waits immediately, then makes 114 switches
+over the sweep, first clearing the starting interval after gate 193.
+As a control let both endpoint matches be independent fair bits
+at every gate. Twice the center displacement then changes by −1,
+0 or 1 with probabilities 1/4, 1/2 and 1/4. The first hit of ±18
+is precisely complete replacement. Starting at zero, propagate
+probability for 249 steps, discarding hits. The hit probability
+is 0.21391649, or 27.38 expected trials out of 128. Both observed
+counts are close. Replacement frequency alone offers little
+evidence beyond ordinary wandering.
+The straight 80 is an existence result using a constructed seed.
+Neither it nor the waiting trials show that the underlying universe
+selects this observer policy or that the nine is an autonomous object.
+
+## 28. Hypothesis 13. What must change together?
+
+### A worldline test that does not assign individual identities
+
+The queue of section 16 ends a gap's lifetime when it emits a
+triangle. Can a completed triangle still be identified in a different
+way after it disappears? Hold later triangle records fixed and vary
+the initial ring over **all** seeds. Ask whether the earlier event
+must have occurred. Here a record contains only the exact corner and
+side. No texture code, implied absence of other triangles or identity
+label is supplied.
+
+A record (b,h) is the conjunction of h zeros ending at b and three
+ones at b−h, b+1 and b+N. Propagate a binary coefficient mask from
+each seed bit. Let U span the masks in the source record and V span
+those of the later records being held fixed. Since all records come
+from one actual history, their equations are consistent. The number
+of independent source constraints fixed by the later set is
+
+    dim(U ∩ V) = rank(U) + rank(V) − rank(U ∪ V).
+
+Full recovery means U is contained in V. Zero means that every
+assignment to independent source readings remains possible. For a
+counterexample, choose any source mask outside V. Solve for a seed
+difference that vanishes on V and flips that mask. XOR it into the
+actual seed and run ordinary 1L. This gives another genuine history
+holding every selected event fixed. This test is conditional inference
+across histories. It does not specify a causal signal traveling backward.
+
+### A disappearance in the 249 universe
+
+Use the all-ones triangle at bit 3,984,697, frame 64, column 199,
+row 66, side 49. Its record has rank 52. Scan all positive triangles
+by their completion corners. In frame 65 exactly one of 4,694 shares
+any constraint with it. That triangle has side 57 and fixes all 52.
+In frame 66 **none of 6,452** shares even one. This remains true
+for every individual record in frames 67 through 74.
+
+Now take the alignment in section 14. At step k use the triangular
+region of side h+8k ending at b+63,744k. Keep the full record of
+every maximal empty triangle sharing a zero with this region. Carry
+all addresses across frame edges. In the example we obtain
+
+| Step | Records | Rank together | Source constraints fixed | Worst after deleting one |
+|---|---:|---:|---:|---:|
+| 1 | 1 | 60 | 52 | 0 |
+| 2 | 185 | 79 | 52 | 52 |
+| 3 | 331 | 94 | 52 | 52 |
+| 4 | 322 | 101 | 52 | 52 |
+| 5 | 474 | 101 | 52 | 52 |
+
+At step two all 185 records close in frame 66. Of 17,020 pairs,
+5,416 share at least one source constraint. The maximum is ten,
+attained for example by sides 7 and 8 at corner offsets −546 and
++215 from the later region's corner. The two records separately
+fix zero source constraints.
+
+Sort the 185 records by decreasing side and then increasing address.
+Try deleting each in reverse order, keeping the deletion whenever
+the remainder still implies the source. Set the resulting group
+aside and start again from the unused records. This gives **ten
+disjoint sufficient groups** of sizes 8, 8, 8, 9, 11, 13, 13, 15,
+16 and 17. The last 67 unused records fix 47 constraints. Each
+group is irreducible under deletion. Minimum group size and maximum
+number of groups are unknown.
+
+Consequently, any history in which the source changes must change
+at least ten of the 185 later records, at least one in each group.
+There is no unique indispensable later triangle. The groups are
+disjoint in record identities, not independent samples of information.
+Moving the entire observation region 65 columns left, right, or
+65 rows up or down gives ranks 76, 77, 80 and 81 respectively.
+Each shifted region has **zero** shared source constraints.
+
+### Why collective recovery works
+
+The following argument applies to the aligned triangular regions at
+249. Read the film on the unrolled triangular lattice. Each elementary
+XOR face has either zero or two ones. A maximal empty triangle fixes
+all of its zeros and the adjacent exterior sites along each edge.
+Those exterior ones follow by propagating the three border readings
+along the zero edges with the XOR rule.
+
+1. Every site of an enlarged crop belongs to an elementary face
+   inside it. Each such face contains a zero. The kept triangle
+   covering that zero fixes its two neighbors as well. Hence the
+   records fix the entire crop.
+2. Each of the crop's three edges contains a zero. To see why, let
+   B shift one bit left, V=B^249 shift up one row and C=B^248 shift
+   up and right. Since V=1+B and C=1+B^(−1), the backward filter
+   P=1+B^7+B^8 from section 14 can also be written
+
+       P = 1+V+V²+…+V^8 = B^8 (1+C+C^8).
+
+   Applying P^k to the later history recovers the source. Use the
+   horizontal, vertical and sloping forms along the three respective
+   edges. Each uses only the corresponding enlarged edge, with the
+   B^(8k) offset lining up the sloping edge. Each filter preserves
+   constant ones. An all-one enlarged edge would therefore contradict
+   the original zero edge.
+3. On each edge choose a zero. Its maximal record fixes a neighboring
+   site on the exterior line, whether inside the same empty triangle
+   or on its occupied border. Given the edge, successive XOR faces
+   determine the rest of that exterior line from this one value.
+   The crop and these lines suffice to apply P^k to the source base
+   and all three border addresses. Thus even the **maximality** of
+   the source is recovered.
+
+The aligned crop grows by eight per step. Eventually observations
+may include enough information to determine the entire seed. Report
+rank as well as recovery to distinguish that case.
+
+### Survey and interpretation
+
+Use every positive closure in a 62,001-bit window at each start.
+The table counts full collective recovery with **zero** shared
+constraints for every single member. Collective recovery itself
+held for all 33,651 source-step comparisons.
+
+| Window starts at | Sources | Step 1 | Step 2 | Step 3 |
+|---|---:|---:|---:|---:|
+| Frame 64 | 3,467 | 2,111 | 3,447 | 3,465 |
+| Bit 10^70 | 7,750 | 6,958 | 7,750 | 7,750 |
+
+The test gives an exact relation between one event and many later
+events. It can be iterated by substituting sufficient groups for
+their members. It supplies neither a unique trajectory nor a reason
+to prefer one sufficient group. The alignment was supplied by the
+known recurrence. A next test is whether the **family of sufficient
+groups** itself has a simple composition law or discoverable geometry
+that persists when the original records have all been replaced.
+
+</details>
