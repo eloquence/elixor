@@ -1,10 +1,12 @@
 # Elixor · The Obvious Strangeness of Being
 
-[Bonds](bonds/index.html) · [Event circuits](circuits/index.html) · [Motion](circuits/motion.html) · [One contact](circuits/encounters/index.html) · [Novelty assessment](#novelty-assessment-for-molecules) · [Research priorities](#research-priorities) · [Earlier discoveries](#earlier-discoveries)
+[Bonds](bonds/index.html) · [Event circuits](circuits/index.html) · [Motion](circuits/motion.html) · [One contact](circuits/encounters/index.html)
+
+[Geometry](#how-a-triangle-gives-rise-to-a-molecule) · [Motion and interaction](#motion-and-interaction) · [Internal time and quantum equivalence](#internal-time-and-quantum-equivalence) · [Novelty assessment](#novelty-assessment-for-molecules) · [Research priorities](#research-priorities) · [Earlier discoveries](#earlier-discoveries)
 
 ## H0. Event circuits
 
-**Can we predict what a folded circuit will do from the circuits around it?**
+**Can we predict a folded circuit’s next state from the circuits around it?**
 
 Elixor gives us a precedent. At Level 1, each update writes one bit.
 At Level 2, laying out successive sweeps as rows of a film reveals
@@ -12,14 +14,15 @@ triangles that grow and close. We eventually found a [reversible
 queue of widths](#a-reversible-clock-for-triangles) that predicts
 each closure and its timing without consulting the bits again.
 
-H0 is our candidate for Level 3. We gave it this name when the
-[earlier hypotheses](#how-the-earlier-hypotheses-led-to-h0) led us
-back to the individual events in the film. H0 connects events along
-triangle edges into folded paths. We call a closed path a
-*molecule*. The same rule that determines the path also tells us
-where it touches other molecules.
+Our candidate for Level 3 is a system of closed paths we call
+*molecules*. We trace each path by pairing occupied edges at successive
+vertices. A third pairing tells us where the path folds back on itself
+or touches another molecule. We call this construction **H0** because
+it became the starting point for a new investigation after the
+[earlier experiments](#how-the-earlier-hypotheses-led-to-h0).
 
-Three findings motivate the investigation.
+We can predict some changes exactly. Whether molecules alone supply
+enough information to predict the next state remains open.
 
 - **Geometry.** [Three interchangeable pairings](#folding-and-a-third-pairing)
   give us a choice of which connections define continuity and which
@@ -41,7 +44,7 @@ of a stream S. Each new bit satisfies
 
 Bit sums mean XOR. One row spans N bits and one frame spans N². Unless
 stated otherwise, N = 249 and addresses start at zero. We extend the
-recurrence backward when needed. The *all-ones orbit* starts with 249
+recurrence backward when needed. The *all-ones orbit* starts with N
 ones. A *window* is a finite interval of addresses. We follow addresses
 through display seams.
 
@@ -53,11 +56,15 @@ consistent system of rank r leaves 2^(N−r) possible seeds. At full rank
 any further observation is determined, so the interesting question is what
 we can predict earlier.
 
-Keep three operations separate. Walking a path orders its edges and
-can lead backward in bit address. Playing a frame advances 62,001 bits
-in the same history. A **tick** in the molecule experiments replaces
-the history S with its [interior H](#the-interior-clock) at the same
-addresses. This last operation is a choice of clock.
+### What counts as a step?
+
+| Operation | What changes |
+|---|---|
+| Play one frame | The display advances N² bits in the same history. |
+| Trace a circuit | We follow its edges in order. The bit address can increase or decrease. |
+| Advance the [interior clock](#the-interior-clock) | We replace S by a new history H on the same size ring, keeping the addresses fixed. This is the tick used to study motion. |
+| Follow a [forward path](#what-a-forward-step-measures) | We advance N or N−1 addresses in S and may cross into another molecule. |
+| Advance the [triangle clock](#a-reversible-clock-for-triangles) | We shift to the next N-bit window whose first and last bits are both one. |
 
 ## How a triangle gives rise to a molecule
 
@@ -132,7 +139,7 @@ c = H[t+N]. Substitution gives (X,Y,Z) = (b+c,a+c,a+b). Each occupied
 edge therefore separates two different bits. We checked this
 correspondence at every address in the three survey windows below.
 
-**Why is the interior unique?** Any difference between two solutions
+**When is the interior unique?** Any difference between two solutions
 would be a 1L history of period dividing N+1. For such a history,
 H[t−N] = H[t+1], so H[t+1] = H[t] + H[t−1]. Its only nonzero
 possibilities are the three phases of repeating 011. They work exactly
@@ -333,7 +340,7 @@ begins at offset 22,022 and runs for 1,698 events. Its rank is 248. Two
 distinct interior histories agree on all 2,508 touching hexagons. The
 difference of the two seeds is printed by the survey. This is a
 counterexample to the idea that fixing a band requires fixing the
-universe. It leaves only one free bit, so the stronger question is how
+entire seed. It leaves only one free bit, so the stronger question is how
 early a family of contacting loops can fix its band.
 
 Knowing the band tells us the values of particular H
@@ -499,9 +506,8 @@ with a single edge lost from an otherwise forced target.
 
 The switch compares compatible histories. Other bits elsewhere can
 change. This establishes conditional dependence across ticks. It
-leaves open whether present contacts alone predict the outcome,
-whether either target continues an individual source, and whether
-a physical interpretation is warranted.
+leaves open whether present contacts alone predict the outcome
+and whether either target continues an individual source.
 
 ## Reading the same geometry in other ways
 
@@ -617,9 +623,125 @@ and the joint continuation table are the strongest candidates. The
 large contact switch is a conditional result. The symmetric metric
 that selected the two minimum placements and the iterable interior
 also merit comparison. Familiar binary contours, cylindrical displays
-and XOR cancellation carry little novelty by themselves. None of the
-results establishes physical scattering, quantum exclusion or the
-identity of an object through deformation.
+and XOR cancellation carry little novelty by themselves. We still lack
+a criterion for identifying the same molecule after its shape changes.
+
+## Internal time and quantum equivalence
+
+**Can two walkers reproduce a quantum violation of the CHSH inequality
+while their complete observations obey no signalling?** For the forward
+walk defined below, the answer is no if each walker knows how to align
+its record with the shared history. The key is that each record reveals
+the entire seed.
+
+### What a forward step measures
+
+On the [three pairings](#folding-and-a-third-pairing), choose the
+owner at address i+N at each occupied site i. Exactly one partner is
+occupied, at i+N or i+N−1. Count either move as one step. This uses
+the port labels and a choice of forward direction. It can leave a
+closed molecule. Following the original circuit around its perimeter
+would sometimes go backward in the stream.
+
+The two possible predecessor addresses of i are i−N and i−N+1. Both arrive
+exactly when the bits around i are 010. In that case the predecessors
+are themselves paired at i−N+1. The three bonds form a triangle,
+one of each color. Removing the contact leaves a connected path on
+one molecule. **A forward step between distinct molecules must be
+the sole arrival at its destination.** This says nothing about whether
+the two paths passed through other molecules earlier.
+
+In the first 16N² addresses at N=249, 64,212 forward steps connected
+distinct complete circuits. In 15,763 cases the source site could
+disappear while the receiver's entire backbone stayed fixed. In one
+such pair of histories the same 12-site receiver gave the same next
+244 turns. Turn 245 differed. The histories differ in their seeds.
+This comparison does not demonstrate a memory written by an encounter.
+
+### What the path reveals
+
+Record one bit per step to distinguish a long move (N) from a short
+one (N−1). If we know which bond we arrived on, the next N−3 turns
+still leave open whether there was a second arrival. Turn N−2 settles
+it. This delay assumes access only to the known arrival and subsequent
+turns. Inspecting the incident bonds would settle it immediately.
+
+**Reconstruction.** Even without knowing the incoming bond, N−1 turns
+determine the whole ring relative to the starting site. Let L=N−1
+and let a_j count short steps through step j, with a_0=0. Starting
+at i, the walker visits i+jN−a_j for j from 0 to L. Each visited
+address carries a one.
+
+Let B shift back one bit. The recurrence gives B^N=1+B. Relative
+to i+LN, the masks of the visited bits are therefore
+
+    B^a_j (1+B)^(L−j),    j = 0,...,L.
+
+Each polynomial has degree below N because a_j ≤ j. Their orders
+of vanishing at B=1 are distinct, so they are independent. The N
+occupied addresses give N independent equations for N bits. This
+proves that the record contains the seed information. Whether a
+walker can store or decode it is a separate question.
+
+### Why the complete record matters
+
+In the CHSH game, Alice and Bob receive independent fair bits x and y.
+Alice reports A and Bob reports B. They win when
+`A XOR B = x AND y`. No signalling means that, for a fixed local
+setting, the distribution of everything a walker can observe stays
+the same when the other setting changes.
+
+A short record can be misleading. In a separate 249-bit experiment
+the walkers followed face, check, then face bonds. Start with all ones
+and set seed positions 8, 2 and 1 to x, y and 1+r, where r is an
+independent fair bit. Alice starts at bit 752 and Bob at bit 8,470,
+both on port Z. Count a turn as one if it advances one position in
+the cycle X → Y → Z → X and zero if it advances two. This gives
+
+    Alice   (1+x, 1+r+xy)
+    Bob     (1,   1+r).
+
+Here + means XOR and xy means AND. Each two-turn record obeys no
+signalling and the second turns win every time. Yet when x=0, Alice
+can XOR her second and third turns to obtain 1+y. The apparent privacy
+lasts only while the third turn is hidden.
+
+**Bound for forward walkers.** Assume both walkers start on occupied
+sites in every trial, can read N−1 forward turns and know their starting
+addresses in a common coordinate system. Each address may depend on
+that walker's own setting. Each output uses only the local record and
+setting. Require no signalling for the complete records.
+
+1. Alice can recover the shared seed from her record and x. At fixed x,
+   the seed distribution must therefore be independent of y.
+2. Bob can do the same at fixed y. Together these conditions give one
+   seed distribution for all four setting pairs.
+3. For each seed, the four equations A(x) XOR B(y) = xy cannot all hold.
+   Taking their XOR gives 0 = 1. Averaging over the common seed
+   distribution preserves the **75% classical bound**.
+
+This bound holds even for specially prepared seed distributions.
+It rules out a CHSH violation under these assumptions. It leaves open
+models with different access to observations or no shared alignment.
+It also leaves open whether classical and quantum computation can
+simulate each other with comparable resources. The test measures
+correlations and gives no bound on computational cost.
+
+### What nonlinear readouts establish
+
+The [triangle clock](#a-reversible-clock-for-triangles) gives a separate
+example of how the choice of observation matters. Start a 12-bit ring
+with three input bits a, b and c in the following window.
+
+    1 0 c a 1 1 1 0 0 0 b 1
+
+Count the starting window as return zero. The fourth bit of the moving
+window is ab after 17 returns and abc after 34, for all eight inputs.
+Replacing just that bit by z at return 17 gives zc at return 34.
+The first 17 returns take 60 to 77 raw updates depending on the inputs.
+At any fixed number of updates the stream remains linear in the seed.
+The example demonstrates two successive AND operations in event time.
+It establishes neither indefinite gate reuse nor quantum equivalence.
 
 ## Research priorities
 
@@ -654,7 +776,8 @@ player, circuit construction, depth views, selected encounters and
 the graph distances used in Molecular space.
 The remaining commands report the survey and band ranks, fold
 statistics and small-molecule continuation results, respectively.
-The earlier experiments below predate these tools.
+These commands cover the molecule experiments. The walker and
+triangle-clock results above are separate from this test suite.
 
 ```sh
 node --test elixor.test.cjs bonds/deck.test.cjs circuits/circuits.test.cjs circuits/depth/geometry.test.cjs circuits/encounters/encounters.test.cjs circuits/space/space.test.cjs
