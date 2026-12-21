@@ -4,7 +4,7 @@ A world-generator using only XOR. Live demo:
 
 https://eloquence.github.io/elixor/
 
-[Further mathematical analysis (AI-driven)](analysis.html) is an illustrated guide to the main findings.
+[Further mathematical analysis (AI-driven)](https://eloquence.github.io/elixor/analysis.html) is an illustrated guide to the main findings.
 The [supplements](supplements/README.md) collect its proofs, tables and the scripts that check them.
 
 **Calculate period** finds the shortest repeating movie loop in frames
