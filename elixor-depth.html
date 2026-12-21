@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elixor · depth</title>
+<style>
+:root{--ink:#dfe8ef;--muted:#7f93a3;--line:#1b2836}
+html,body{margin:0;background:#03060a;color:var(--ink);font:13px/1.45 ui-monospace,Menlo,monospace}
+header{position:sticky;top:0;z-index:2;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:rgba(3,6,10,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+h1{font:600 16px/1 Georgia,serif;margin:0 4px 0 0;letter-spacing:.02em}
+label{color:var(--muted)}
+input,select,button{font:inherit;color:var(--ink);background:#0d1823;border:1px solid #23364a;border-radius:6px;padding:3px 6px}
+#sizes{width:14em}#levels,#births{width:3.5em}#size{width:5em}
+.tabs{display:flex;gap:2px}.tabs button{border-radius:0;padding:3px 10px;color:var(--muted)}.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0}.tabs button.on{color:var(--ink);background:#1a2c3e;border-color:#35506a}
+.for-ladder{display:none}body.ladder .for-ladder{display:inline}body.ladder .for-interiors{display:none}
+#about .for-ladder{display:none}body.ladder #about .for-ladder{display:block}
+button{cursor:pointer}
+#status{color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:8px;opacity:0;transition:opacity 1s}
+#status.on{opacity:1}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffc587;box-shadow:0 0 12px 3px rgba(255,197,135,.4);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.6);opacity:.35}50%{transform:scale(1);opacity:1}}
+#about{display:none;max-width:760px;margin:12px 16px 0;color:var(--muted)}
+#about b{color:var(--ink);font-weight:normal}
+#grid{display:flex;flex-direction:column;gap:6px;padding:12px 16px 24px}
+.row{display:flex;gap:6px;align-items:stretch}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.rowhead{flex:0 0 1.6em;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;align-self:center}
+.rowhead b{color:var(--ink);font-weight:normal}
+.cell{box-sizing:border-box;position:relative;width:var(--tile);aspect-ratio:1;background:#060c13;border:1px solid #0e1822;border-radius:8px;overflow:hidden;cursor:zoom-in;transition:border-color .3s}
+.cell:not(.none):hover{border-color:#2c4258}
+.cell.twin{border-style:dashed}
+.same{box-sizing:border-box;width:118px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;border:1px dashed #1f3142;border-radius:8px;color:var(--muted);font-size:11px;cursor:pointer;transition:border-color .3s,color .3s}
+.same:hover{border-color:#2c4258;color:var(--ink)}
+.cell canvas{width:100%;height:100%;display:block}
+.cell .cap{position:absolute;left:7px;bottom:5px;color:var(--muted);font-size:11px;text-shadow:0 0 6px #03060a}
+.cell .dot{position:absolute;left:50%;top:50%;margin:-4px}
+.cell.none{cursor:default;width:118px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;color:#3d5162;font-size:11px;text-align:center;padding:8px}
+#full{position:fixed;inset:0;z-index:5;background:radial-gradient(circle at 50% 50%,#0a1420,#020407 75%);display:none}
+#full canvas{width:100%;height:100%;display:block;cursor:grab}
+#full .cap{position:fixed;left:18px;bottom:14px;color:var(--muted);text-shadow:0 0 8px #03060a;pointer-events:none}
+#full .cap b{color:var(--ink);font-weight:normal}
+#full .close{position:fixed;right:16px;top:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Elixor · depth</h1>
+  <span class="tabs"><button type="button" data-tab="interiors">interiors</button><button type="button" data-tab="ladder">ladder</button></span>
+  <label class="for-interiors">sizes <input id="sizes" spellcheck="false"></label>
+  <label class="for-interiors">interiors <input id="levels" type="number" min="1" max="16"></label>
+  <label class="for-ladder">size <input id="size" type="number" min="5" max="2048"></label>
+  <label class="for-ladder">born at stride <select id="stride"></select></label>
+  <label class="for-ladder">births <input id="births" type="number" min="1" max="12"></label>
+  <label>fold <select id="layout"><option value="stress">stress</option><option value="bonds">Bonds</option><option value="film" class="for-ladder">film</option></select></label>
+  <button id="help" type="button">?</button>
+  <span id="status"><span class="dot"></span><span></span></span>
+</header>
+<div id="about">
+  <div class="for-ladder">
+  <p>The <b>ladder</b> shows one loop at every level of detail, by an exact rule. The rule holds at every stride d that is a power of two: S[t] = S[t − d] + S[t − N d]. The face at t, stride d, joins the occupied bits among t, t − d and t − N d, and its three finer faces at stride d/2 cover it. Where a face at stride D is blank (bits t and t − D are zero) but its middle bit t − D/2 is one, a loop is <b>born</b>: three faces at stride D/2. Each step down replaces the path through every face by the path through its three finer faces, with the same ends. The loop stays closed and simple all the way to stride 1, and its length grows from 3 to between 2D − 1 and 3<sup>k</sup> for D = 2<sup>k</sup>. Every loop we traced (born at strides 2 to 512, N = 127, 511 and 1023) obeyed this. Lengths often follow 3, 7, 19, 55, 163, … = 2·3<sup>j</sup> + 1 for a while and fall below it where the history thins the gasket out.</p>
+  <p>Each <b>row</b> is one birth in the size's starting history (spread across the same window Bonds reads). Each <b>column</b> is a stride, coarsest first. A site is a triangle of the loop; bonds join neighbours along it and triangles that touch at a corner. Colour runs along the loop, and refinement keeps the order, so a colour marks the same stretch at every level. <b>film</b> draws each triangle where it lies in the film, with no layout choices at all; <b>stress</b> and <b>Bonds</b> fold the same bonds as molecules. A contact can vanish one level down, when the smaller triangle filling that corner is white, so the folds of sparse loops relax to rings while the film keeps their shape.</p>
+  </div>
+  <p class="for-interiors">Each <b>row</b> is a universe of N bits. Each <b>column</b> is one of its histories. Interior 0 starts from the ring Bonds starts from. Every next column starts from the <b>interior</b> of the ring before: the unique ring H for which H, XORed with its own film N + 1 bits later, gives that ring back. Sizes that leave remainder 2 when divided by 3 have no unique interior. When interiors give the same molecule (for N = 2<sup>k</sup> − 1 each interior is the same history one frame later), only the first is shown; a dashed note reveals the rest.</p>
+  <p class="for-interiors">Like Bonds, each history is read over min(16·N, 4,194,304 / N) rows, and the cell shows its <b>longest molecule</b>, coloured by distance along its bonds from one site. <b>stress</b> places sites so that distances in space match the number of bonds between them; <b>Bonds</b> uses Bonds' multilevel fold. Click a molecule to turn it in full; drag to rotate, scroll to zoom, arrow keys to step through the grid, Esc to return. The settings are kept in the address.</p>
+</div>
+<div id="grid"></div>
+<div id="full"><canvas></canvas><div class="cap"></div><button class="close" type="button">Close</button></div>
+
+<script id="src-core">
+// ---- the construction: film, triples, triangles, strands ----
+function film(N, length) {                       // Elixor 1L from a ring of ones
+  const s = new Uint8Array(length).fill(1, 0, N);
+  for (let t = N; t < length; t++) s[t] = s[t - 1] ^ s[t - N];
+  return s;
+}
+
+// Edge 3x+m is the side of triangle x opposite its corner slot m.
+// Corners y in [lo, hi) belong to the window. Returns each edge's strand.
+function molecules(s, N, lo, hi) {
+  const D = [0, 1, N];
+  const sid = new Int32Array(3 * s.length).fill(-1);
+  const len = [], closed = [], start = [];
+
+  function walk(x, i, visit) {                   // leave x from slot i; true if closed
+    const x0 = x, i0 = i;
+    for (let r = 0; ; r ^= 1) {
+      const j = (i + 1 + r) % 3, y = x + D[j];
+      if (visit(3 * x + 3 - i - j, y, j, r) === false || y < lo || y >= hi) return false;
+      i = s[y - D[(j + 1) % 3]] ? (j + 1) % 3 : (j + 2) % 3;
+      x = y - D[i];
+      if (r && x === x0 && i === i0) return true;
+    }
+  }
+
+  for (let x = Math.max(0, lo - N); x < hi; x++) if (s[x]) for (let m = 0; m < 3; m++) {
+    const i = (m + 1) % 3, y = x + D[i];
+    if (sid[3 * x + m] >= 0 || y < lo || y >= hi) continue;
+    const id = len.length;
+    let n = 0;
+    closed.push(walk(x, i, e => { if (sid[e] >= 0) return false; sid[e] = id; n++; }));
+    len.push(n);
+    start.push(3 * x + m);
+  }
+  function across(e) {                           // the far side facing edge e's corner
+    const x = (e / 3) | 0, m = e % 3, y = x + D[m];
+    const q = s[y - D[(m + 1) % 3]] ? (m + 1) % 3 : (m + 2) % 3;
+    return y < N ? -1 : 3 * (y - D[q]) + q;
+  }
+  return { D, sid, len, closed, start, walk, across };
+}
+
+// One step of the fold. Bonds A[k]-B[k] pull toward length 1; any two sites
+// closer than 1 push apart. Returns the mean speed.
+function relax(p, v, A, B) {
+  const n = p.length / 3, f = new Float32Array(3 * n);
+  function spring(a, b, bond) {
+    const dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2];
+    const d = Math.hypot(dx, dy, dz) || 1e-6;
+    if (!bond && d >= 1) return;
+    const k = (d - 1) / d;
+    f[a] += k * dx; f[a + 1] += k * dy; f[a + 2] += k * dz;
+    f[b] -= k * dx; f[b + 1] -= k * dy; f[b + 2] -= k * dz;
+  }
+  for (let e = 0; e < A.length; e++) spring(3 * A[e], 3 * B[e], true);
+  const T = 1 << 16, head = new Int32Array(T).fill(-1), next = new Int32Array(n);
+  const cell = (x, y, z) => ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) & (T - 1);
+  for (let i = 0; i < n; i++) {
+    const c = cell(Math.floor(p[3 * i]), Math.floor(p[3 * i + 1]), Math.floor(p[3 * i + 2]));
+    next[i] = head[c]; head[c] = i;
+  }
+  for (let i = 0; i < n; i++) {
+    const X = Math.floor(p[3 * i]), Y = Math.floor(p[3 * i + 1]), Z = Math.floor(p[3 * i + 2]);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++)
+      for (let j = head[cell(X + a, Y + b, Z + c)]; j >= 0; j = next[j]) if (j > i) spring(3 * i, 3 * j, false);
+  }
+  let speed = 0;
+  for (let i = 0; i < 3 * n; i++) { v[i] = 0.97 * v[i] + 0.2 * f[i]; p[i] += v[i]; speed += Math.abs(v[i]); }
+  return speed / n;
+}
+
+// The intrinsic shape: the three slowest vibrations of the bond graph
+// (Laplacian eigenvectors 2–4). Inverse subspace iteration: solve L Y = X by
+// conjugate gradients, re-orthogonalise against the constant, then rotate by
+// Rayleigh–Ritz. A generator: it yields between slices of work, and yields
+// the positions after each round.
+function* spectral(n, A, B, b = 5) {
+  const deg = new Float64Array(n), X = [];
+  for (let k = 0; k < A.length; k++) { deg[A[k]]++; deg[B[k]]++; }
+  const L = (x, y = new Float64Array(n)) => {
+    for (let i = 0; i < n; i++) y[i] = deg[i] * x[i];
+    for (let k = 0; k < A.length; k++) { y[A[k]] -= x[B[k]]; y[B[k]] -= x[A[k]]; }
+    return y;
+  };
+  const dot = (x, y) => { let s = 0; for (let i = 0; i < n; i++) s += x[i] * y[i]; return s; };
+  const axpy = (a, x, y) => { for (let i = 0; i < n; i++) y[i] += a * x[i]; };
+  function* solve(r) {                           // L x = r by conjugate gradients
+    const x = new Float64Array(n), p = Float64Array.from(r), q = new Float64Array(n);
+    let rr = dot(r, r);
+    for (const stop = 1e-10 * rr; rr > stop;) {
+      L(p, q); const a = rr / dot(p, q); axpy(a, p, x); axpy(-a, q, r);
+      const r2 = dot(r, r); for (let i = 0; i < n; i++) p[i] = r[i] + r2 / rr * p[i]; rr = r2;
+      yield;
+    }
+    return x;
+  }
+  function orth() {                              // Gram–Schmidt, also against the constant
+    for (let j = 0; j < b; j++) {
+      const mean = X[j].reduce((a, v) => a + v, 0) / n;
+      for (let i = 0; i < n; i++) X[j][i] -= mean;
+      for (let i = 0; i < j; i++) axpy(-dot(X[i], X[j]), X[i], X[j]);
+      const s = Math.sqrt(dot(X[j], X[j])); X[j] = X[j].map(v => v / s);
+    }
+  }
+  for (let j = 0; j < b; j++) X.push(Float64Array.from({ length: n }, (_, i) => Math.sin(i * (j + 1) * 12.9898 + j) ));
+  orth();
+  let prev = [];
+  for (let round = 0; round < 60; round++) {
+    for (let j = 0; j < b; j++) X[j] = yield* solve(X[j]);
+    orth();
+    const H = X.map(x => { const y = L(x); return X.map(z => dot(z, y)); });   // Rayleigh–Ritz, by Jacobi
+    const V = H.map((_, i) => H.map((_, j) => +(i === j)));
+    const turn = (u, w, c, s) => [c * u - s * w, s * u + c * w];
+    for (let sweep = 0; sweep < 30; sweep++) for (let p = 0; p < b; p++) for (let q = p + 1; q < b; q++) {
+      if (Math.abs(H[p][q]) < 1e-14) continue;
+      const t = 0.5 * Math.atan2(2 * H[p][q], H[q][q] - H[p][p]), c = Math.cos(t), s = Math.sin(t);
+      for (let k = 0; k < b; k++) [H[k][p], H[k][q]] = turn(H[k][p], H[k][q], c, s);
+      for (let k = 0; k < b; k++) [H[p][k], H[q][k]] = turn(H[p][k], H[q][k], c, s);
+      for (let k = 0; k < b; k++) [V[k][p], V[k][q]] = turn(V[k][p], V[k][q], c, s);
+    }
+    const ord = [...H.keys()].sort((i, j) => H[i][i] - H[j][j]), Y = ord.map(() => new Float64Array(n));
+    ord.forEach((j, r) => { for (let k = 0; k < b; k++) axpy(V[k][j], X[k], Y[r]); });
+    X.splice(0, b, ...Y);
+    const lam = ord.map(j => H[j][j]), p = new Float32Array(3 * n);
+    for (let i = 0; i < n; i++) for (let d = 0; d < 3; d++) p[3 * i + d] = X[d][i];
+    yield { p, lam, round };
+    if (prev.length && lam.slice(0, 3).every((v, i) => Math.abs(v - prev[i]) < 1e-7 * v)) return;
+    prev = lam;
+  }
+}
+// One closed thread through every edge that touches the window: the strands,
+// with loose ends joined in order along the window's edge, and a kiss wherever
+// two different threads meet at a bond.
+function thread(s, N, lo, hi) {
+  const D = [0, 1, N], inside = y => y >= lo && y < hi;
+  const kiss = new Uint8Array(hi), mate = new Map(), edges = [], ends = [];
+  for (let x = Math.max(0, lo - N); x < hi; x++) if (s[x]) for (let m = 0; m < 3; m++) {
+    const out = [(m + 1) % 3, (m + 2) % 3].filter(q => !inside(x + D[q]));
+    if (out.length === 2) continue;
+    edges.push(3 * x + m);
+    for (const q of out) ends.push([x + D[q], q, 3 * x + m]);
+  }
+  ends.sort((u, v) => u[0] - v[0] || u[1] - v[1]);
+  for (let i = 0; i < ends.length; i += 2) {
+    const [, qa, ea] = ends[i], [, qb, eb] = ends[i + 1];
+    mate.set(3 * ea + qa, [eb, qb]);
+    mate.set(3 * eb + qb, [ea, qa]);
+  }
+  // Follow edge e out through its corner slot a: the next edge, and the slot it leaves by.
+  function next(e, a) {
+    const x = (e / 3) | 0, y = x + D[a], d = (9 - e % 3 - 2 * a) % 3;
+    if (!inside(y)) { const [f, q] = mate.get(3 * e + a); return [f, 3 - f % 3 - q]; }
+    const b = s[y - D[(a + 1) % 3]] ? (a + 1) % 3 : (a + 2) % 3;
+    const c = (b + (kiss[y] ? 3 - d : d)) % 3;   // a cross keeps the turn, a kiss reverses it
+    return [3 * (y - D[b]) + 3 - b - c, c];
+  }
+  const id = new Int32Array(3 * hi).fill(-1);
+  let strands = 0;
+  for (const e0 of edges) if (id[e0] < 0) {
+    let e = e0, a = (e0 % 3 + 1) % 3;
+    do { id[e] = strands; [e, a] = next(e, a); } while (e !== e0);
+    strands++;
+  }
+  const root = Array.from({ length: strands }, (_, i) => i);
+  const find = i => root[i] === i ? i : (root[i] = find(root[i]));
+  let kisses = 0;
+  for (let y = lo; y < hi; y++) {
+    const q = [0, 1, 2].find(q => s[y - D[q]]);
+    if (q === undefined) continue;
+    const z = y - D[q], u = find(id[3 * z + (q + 1) % 3]), v = find(id[3 * z + (q + 2) % 3]);
+    if (u !== v) { root[u] = v; kiss[y] = 1; kisses++; }
+  }
+  const order = [];
+  let e = edges[0], a = (e % 3 + 1) % 3;
+  if (edges.length) do { order.push(e); [e, a] = next(e, a); } while (e !== edges[0]);
+  return { order: Int32Array.from(order), edges: edges.length, kiss, strands, kisses, room: id };
+}
+if (typeof module !== 'undefined') module.exports = { film, molecules, relax, spectral, thread };
+</script>
+<script id="src-stress">
+// Stress layout: place sites so 3D distances match graph distances (bonds apart),
+// weighting each pair by 1/d². Stochastic gradient descent on the pairs, as in
+// Zheng, Pawar & Goodman (2018). Small molecules use every pair; large ones use
+// near pairs exactly and far pairs through pivots, from a pivot MDS start.
+function stressLayout(k, u, v, seed = 1) {
+  let rnd = seed >>> 0 || 1;
+  const random = () => (rnd = (rnd * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const start = new Int32Array(k + 1), adj = new Int32Array(2 * u.length);
+  for (let e = 0; e < u.length; e++) { start[u[e] + 1]++; start[v[e] + 1]++; }
+  for (let i = 0; i < k; i++) start[i + 1] += start[i];
+  const fill = start.slice(0, k);
+  for (let e = 0; e < u.length; e++) { adj[fill[u[e]]++] = v[e]; adj[fill[v[e]]++] = u[e]; }
+  const queue = new Int32Array(k);
+  function bfs(s, d, limit = Infinity) {          // d must be filled with -1; returns the sites reached
+    let head = 0, tail = 0;
+    d[s] = 0; queue[tail++] = s;
+    while (head < tail) {
+      const i = queue[head++];
+      if (d[i] >= limit) continue;
+      for (let a = start[i]; a < start[i + 1]; a++) { const j = adj[a]; if (d[j] < 0) { d[j] = d[i] + 1; queue[tail++] = j; } }
+    }
+    return tail;
+  }
+  const x = new Float64Array(3 * k), d = new Int32Array(k).fill(-1);
+  const I = [], J = [], D = [], M = [];            // pairs, their distances, weight multipliers
+  const FULL = 600;
+  if (k <= FULL) {
+    for (let i = 0; i < k; i++) {
+      bfs(i, d);
+      for (let j = i + 1; j < k; j++) { I.push(i); J.push(j); D.push(d[j]); M.push(1); }
+      d.fill(-1);
+    }
+    for (let i = 0; i < 3 * k; i++) x[i] = Math.sqrt(k) * (random() - 0.5);
+  } else {
+    // pivots, farthest first, and each site's distance to them
+    const p = 48, piv = new Int32Array(p), PD = Array.from({ length: p }, () => new Int32Array(k));
+    const nearest = new Int32Array(k).fill(2147483647), region = new Int32Array(k);
+    let s = 0;
+    for (let q = 0; q < p; q++) {
+      piv[q] = s; PD[q].fill(-1); bfs(s, PD[q]);
+      for (let i = 0; i < k; i++) if (PD[q][i] < nearest[i]) { nearest[i] = PD[q][i]; region[i] = q; }
+      for (let i = 0; i < k; i++) if (nearest[i] > nearest[s]) s = i;
+    }
+    // a far pair (i, pivot q) stands for the sites of q's region within half that distance of q
+    const cum = PD.map((dq, q) => {
+      let max = 0; for (let i = 0; i < k; i++) if (region[i] === q) max = Math.max(max, dq[i]);
+      const c = new Int32Array(max + 2); for (let i = 0; i < k; i++) if (region[i] === q) c[dq[i] + 1]++;
+      for (let t = 1; t < c.length; t++) c[t] += c[t - 1];
+      return c;
+    });
+    // each site's pairs together: near ones exactly, far ones through the pivots
+    for (let i = 0; i < k; i++) {
+      const n = bfs(i, d, 3);
+      for (let a = 1; a < n; a++) { const j = queue[a]; if (j > i) { I.push(i); J.push(j); D.push(d[j]); M.push(1); } }
+      for (let a = 0; a < n; a++) d[queue[a]] = -1;
+      for (let q = 0; q < p; q++) {
+        const dd = PD[q][i]; if (dd <= 3) continue;
+        const c = cum[q], h = Math.min(c.length - 1, (dd >> 1) + 1);
+        I.push(i); J.push(piv[q]); D.push(dd); M.push(Math.max(1, c[h]));
+      }
+    }
+    // pivot MDS start: double-centred squared distances, top three directions
+    const C = new Float64Array(k * p), cm = new Float64Array(p);
+    let all = 0;
+    for (let q = 0; q < p; q++) for (let i = 0; i < k; i++) { const t = PD[q][i] ** 2; C[i * p + q] = t; cm[q] += t / k; all += t / (k * p); }
+    for (let i = 0; i < k; i++) {
+      let rm = 0; for (let q = 0; q < p; q++) rm += C[i * p + q] / p;
+      for (let q = 0; q < p; q++) C[i * p + q] = -0.5 * (C[i * p + q] - rm - cm[q] + all);
+    }
+    const G = new Float64Array(p * p);
+    for (let i = 0; i < k; i++) for (let a = 0; a < p; a++) { const ca = C[i * p + a]; if (ca) for (let b = 0; b < p; b++) G[a * p + b] += ca * C[i * p + b]; }
+    const V = [];
+    for (let c = 0; c < 3; c++) {
+      let w = Array.from({ length: p }, () => random() - 0.5);
+      for (let it = 0; it < 200; it++) {
+        const z = new Array(p).fill(0);
+        for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) z[a] += G[a * p + b] * w[b];
+        for (const y of V) { const t = z.reduce((sum, zi, a) => sum + zi * y[a], 0); for (let a = 0; a < p; a++) z[a] -= t * y[a]; }
+        const l = Math.hypot(...z) || 1; w = z.map(zi => zi / l);
+      }
+      V.push(w);
+    }
+    for (let i = 0; i < k; i++) for (let c = 0; c < 3; c++) { let t = 0; for (let q = 0; q < p; q++) t += C[i * p + q] * V[c][q]; x[3 * i + c] = t; }
+    // scale the start to fit the pivot distances best
+    let num = 0, den = 0;
+    for (let a = 0; a < I.length; a += 7) {
+      const i = 3 * I[a], j = 3 * J[a], l = Math.hypot(x[i] - x[j], x[i + 1] - x[j + 1], x[i + 2] - x[j + 2]);
+      num += l / D[a]; den += (l * l) / (D[a] * D[a]);
+    }
+    const sc = den ? num / den : 1;
+    for (let i = 0; i < 3 * k; i++) x[i] = sc * x[i] + 0.01 * (random() - 0.5);
+  }
+  // SGD over the pairs, shuffled, with a step size falling from 1/wmin to 0.1/wmax
+  const n = I.length, Ia = Int32Array.from(I), Ja = Int32Array.from(J), Da = Float64Array.from(D), Ma = Float64Array.from(M);
+  const first = new Int32Array(k + 1), order = new Int32Array(k);           // pairs are grouped by their first site
+  for (let a = 0; a < n; a++) first[Ia[a] + 1]++;
+  for (let i = 0; i < k; i++) { first[i + 1] += first[i]; order[i] = i; }
+  let dmax = 1; for (let a = 0; a < n; a++) dmax = Math.max(dmax, Da[a]);
+  const rounds = k <= FULL ? 30 : k > 100000 ? 20 : 15, etaMax = k <= FULL ? dmax * dmax : 1, etaMin = 0.01, decay = Math.log(etaMax / etaMin) / (rounds - 1);
+  for (let t = 0; t < rounds; t++) {
+    const eta = etaMax * Math.exp(-decay * t);
+    for (let a = k - 1; a > 0; a--) { const b = (random() * (a + 1)) | 0, c = order[a]; order[a] = order[b]; order[b] = c; }
+    for (let o = 0; o < k; o++) for (let a = first[order[o]], end = first[order[o] + 1]; a < end; a++) {
+      const i = 3 * Ia[a], j = 3 * Ja[a], dd = Da[a];
+      const mu = Math.min(1, eta * Ma[a] / (dd * dd));
+      const dx = x[i] - x[j], dy = x[i + 1] - x[j + 1], dz = x[i + 2] - x[j + 2], l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-9;
+      const r = mu * (l - dd) / (2 * l), rx = r * dx, ry = r * dy, rz = r * dz;
+      // a pivot is shared by every site, so only the site moves
+      if (Ma[a] > 1 || dd > 3 && k > FULL) { x[i] -= 2 * rx; x[i + 1] -= 2 * ry; x[i + 2] -= 2 * rz; }
+      else { x[i] -= rx; x[i + 1] -= ry; x[i + 2] -= rz; x[j] += rx; x[j + 1] += ry; x[j + 2] += rz; }
+    }
+  }
+  return Float32Array.from(x);
+}
+</script>
+<script id="src-layout" type="text/plain">
+// Multilevel layout, as in Bonds (circuits/space/layout.js).
+function box(x) {
+  let r = 0;
+  for (let k = 0; k < 3; k++) {
+    let a = Infinity, b = -Infinity;
+    for (let i = k; i < x.length; i += 3) {
+      a = Math.min(a, x[i]);
+      b = Math.max(b, x[i]);
+    }
+    for (let i = k; i < x.length; i += 3) x[i] -= (a + b) / 2;
+    r = Math.max(r, (b - a) / 2);
+  }
+  for (let i = 0; i < x.length; i++) x[i] /= r || 1;
+  return x;
+}
+
+// Greedily contract disjoint graph bonds. Keep parallel bonds and the
+// number of original sites in each cluster for the coarse Laplacian.
+function hierarchy(edges) {
+  const levels = [{ ...edges, mass: new Float64Array(edges.size).fill(1) }];
+  while (levels.at(-1).size > 32) {
+    const g = levels.at(-1);
+    const parent = g.parent = new Int32Array(g.size).fill(-1);
+    let size = 0;
+    for (let e = 0; e < g.u.length; e++) {
+      const i = g.u[e], j = g.v[e];
+      if (parent[i] < 0 && parent[j] < 0) parent[i] = parent[j] = size++;
+    }
+    // Attach unmatched sites to an adjacent pair. Otherwise coarse stars
+    // can shrink by just one site per pass.
+    for (let e = 0; e < g.u.length; e++) {
+      const i = g.u[e], j = g.v[e];
+      if (parent[i] < 0) parent[i] = parent[j];
+      if (parent[j] < 0) parent[j] = parent[i];
+    }
+    if (size < 6) break;
+    const mass = new Float64Array(g.size);
+    for (let i = 0; i < g.size; i++) {
+      if (parent[i] < 0) parent[i] = size++;
+      mass[parent[i]] += g.mass[i];
+    }
+    const u = [], v = [];
+    for (let e = 0; e < g.u.length; e++) {
+      const i = parent[g.u[e]], j = parent[g.v[e]];
+      if (i !== j) { u.push(i); v.push(j); }
+    }
+    levels.push({ size, mass: mass.slice(0, size), u: Int32Array.from(u), v: Int32Array.from(v) });
+  }
+  return levels.reverse();
+}
+
+function orthogonalize(x, mass) {
+  for (let k = 0; k < 3; k++) {
+    // Remove the constant and all previous axes, then set weighted RMS to 1.
+    for (let j = -1; j <= k; j++) {
+      let dot = 0, total = 0;
+      for (let i = 0; i < mass.length; i++) {
+        dot += mass[i] * x[3 * i + k] * (j < 0 ? 1 : x[3 * i + j]);
+        total += mass[i];
+      }
+      const c = dot / total;
+      for (let i = 0; i < mass.length; i++) {
+        if (j === k) x[3 * i + k] /= Math.sqrt(c) || 1;
+        else x[3 * i + k] -= c * (j < 0 ? 1 : x[3 * i + j]);
+      }
+    }
+  }
+}
+
+function smooth(g, x) {
+  const delta = new Float64Array(x.length), degree = new Float64Array(g.size);
+  let max = 0;
+  for (let e = 0; e < g.u.length; e++) { degree[g.u[e]]++; degree[g.v[e]]++; }
+  for (let i = 0; i < g.size; i++) max = Math.max(max, degree[i] / g.mass[i]);
+  // Block power iteration on I - step M^-1 L. A finite relaxation
+  // approximates the low eigenspace; near-degenerate axes can rotate.
+  const rounds = g.size <= 32 ? 600 : g.size < 512 ? 90 : g.size < 8192 ? 36 : 14;
+  for (let it = 0; it < rounds; it++) {
+    delta.fill(0);
+    for (let e = 0; e < g.u.length; e++) {
+      const a = 3 * g.u[e], b = 3 * g.v[e];
+      for (let k = 0; k < 3; k++) {
+        const d = x[b + k] - x[a + k];
+        delta[a + k] += d;
+        delta[b + k] -= d;
+      }
+    }
+    for (let i = 0; i < g.size; i++) {
+      const rate = 0.8 / (max * g.mass[i]);
+      for (let k = 0; k < 3; k++) x[3 * i + k] += rate * delta[3 * i + k];
+    }
+    if (it % 5 === 0 || it === rounds - 1) orthogonalize(x, g.mass);
+  }
+}
+
+function fold(g, x) {
+  const delta = new Float64Array(x.length), degree = new Float64Array(g.size);
+  const neighbors = Array.from({length: g.size}, () => []);
+  for (let e = 0; e < g.u.length; e++) {
+    const a = g.u[e], b = g.v[e];
+    neighbors[a].push(b);
+    neighbors[b].push(a);
+    degree[a]++;
+    degree[b]++;
+  }
+  // All three bond types have unit rest length. Two-hop repulsion keeps
+  // hinges open. Only at the coarsest scales repel all pairs.
+  function force(i, j, bond, weight = 1) {
+    const a = 3 * i, b = 3 * j;
+    const dx = x[b] - x[a], dy = x[b+1] - x[a+1], dz = x[b+2] - x[a+2];
+    const d = Math.sqrt(dx*dx + dy*dy + dz*dz + 1e-8);
+    const f = bond ? 1 - 1 / d : g.size <= 64 ? -1.6 / (d * (0.25 + d*d)) : weight * Math.min(0, 0.32 * (1 - 1.94 / d));
+    delta[a] += f * dx; delta[b] -= f * dx;
+    delta[a+1] += f * dy; delta[b+1] -= f * dy;
+    delta[a+2] += f * dz; delta[b+2] -= f * dz;
+  }
+  const rounds = g.size <= 64 ? 170 : g.size < 1000 ? 48 : g.size < 10000 ? 24 : 12;
+  for (let it = 0; it < rounds; it++) {
+    delta.fill(0);
+    for (let e = 0; e < g.u.length; e++) force(g.u[e], g.v[e], true);
+    for (let i = 0; i < g.size; i++) {
+      if (g.size <= 64) {
+        for (let j = 0; j < i; j++) force(i, j, false);
+      } else {
+        const list = neighbors[i];
+        for (let j = 1; j < list.length; j++)
+          for (let k = 0; k < j; k++) if (list[j] !== list[k]) force(list[j], list[k], false, 2 / (list.length - 1));
+      }
+    }
+    for (let i = 0; i < g.size; i++) {
+      const rate = 0.46 / degree[i];
+      for (let k = 0; k < 3; k++) x[3*i+k] += rate * delta[3*i+k];
+    }
+  }
+}
+
+function embed(edges, mode) {
+  let old;
+  for (const g of hierarchy(edges)) {
+    const x = new Float64Array(3 * g.size);
+    for (let i = 0; i < g.size; i++) {
+      for (let k = 0; k < 3; k++) {
+        const phase = Math.sin((i + 1) * [1.71, 2.37, 0.79][k]);
+        const p = old ? old[3 * g.parent[i] + k] : 0;
+        x[3 * i + k] = !old ? phase : mode === 'fold' ? 1.58 * p + 0.43 * phase : p;
+      }
+    }
+    if (mode === 'fold') fold(g, x);
+    else smooth(g, x);
+    old = x;
+  }
+  return box(Float32Array.from(old));
+}
+</script>
+<script id="src-model">
+// Starting rows and interiors, as in Bonds (circuits/model.js).
+function seed(n, t) {
+  const high = 1n << BigInt(n);
+  function multiply(a, b) {
+    let c = 0n;
+    while (b) {
+      if (b & 1n) c ^= a;
+      b >>= 1n;
+      a <<= 1n;
+      if (a & high) a ^= high | 3n;
+    }
+    return c;
+  }
+  let p = 1n,
+    x = t < 0n ? 2n : (high >> 1n) | 1n;
+  for (let k = t < 0n ? -t : t; k; k >>= 1n) {
+    if (k & 1n) p = multiply(p, x);
+    x = multiply(x, x);
+  }
+  let bit = 0;
+  return Array.from({ length: n }, () => {
+    bit ^= Number(p & 1n);
+    p >>= 1n;
+    return bit;
+  });
+}
+function stream(row, length) {
+  const N = row.length;
+  const b = new Uint8Array(length);
+  b.set(row);
+  for (let i = N; i < length; i++) b[i] = b[i - 1] ^ b[i - N];
+  return b;
+}
+function inside(row) {
+  const N = row.length;
+  // Solve (1 + R^(N+1)) H = S from two tentative initial bits.
+  const answers = [];
+  for (let i = 0; i < 4; i++) {
+    const h = [i & 1, i >> 1];
+    for (let j = 1; j < N - 1; j++) h.push(h[j - 1] ^ h[j] ^ row[j - 1] ^ row[j]);
+    const test = stream(h, 2 * N + 1);
+    if (h.every((v, k) => (v ^ test[k + N + 1]) === row[k])) answers.push(h);
+  }
+  if (answers.length !== 1) throw Error('Ambiguous interior');
+  return answers[0];
+}
+function startingRow(t, level, size) {
+  let row = seed(size, t - BigInt(size));
+  for (let i = 0; i < level; i++) row = inside(row);
+  return row;
+}
+</script>
+<script id="src-job" type="text/plain">
+// One history: its film, its longest molecule in circuit order, then (if the page asks) the molecule's fold.
+// The page is told the molecule's fingerprint first, so a molecule already folded this session is not folded again.
+let pending = null;
+// The longest molecule of a history, in circuit order: sites are its edges, bonds join neighbours along it and across.
+function longest(s, N, hi) {
+  const M = molecules(s, N, N, hi);
+  let best = -1, count = 0;
+  for (let m = 0; m < M.len.length; m++) if (M.closed[m]) { count++; if (best < 0 || M.len[m] > M.len[best]) best = m; }
+  if (best < 0) return { k: 0, count };
+  const order = [], e0 = M.start[best];
+  M.walk((e0 / 3) | 0, (e0 % 3 + 1) % 3, e => { order.push(e); });
+  const k = order.length, rank = new Map();
+  for (let j = 0; j < k; j++) rank.set(order[j], j);
+  const A = [], B = [];
+  for (let j = 0; j < k; j++) {
+    if (k > 2 || j === 0) { A.push(j); B.push((j + 1) % k); }
+    const f = M.across(order[j]), o = f < 0 ? undefined : rank.get(f);
+    if (o !== undefined && o > j) { A.push(j); B.push(o); }
+  }
+  return { k, count, A, B };
+}
+// A loop born at stride D, seen at stride h. At stride g the face F(t, g) joins the occupied ports among
+// t, t - g, t - N g; the three faces F(t, g), F(t - g, g), F(t - N g, g) refine F(t, 2g). A blank coarse face
+// whose middle bit t - D/2 is one starts a loop of three faces at stride D/2; each refinement replaces the
+// path through one face by the path through its three finer faces with the same ends. Sites are the
+// triangles (ports) of the loop, in order; bonds join neighbours along it and triangles touching at a corner.
+function ladder(s, N, t, D, h) {
+  const d = D / 2;
+  let loop = [[t - N * d, t], [t - d - N * d, t - N * d], [t - d, t - d]];   // [exit port, face], in order
+  for (let g = d / 2; g >= h; g /= 2) {
+    const out = [];
+    for (let i = 0; i < loop.length; i++) {
+      let cur = loop[(i + loop.length - 1) % loop.length][0];
+      const [q, f] = loop[i], edges = [];
+      for (const e of [f, f - g, f - N * g]) {
+        const ps = [e, e - g, e - N * g].filter(x => s[x]);
+        if (ps.length === 2) edges.push([ps[0], ps[1], e]);
+      }
+      const used = new Set();
+      while (cur !== q) {
+        const j = edges.findIndex((e, j) => !used.has(j) && (e[0] === cur || e[1] === cur));
+        if (j < 0) throw new Error('the refinement broke at ' + f);
+        used.add(j); const e = edges[j];
+        cur = e[0] === cur ? e[1] : e[0];
+        out.push([cur, e[2]]);
+      }
+    }
+    loop = out;
+  }
+  const k = loop.length, at = new Map(), A = [], B = [];
+  loop.forEach(([x], j) => at.set(x, j));
+  for (let j = 0; j < k; j++) {
+    A.push(j); B.push((j + 1) % k);
+    const x = loop[j][0];
+    for (const y of [x, x + h, x + N * h]) for (const z of [y, y - h, y - N * h]) {
+      if (z === x || !s[z]) continue;
+      const o = at.get(z);
+      if (o !== undefined && o > j + 1 && !(j === 0 && o === k - 1)) { A.push(j); B.push(o); }
+    }
+  }
+  // where each triangle lies in the film: address t - (i + N r) is i to the left and r rows up of t
+  const film = new Float32Array(3 * k);
+  for (let j = 0; j < k; j++) {
+    const off = t - loop[j][0], r = Math.floor(off / N), i = off - r * N;
+    film[3 * j] = -i - 0.5 * r + 0.5 * h; film[3 * j + 1] = 0.866 * r - 0.289 * h;
+  }
+  return { k, count: 0, A, B, film };
+}
+onmessage = ({ data }) => {
+  if ('fold' in data) { const go = pending; pending = null; if (data.fold && go) go(); return; }
+  const { id, N, row, rows, mode } = data;
+  const t0 = Date.now(), hi = rows * N, s = new Uint8Array(hi + N);
+  for (let i = 0; i < N; i++) s[i] = row.charCodeAt(i) - 48;
+  for (let t = N; t < s.length; t++) s[t] = s[t - 1] ^ s[t - N];
+  const G = data.birth ? ladder(s, N, data.birth, data.D, data.h) : longest(s, N, hi);
+  const { k, count, A, B } = G;
+  if (!k) return postMessage({ id, phase: 'graph', k: 0, count });
+  const u = Int32Array.from(A), v = Int32Array.from(B);
+  let h1 = 2166136261, h2 = 5381;
+  for (const a of [u, v]) for (let i = 0; i < a.length; i++) { h1 = Math.imul(h1 ^ a[i], 16777619); h2 = (Math.imul(h2, 33) + a[i]) | 0; }
+  const hash = `${k}:${u.length}:${h1 >>> 0}:${h2 >>> 0}` + (mode === 'film' ? `:${data.birth}:${data.h}` : '');
+  postMessage({ id, phase: 'graph', hash, k, count });
+  pending = () => {
+  if (mode === 'film') {                         // the film itself: centred, y up, no turning onto axes
+    const p = G.film, c = [0, 0];
+    for (let j = 0; j < k; j++) { c[0] += p[3 * j] / k; c[1] += p[3 * j + 1] / k; }
+    let R = 0;
+    for (let j = 0; j < k; j++) { p[3 * j] -= c[0]; p[3 * j + 1] -= c[1]; R = Math.max(R, Math.hypot(p[3 * j], p[3 * j + 1])); }
+    for (let i = 0; i < p.length; i++) p[i] /= R || 1;
+    const d = new Float32Array(k);
+    for (let j = 0; j < k; j++) d[j] = j / k;
+    return postMessage({ id, phase: 'done', hash, k, bonds: u.length - k, p, u, v, d, ms: Date.now() - t0 }, [p.buffer, u.buffer, v.buffer, d.buffer]);
+  }
+  const x = mode === 'bonds' ? embed({ size: k, u, v }, 'fold') : stressLayout(k, u, v);
+  // centre, turn onto the principal axes (longest first), fit in the unit ball
+  const c = [0, 0, 0];
+  for (let j = 0; j < k; j++) for (let a = 0; a < 3; a++) c[a] += x[3 * j + a] / k;
+  const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (let j = 0; j < k; j++) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) C[a][b] += (x[3 * j + a] - c[a]) * (x[3 * j + b] - c[b]);
+  const V = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  for (let sweep = 0; sweep < 12; sweep++) for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) {
+    if (Math.abs(C[a][b]) < 1e-12) continue;
+    const th = 0.5 * Math.atan2(2 * C[a][b], C[b][b] - C[a][a]), co = Math.cos(th), si = Math.sin(th);
+    for (let r = 0; r < 3; r++) { const p = C[r][a], q = C[r][b]; C[r][a] = co * p - si * q; C[r][b] = si * p + co * q; }
+    for (let r = 0; r < 3; r++) { const p = C[a][r], q = C[b][r]; C[a][r] = co * p - si * q; C[b][r] = si * p + co * q; }
+    for (let r = 0; r < 3; r++) { const p = V[r][a], q = V[r][b]; V[r][a] = co * p - si * q; V[r][b] = si * p + co * q; }
+  }
+  const ax = [0, 1, 2].sort((a, b) => C[b][b] - C[a][a]), p = new Float32Array(3 * k);
+  let R = 0;
+  for (let j = 0; j < k; j++) {
+    const d = [x[3 * j] - c[0], x[3 * j + 1] - c[1], x[3 * j + 2] - c[2]];
+    for (let a = 0; a < 3; a++) p[3 * j + a] = d[0] * V[0][ax[a]] + d[1] * V[1][ax[a]] + d[2] * V[2][ax[a]];
+    R = Math.max(R, Math.hypot(p[3 * j], p[3 * j + 1], p[3 * j + 2]));
+  }
+  for (let i = 0; i < p.length; i++) p[i] /= R || 1;
+  // distance along the bonds from the first site, 0..1
+  const head = new Int32Array(k + 1), adj = new Int32Array(2 * u.length);
+  for (let e = 0; e < u.length; e++) { head[u[e] + 1]++; head[v[e] + 1]++; }
+  for (let i = 0; i < k; i++) head[i + 1] += head[i];
+  const fill = head.slice(0, k);
+  for (let e = 0; e < u.length; e++) { adj[fill[u[e]]++] = v[e]; adj[fill[v[e]]++] = u[e]; }
+  const dist = new Int32Array(k).fill(-1), queue = new Int32Array(k);
+  let qh = 0, qt = 0, far = 1;
+  dist[0] = 0; queue[qt++] = 0;
+  while (qh < qt) { const i = queue[qh++]; for (let a = head[i]; a < head[i + 1]; a++) { const j = adj[a]; if (dist[j] < 0) { dist[j] = dist[i] + 1; far = dist[j]; queue[qt++] = j; } } }
+  const d = new Float32Array(k);
+  for (let j = 0; j < k; j++) d[j] = data.birth ? j / k : dist[j] / far;
+  postMessage({ id, phase: 'done', hash, k, bonds: u.length - k, p, u, v, d, ms: Date.now() - t0 }, [p.buffer, u.buffer, v.buffer, d.buffer]);
+  };
+};
+</script>
+<script>
+(() => {
+const $ = id => document.getElementById(id), fmt = n => n.toLocaleString('en-US');
+const q = new URLSearchParams(location.search);
+// Sizes: numbers and ranges, such as "97, 99-103, 127". At most 24 rows.
+const MAX_ROWS = 24;
+function parseSizes(text) {
+  const out = [];
+  for (const part of String(text).split(/[\s,;]+/)) {
+    const r = part.match(/^(\d+)\s*[-–—]\s*(\d+)$/);
+    let [a, b] = r ? [+r[1], +r[2]] : [+part, +part];
+    if (!Number.isInteger(a) || !Number.isInteger(b) || !part) continue;
+    if (a > b) [a, b] = [b, a];
+    for (let n = Math.max(5, a); n <= Math.min(2048, b) && out.length < 4 * MAX_ROWS; n++) out.push(n);
+  }
+  return [...new Set(out)].slice(0, MAX_ROWS);
+}
+// Written back with runs of three or more as ranges.
+function showSizes(sizes) {
+  const out = [];
+  for (let i = 0; i < sizes.length; ) {
+    let j = i;
+    while (j + 1 < sizes.length && sizes[j + 1] === sizes[j] + 1) j++;
+    if (j - i >= 2) { out.push(`${sizes[i]}-${sizes[j]}`); i = j + 1; } else out.push(sizes[i++]);
+  }
+  return out.join(', ');
+}
+const S = {
+  tab: q.get('tab') === 'ladder' ? 'ladder' : 'interiors',
+  sizes: parseSizes(q.get('sizes') || '97,99,100,103'),
+  levels: Math.min(16, Math.max(1, Math.round(+q.get('levels')) || 6)),
+  size: Math.min(2048, Math.max(5, Math.round(+q.get('size')) || 511)),
+  stride: Math.round(+q.get('stride')) || 256,
+  births: Math.min(12, Math.max(1, Math.round(+q.get('births')) || 4)),
+  layout: ['bonds', 'film', 'stress'].includes(q.get('layout')) ? q.get('layout') : q.get('tab') === 'ladder' ? 'film' : 'stress',
+};
+if (!S.sizes.length) S.sizes = [100];
+const strides = N => { const out = []; for (let D = 2; D < N; D *= 2) out.push(D); return out; };
+function fixLadder() {
+  const all = strides(S.size);
+  if (!all.includes(S.stride)) S.stride = all.reduce((b, D) => D <= S.stride ? D : b, all[0] || 2);
+  if (S.tab !== 'ladder' && S.layout === 'film') S.layout = 'stress';
+}
+fixLadder();
+const windowRows = N => Math.min(16 * N, Math.floor(4194304 / N));
+function remember() {
+  history.replaceState(null, '', S.tab === 'ladder'
+    ? `?tab=ladder&size=${S.size}&stride=${S.stride}&births=${S.births}&layout=${S.layout}`
+    : `?sizes=${showSizes(S.sizes).replace(/ /g, '')}&levels=${S.levels}&layout=${S.layout}`);
+}
+
+// ---- the workers ----
+const src = ['core', 'stress', 'layout', 'job'].map(id => $('src-' + id).textContent).join('\n');
+const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+let pool = [], queue = [], cells = new Map(), rows = new Map(), generation = 0, total = 0, finished = 0;
+// Folds kept for this session, by the molecule's bond graph and the layout: the same molecule is folded once.
+const folds = new Map();
+let waiting = new Map();                          // key -> cells waiting for a fold in progress
+function startPool() {
+  for (const w of pool) w.terminate();
+  waiting = new Map();
+  pool = Array.from({ length: Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 4) - 1)) }, () => {
+    const w = new Worker(url);
+    w.onmessage = ({ data }) => {
+      const c = cells.get(data.id);
+      if (data.phase === 'graph') {
+        if (c && data.k) { c.hash = data.hash; regroup(c.R); }
+        if (!data.k) { w.busy = false; settle(c, null, data); return next(); }
+        const key = data.hash + '|' + w.mode;
+        if (folds.has(key)) { w.postMessage({ fold: false }); w.busy = false; settle(c, folds.get(key), data); return next(); }
+        if (waiting.has(key)) { waiting.get(key).push([c, data]); w.postMessage({ fold: false }); w.busy = false; return next(); }
+        waiting.set(key, []); w.key = key; w.info = data;
+        return w.postMessage({ fold: true });
+      }
+      folds.set(w.key, data);
+      settle(c, data, w.info);
+      for (const [other, info] of waiting.get(w.key) || []) settle(other, data, info);
+      waiting.delete(w.key); w.key = null; w.busy = false;
+      next();
+    };
+    w.onerror = e => {
+      e.preventDefault(); w.busy = false;
+      const c = cells.get(w.job); if (c) none(c, 'could not fold');
+      finished++;
+      for (const [other] of waiting.get(w.key) || []) { if (other) none(other, 'could not fold'); finished++; }
+      waiting.delete(w.key); w.key = null;
+      status(); next();
+    };
+    return w;
+  });
+}
+function next() {
+  for (const w of pool) {
+    if (w.busy || !queue.length) continue;
+    const c = queue.shift();
+    w.busy = true; w.job = c.id; w.mode = S.layout;
+    w.postMessage({ id: c.id, N: c.N, row: c.row, rows: windowRows(c.N), mode: S.layout, birth: c.birth, D: c.D, h: c.h });
+  }
+}
+function status() {
+  $('status').classList.toggle('on', finished < total);
+  $('status').lastChild.textContent = `folding ${finished + 1 > total ? total : finished + 1} of ${total}`;
+}
+
+// ---- the grid ----
+let rowKeys = [];
+function build() {
+  generation++;
+  startPool();
+  queue = []; cells = new Map(); total = finished = 0;
+  const grid = $('grid');
+  grid.innerHTML = '';
+  document.body.classList.toggle('ladder', S.tab === 'ladder');
+  for (const b of document.querySelectorAll('.tabs button')) b.classList.toggle('on', b.dataset.tab === S.tab);
+  tileSize();
+  rows = new Map(); rowKeys = [];
+  if (S.tab === 'ladder') return buildLadder(grid);
+  for (const N of S.sizes) {
+    const line = document.createElement('div'), rh = document.createElement('div'), tiles = document.createElement('div');
+    line.className = 'row'; rh.className = 'rowhead'; rh.innerHTML = `<b>N = ${N}</b>`; tiles.className = 'tiles';
+    line.append(rh, tiles); grid.append(line);
+    const R = { key: N, N, cells: [], tiles, open: new Set() };
+    rows.set(N, R); rowKeys.push(N);
+    let row = null;
+    for (let L = 0; L < S.levels; L++) {
+      try { row = L === 0 ? startingRow(0n, 0, N) : inside(row); }
+      catch { row = null; }
+      const el = document.createElement('div');
+      el.className = 'cell';
+      tiles.append(el);
+      const c = { id: `${N}/${L}`, N, L, el, R, row: row && row.join('') };
+      if (!row) { none(c, L ? `no unique interior: ${N} leaves remainder 2 on division by 3` : 'no starting ring'); break; }
+      cells.set(c.id, c); R.cells.push(c);
+      el.innerHTML = '<span class="dot"></span>';
+      el.onclick = () => c.mol && open(c);
+      queue.push(c); total++;
+    }
+  }
+  status();
+  next();
+}
+// The ladder: births of loops at stride D in the size's starting history, each seen at strides D/2 ... 1.
+function buildLadder(grid) {
+  const N = S.size, D = S.stride, row = startingRow(0n, 0, N), hi = windowRows(N) * N, s = new Uint8Array(hi);
+  for (let i = 0; i < N; i++) s[i] = row[i];
+  for (let t = N; t < hi; t++) s[t] = s[t - 1] ^ s[t - N];
+  const born = [];
+  for (let t = N * D + D; t < hi; t++) if (!s[t] && !s[t - D] && s[t - D / 2]) born.push(t);
+  const text = row.join(''), pick = [];
+  for (let i = 0; i < S.births && born.length; i++) pick.push(born[Math.floor((i + 0.5) * born.length / S.births)]);
+  if (!pick.length) { grid.textContent = `no loop is born at stride ${D} in this window`; status(); return; }
+  for (const [b, t] of pick.entries()) {
+    const line = document.createElement('div'), rh = document.createElement('div'), tiles = document.createElement('div');
+    const frame = Math.floor(t / (N * N)), r = Math.floor(t / N) % N, col = t % N;
+    line.className = 'row'; rh.className = 'rowhead'; rh.innerHTML = `<b>birth ${b + 1}</b>`; tiles.className = 'tiles';
+    rh.title = `bit ${fmt(t)}: frame ${frame}, row ${r}, column ${col}`;
+    line.append(rh, tiles); grid.append(line);
+    const R = { key: t, N, cells: [], tiles, open: new Set(), birth: t, index: b + 1 };
+    rows.set(t, R); rowKeys.push(t);
+    for (let L = 0, h = D / 2; h >= 1; L++, h /= 2) {
+      const el = document.createElement('div');
+      el.className = 'cell';
+      tiles.append(el);
+      const c = { id: `${t}/${h}`, N, L, el, R, row: text, birth: t, D, h };
+      cells.set(c.id, c); R.cells.push(c);
+      el.innerHTML = '<span class="dot"></span>';
+      el.onclick = () => c.mol && open(c);
+      queue.push(c); total++;
+    }
+  }
+  $('status').lastChild.textContent = '';
+  status();
+  next();
+}
+// Identical interiors: a universe can repeat a history, as N = 2^k - 1 does. Show the first of each
+// set of identical molecules and fold the rest away behind a note that reveals them.
+function regroup(R) {
+  const first = new Map();
+  for (const c of R.cells) if (c.hash && (!first.has(c.hash) || first.get(c.hash).L > c.L)) first.set(c.hash, c);
+  for (const n of R.tiles.querySelectorAll('.same')) n.remove();
+  for (const c of R.cells) {
+    const lead = c.hash && first.get(c.hash);
+    c.twin = lead && lead !== c ? lead : null;
+    c.el.style.display = c.twin && !R.open.has(c.hash) ? 'none' : '';
+    c.el.classList.toggle('twin', !!c.twin);
+    if (c.mol) { caption(c); if (c.stale && c.el.style.display !== 'none') thumb(c); }
+  }
+  for (const [hash, lead] of first) {
+    const twins = R.cells.filter(c => c.twin === lead);
+    if (!twins.length) continue;
+    const note = document.createElement('div'), shown = R.open.has(hash), list = twins.map(c => c.L).join(', ');
+    note.className = 'same';
+    note.textContent = shown ? `hide ${twins.length} identical` : `${twins.length} identical interior${twins.length > 1 ? 's' : ''} hidden (${list})`;
+    note.onclick = () => { shown ? R.open.delete(hash) : R.open.add(hash); regroup(R); };
+    lead.el.after(note);
+  }
+}
+function caption(c) {
+  const cap = c.el.querySelector('.cap');
+  if (cap) cap.textContent = c.birth ? `stride ${c.h} · ${fmt(c.mol.k)}` : `interior ${c.L} · ` + (c.twin ? `same as interior ${c.twin.L}` : `${fmt(c.mol.k)} edges`);
+}
+// Tiles share the row with the row's name and one note, so a row of distinct molecules never wraps.
+function tileSize() {
+  const n = S.tab === 'ladder' ? Math.log2(S.stride) : S.levels, note = S.tab === 'ladder' ? 0 : 118;
+  const g = $('grid'), room = g.clientWidth - 32 - 30 - note - 6 * n;   // padding, the row's name, one note, gaps
+  g.style.setProperty('--tile', `${Math.max(S.tab === 'ladder' ? 110 : 150, Math.floor(room / n))}px`);
+}
+function none(c, text) { c.el.className = 'cell none'; c.el.textContent = text; c.el.onclick = null; }
+function settle(c, m, info) {                    // a cell's molecule has arrived (m null: there is none)
+  finished++; status();
+  if (!c) return;
+  if (!m) { none(c, 'no closed molecule'); return; }
+  c.mol = m; c.count = info.count;
+  c.el.innerHTML = `<canvas></canvas><span class="cap"></span>`;
+  caption(c);
+  c.el.title = c.birth ? `N = ${c.N} · loop born at stride ${c.D}, bit ${fmt(c.birth)} · seen at stride ${c.h}: ${fmt(m.k)} triangles, ${fmt(m.bonds)} corner contacts`
+    : `N = ${c.N} · interior ${c.L} · ${fmt(m.k)} edges, ${fmt(m.bonds)} across bonds · of ${fmt(c.count)} molecules`;
+  c.cv = c.el.firstChild;
+  thumb(c);
+}
+
+// ---- drawing ----
+// How large to draw: the molecule turning about its vertical axis stays inside these reaches.
+function fitScale(m, W, H, pitch) {
+  if (!m.reach) {
+    let h = 0, y = 0;
+    for (let j = 0; j < m.k; j++) { h = Math.max(h, Math.hypot(m.p[3 * j], m.p[3 * j + 2])); y = Math.max(y, Math.abs(m.p[3 * j + 1])); }
+    m.reach = [h || 1, y || 1, Math.hypot(h, y) || 1];
+  }
+  return pitch ? 0.45 * Math.min(W, H) / m.reach[2] : Math.min(0.45 * W / m.reach[0], 0.42 * H / m.reach[1]);
+}
+// Give every molecule about the same ink: opacity from the length of line drawn per unit of area.
+function opacity(m, W, H, yaw, pitch, sc, width, share) {
+  const { p, u, v } = m, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  let ink = 0;
+  for (let e = 0; e < u.length; e++) {
+    const a = 3 * u[e], b = 3 * v[e], dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2];
+    const x1 = cy * dx + sy * dz, z1 = -sy * dx + cy * dz, y1 = cp * dy - sp * z1;
+    ink += Math.hypot(x1, y1);
+  }
+  return Math.min(0.95, Math.max(0.12, share * W * H / (ink * sc * width + 1)));
+}
+// WebGL: the molecule's sites and bonds go to the GPU once; turning it is a matter of two angles.
+const VS = `#version 300 es
+in vec3 p; in float d;
+uniform vec2 rot, tilt, scale;
+out float vd; out float vnear;
+void main() {
+  float x1 = rot.x * p.x + rot.y * p.z, z1 = -rot.y * p.x + rot.x * p.z;
+  float y1 = tilt.x * p.y - tilt.y * z1, z2 = tilt.y * p.y + tilt.x * z1;
+  gl_Position = vec4(x1 * scale.x, y1 * scale.y, -0.5 * z2, 1.0);
+  vd = d; vnear = clamp((z2 + 1.0) / 2.0, 0.0, 1.0);
+}`;
+const FS = `#version 300 es
+precision highp float;
+in float vd; in float vnear;
+uniform float base;
+out vec4 o;
+vec3 hsl(float h, float s, float l) {
+  vec3 k = mod(vec3(0.0, 8.0, 4.0) + h / 30.0, 12.0);
+  return l - s * min(l, 1.0 - l) * max(vec3(-1.0), min(min(k - 3.0, 9.0 - k), vec3(1.0)));
+}
+void main() {
+  o = vec4(hsl(205.0 - 175.0 * vd, (70.0 + 15.0 * vd) / 100.0, (62.0 + 6.0 * vd) / 100.0), base * (0.35 + 0.65 * vnear));
+}`;
+function renderer(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: true, premultipliedAlpha: true });
+  if (!gl) return null;
+  const prog = gl.createProgram();
+  for (const [type, text] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, text); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return null; }
+    gl.attachShader(prog, s);
+  }
+  gl.bindAttribLocation(prog, 0, 'p'); gl.bindAttribLocation(prog, 1, 'd');
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return null; }
+  const U = Object.fromEntries(['rot', 'tilt', 'scale', 'base'].map(n => [n, gl.getUniformLocation(prog, n)]));
+  return {
+    canvas,
+    load(m) {
+      if (!m.lines) { m.lines = new Uint32Array(2 * m.u.length); for (let e = 0; e < m.u.length; e++) { m.lines[2 * e] = m.u[e]; m.lines[2 * e + 1] = m.v[e]; } }
+      const vao = gl.createVertexArray(), bufs = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufs[0]); gl.bufferData(gl.ARRAY_BUFFER, m.p, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufs[1]); gl.bufferData(gl.ARRAY_BUFFER, m.d, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufs[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.lines, gl.STATIC_DRAW);
+      gl.bindVertexArray(null);
+      return { vao, bufs, count: m.lines.length };
+    },
+    free(o) { if (!o) return; gl.deleteVertexArray(o.vao); for (const b of o.bufs) gl.deleteBuffer(b); },
+    draw(o, W, H, yaw, pitch, sc, base) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(prog);
+      gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform2f(U.rot, Math.cos(yaw), Math.sin(yaw));
+      gl.uniform2f(U.tilt, Math.cos(pitch), Math.sin(pitch));
+      gl.uniform2f(U.scale, 2 * sc / W, 2 * sc / H);
+      gl.uniform1f(U.base, base);
+      gl.bindVertexArray(o.vao);
+      gl.drawElements(gl.LINES, o.count, gl.UNSIGNED_INT, 0);
+      gl.bindVertexArray(null);
+    },
+  };
+}
+// Thumbnails are drawn once by one shared WebGL canvas and copied, so the grid needs no context per cell.
+const shared = renderer(document.createElement('canvas'));
+function sizeTo(cv) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  return [W, H, dpr];
+}
+function thumb(c) {
+  c.stale = !c.cv.clientWidth;                     // hidden: draw it when it is shown
+  if (c.stale) return;
+  if (!shared) return draw(c.cv, c.mol, 0, 0, 1, true);
+  const [W, H, dpr] = sizeTo(c.cv), m = c.mol, sc = fitScale(m, W, H, 0);
+  shared.canvas.width = c.cv.width; shared.canvas.height = c.cv.height;
+  const o = shared.load(m);
+  shared.draw(o, W, H, 0, 0, sc, opacity(m, W, H, 0, 0, sc, 1 / dpr, 0.45));
+  shared.free(o);
+  const g = c.cv.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.cv.width, c.cv.height);
+  g.drawImage(shared.canvas, 0, 0);
+}
+
+// Canvas 2D, where WebGL 2 is not available: orthographic, far to near, coloured by distance along the bonds.
+const COLORS = 10, DEPTHS = 5;
+const tint = (t, a) => `hsla(${205 - 175 * t},${70 + 15 * t}%,${62 + 6 * t}%,${a})`;
+function draw(cv, m, yaw, pitch, zoom, thumb) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  const { p, u, v, d, k } = m, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  if (!m.reach) {
+    let h = 0, y = 0;
+    for (let j = 0; j < k; j++) { h = Math.max(h, Math.hypot(p[3 * j], p[3 * j + 2])); y = Math.max(y, Math.abs(p[3 * j + 1])); }
+    m.reach = [h || 1, y || 1, Math.hypot(h, y) || 1];
+  }
+  const fit = pitch ? 0.45 * Math.min(W, H) / m.reach[2] : Math.min(0.45 * W / m.reach[0], 0.42 * H / m.reach[1]);
+  const sc = fit * zoom, X = new Float32Array(k), Y = new Float32Array(k), Z = new Float32Array(k);
+  for (let j = 0; j < k; j++) {
+    const x = p[3 * j], y = p[3 * j + 1], z = p[3 * j + 2];
+    const x1 = cy * x + sy * z, z1 = -sy * x + cy * z, y1 = cp * y - sp * z1, z2 = sp * y + cp * z1;
+    X[j] = W / 2 + sc * x1; Y[j] = H / 2 - sc * y1; Z[j] = z2;
+  }
+  const buckets = Array.from({ length: COLORS * DEPTHS }, () => []);
+  for (let e = 0; e < u.length; e++) {
+    const a = u[e], b = v[e];
+    const t = Math.min(COLORS - 1, ((d[a] + d[b]) / 2 * COLORS) | 0);
+    const z = Math.min(DEPTHS - 1, Math.max(0, (((Z[a] + Z[b]) / 2 + 1) / 2 * DEPTHS) | 0));
+    buckets[z * COLORS + t].push(a, b);
+  }
+  // Give every molecule about the same ink: opacity from the length of line drawn per unit of area.
+  let ink = 0;
+  for (let e = 0; e < u.length; e++) ink += Math.hypot(X[v[e]] - X[u[e]], Y[v[e]] - Y[u[e]]);
+  const width = thumb ? 0.8 : 1.3, base = Math.min(0.95, Math.max(0.12, (thumb ? 0.45 : 0.4) * W * H / (ink / zoom * width + 1)) * zoom);   // as for WebGL: opacity goes as zoom
+  g.lineCap = 'round';
+  for (let z = 0; z < DEPTHS; z++) {                 // the far side first, fainter
+    const near = (z + 1) / DEPTHS;
+    g.lineWidth = width * (0.5 + 0.5 * near);
+    for (let t = 0; t < COLORS; t++) {
+      const seg = buckets[z * COLORS + t];
+      if (!seg.length) continue;
+      g.strokeStyle = tint(t / (COLORS - 1), base * (0.35 + 0.65 * near));
+      g.beginPath();
+      for (let i = 0; i < seg.length; i += 2) { g.moveTo(X[seg[i]], Y[seg[i]]); g.lineTo(X[seg[i + 1]], Y[seg[i + 1]]); }
+      g.stroke();
+    }
+  }
+}
+
+// ---- one molecule, in full ----
+const full = { c: null, yaw: 0, pitch: 0.25, zoom: 1, drag: null, last: 0, auto: true };
+const fc = $('full').querySelector('canvas'), big = renderer(fc);
+function open(c) {
+  const flat = S.layout === 'film';
+  full.c = c; full.yaw = 0; full.pitch = flat ? 0 : 0.25; full.zoom = 1; full.auto = !flat;
+  $('full').style.display = 'block';
+  const m = c.mol;
+  if (big) { big.free(full.obj); full.obj = big.load(m); full.ink = null; }
+  const how = S.layout === 'bonds' ? 'Bonds fold' : S.layout === 'film' ? 'in the film' : 'stress';
+  if (c.birth) $('full').querySelector('.cap').innerHTML = `<b>N = ${c.N}</b> · birth <b>${c.R.index}</b>, at stride ${c.D} (bit ${fmt(c.birth)}) · seen at stride <b>${c.h}</b>: <b>${fmt(m.k)}</b> triangles, ${fmt(m.bonds)} corner contacts · ${how}`;
+  else $('full').querySelector('.cap').innerHTML = `<b>N = ${c.N}</b> · interior <b>${c.L}</b> · its longest molecule: <b>${fmt(m.k)}</b> edges, ${fmt(m.bonds)} across bonds · ${fmt(c.count)} molecules in this history · ${S.layout === 'bonds' ? 'Bonds fold' : 'stress'}`;
+}
+function close() { full.c = null; $('full').style.display = 'none'; if (big) { big.free(full.obj); full.obj = null; } }
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!full.c) { full.last = now; return; }
+  const dt = Math.min(0.1, (now - full.last) / 1000); full.last = now;
+  if (full.auto && !full.drag) full.yaw += dt * 0.18;
+  if (!big) return draw(fc, full.c.mol, full.yaw, full.pitch, full.zoom, false);
+  const [W, H, dpr] = sizeTo(fc), m = full.c.mol, sc = fitScale(m, W, H, full.pitch || 1e-9);
+  if (!full.ink || full.ink.W !== W || full.ink.H !== H) full.ink = { W, H, a: opacity(m, W, H, 0, full.c.birth && S.layout === 'film' ? 0 : 0.25, sc, 1 / dpr, 0.4) };
+  // Zooming in spreads the lines apart and zooming out crowds them: line density goes as 1/zoom,
+  // so opacity goes as zoom to keep the molecule equally bright (up to full strength).
+  big.draw(full.obj, W, H, full.yaw, full.pitch, sc * full.zoom, Math.min(0.95, full.ink.a * full.zoom));
+}
+requestAnimationFrame(frame);
+fc.onpointerdown = e => { full.drag = [e.clientX, e.clientY]; full.auto = false; fc.setPointerCapture(e.pointerId); };
+fc.onpointermove = e => {
+  if (!full.drag) return;
+  full.yaw += (e.clientX - full.drag[0]) * 0.006;
+  full.pitch = Math.max(-1.5, Math.min(1.5, full.pitch + (e.clientY - full.drag[1]) * 0.006));
+  full.drag = [e.clientX, e.clientY];
+};
+fc.onpointerup = () => { full.drag = null; };
+fc.onwheel = e => { e.preventDefault(); full.zoom = Math.max(0.3, Math.min(12, full.zoom * Math.exp(-e.deltaY * 0.0012))); };
+$('full').querySelector('.close').onclick = close;
+addEventListener('keydown', e => {
+  if (!full.c) return;
+  if (e.key === 'Escape') return close();
+  const dN = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, dL = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (!dN && !dL) return;
+  e.preventDefault();
+  const seen = R => R ? R.cells.filter(c => c.mol && c.el.style.display !== 'none') : [];
+  let c = null;
+  if (dL) { const v = seen(full.c.R), i = v.indexOf(full.c); c = v[i + dL]; }
+  else { const v = seen(rows.get(rowKeys[rowKeys.indexOf(full.c.R.key) + dN])); c = v.reduce((b, x) => !b || Math.abs(x.L - full.c.L) < Math.abs(b.L - full.c.L) ? x : b, null); }
+  if (c && c.mol) { const { yaw, pitch, zoom } = full; open(c); Object.assign(full, { yaw, pitch, zoom }); }
+});
+
+// ---- controls ----
+$('sizes').value = showSizes(S.sizes);
+$('levels').value = S.levels;
+$('layout').value = S.layout;
+function ladderControls() {
+  $('size').value = S.size;
+  $('stride').innerHTML = strides(S.size).map(D => `<option value="${D}">${D}</option>`).join('');
+  $('stride').value = S.stride;
+  $('births').value = S.births;
+}
+ladderControls();
+for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
+  if (S.tab === b.dataset.tab) return;
+  S.tab = b.dataset.tab; S.layout = S.tab === 'ladder' ? 'film' : S.layout; fixLadder(); $('layout').value = S.layout; remember(); build();
+};
+$('size').onchange = () => { S.size = Math.min(2048, Math.max(5, Math.round(+$('size').value) || 511)); fixLadder(); ladderControls(); remember(); build(); };
+$('stride').onchange = () => { S.stride = +$('stride').value; remember(); build(); };
+$('births').onchange = () => { S.births = Math.min(12, Math.max(1, Math.round(+$('births').value) || 4)); $('births').value = S.births; remember(); build(); };
+$('sizes').onchange = () => { const s = parseSizes($('sizes').value); if (s.length) S.sizes = s; $('sizes').value = showSizes(S.sizes); remember(); build(); };
+$('levels').onchange = () => { S.levels = Math.min(16, Math.max(1, Math.round(+$('levels').value) || 6)); $('levels').value = S.levels; remember(); build(); };
+$('layout').onchange = () => { S.layout = $('layout').value; remember(); build(); };
+$('help').onclick = () => { const a = $('about'); a.style.display = a.style.display === 'block' ? 'none' : 'block'; };
+let resizing = 0;
+addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { tileSize(); for (const c of cells.values()) if (c.mol && c.cv) thumb(c); }, 150); });
+remember();
+build();
+})();
+</script>
+</body>
+</html>

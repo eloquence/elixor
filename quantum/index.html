@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Elixor · Film study</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#76ebcd;--b:#c59afa;--fg:#e4ecf7;--dim:#a1aec4;--line:#27354b}
+body{margin:0 auto;background:#080e19;color:var(--fg);font:14px/1.5 system-ui,sans-serif;max-width:1390px;padding:22px 4vw 50px}
+header,nav,.legend,.tools,figcaption,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,figcaption,.controls{justify-content:space-between}
+header{margin-bottom:20px}
+a{color:var(--a);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:30px;letter-spacing:-1px;margin:0;font-weight:600}
+h1 span{color:var(--a)}
+small,label,.legend,footer,figcaption span{color:var(--dim);font-size:13px}
+button,select{background:#121d2e;border:1px solid #33425a;border-radius:6px;color:var(--fg);font:inherit;padding:6px 11px;cursor:pointer}
+label select{margin-left:5px}
+button:hover,select:hover{border-color:var(--a)}
+#play{background:var(--a);border-color:var(--a);color:#082521;font-weight:650;min-width:80px}
+.controls{padding:12px 0;border-block:1px solid var(--line);margin-bottom:20px}
+.tools{gap:6px}
+output{font:14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#frame{margin:0 6px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+figure{margin:0}
+figcaption{margin-bottom:8px;font-size:16px;font-weight:600;gap:4px}
+figcaption span{font-weight:400}
+canvas{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+figure canvas{image-rendering:pixelated;outline:1px solid var(--line);aspect-ratio:1}
+.legend{margin-top:8px;gap:14px}
+i{display:inline-block;width:9px;height:9px;background:currentColor;border-radius:2px;margin-right:5px}
+.scale{height:8px;background:linear-gradient(90deg,#0b1424,#224a76,#348eaa,#80efd8,#fff4bf);flex:1}
+section{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+#chart{height:108px;margin:8px 0}
+#ghz{color:var(--a)}
+#bell{color:var(--b)}
+#detail{color:var(--dim);margin-left:auto}
+footer{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+p{margin:0}
+strong{color:var(--fg)}
+@media(max-width:780px){main,footer{grid-template-columns:1fr}#detail{margin-left:0}body{max-width:560px}.controls{gap:10px}header{gap:6px}}
+</style>
+<header>
+<nav><a href="../index.html">← Elixor</a><h1><span>Q</span>-Elixor</h1><small>1L / coherent film</small></nav>
+<nav>
+<label>Sites<select id="size"><option>63</option><option>126</option><option selected>249</option><option>255</option><option>384</option></select></label>
+<label>Prepare |+⟩<select id="seed"><option value="third">Every third site</option><option value="one">Last site</option><option value="block">Last third</option></select></label>
+</nav>
+</header>
+<div class="controls">
+<div class="tools">
+<button id="play">Play</button><button id="restart">Restart</button><button id="next">Next frame →</button>
+<label>FPS<select id="speed"><option>1</option><option selected>3</option><option>6</option><option>12</option></select></label>
+</div>
+<output id="frame"></output>
+</div>
+<main>
+<figure><figcaption>Elixor <span>One binary branch</span></figcaption><canvas id="bits" aria-label="1L film"></canvas>
+<div class="legend"><span><i style="color:#e1e9fa"></i>1</span><span><i style="color:#26354b"></i>0</span></div></figure>
+<figure><figcaption>Q-Elixor <span>Entanglement across a cut</span></figcaption><canvas id="cuts" aria-label="Entropy by cut and sweep"></canvas>
+<div class="legend">0 <div class="scale"></div><span id="max"></span></div></figure>
+<figure><figcaption>Q-Elixor <span>Change per added site</span></figcaption><canvas id="diff" aria-label="Change in entropy from one cut to the next"></canvas>
+<div class="legend"><span><i style="color:var(--a)"></i>+1</span><span><i style="color:#26354b"></i>0</span><span><i style="color:var(--b)"></i>−1</span></div></figure>
+</main>
+<section>
+<div class="legend"><strong>Three equal blocks</strong><output id="ghz"></output><output id="bell"></output><output id="detail"></output></div>
+<canvas id="chart" aria-label="Decodable GHZ triples and Bell pairs per sweep"></canvas>
+</section>
+<footer>
+<p><strong>Read down for time.</strong> Each frame contains one sweep per site. The left film sets every prepared + to 1 and every other bit to 0. This is one possible binary history. Q-Elixor evolves all branches coherently, with no measurements between rows.</p>
+<p><strong>Read across for space.</strong> Column k splits the first k sites from the rest. Brightness measures entanglement entropy in bits. The right film shows its change as k increases. The graph counts triples and pairs recoverable by separate operations within each third. Point at a film or the graph to inspect a sweep.</p>
+</footer>
+<script src="film.js"></script>
+<script src="viewer.js"></script>
+</html>

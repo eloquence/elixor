@@ -12,6 +12,7 @@ let t,
   bounds,
   camera,
   drag,
+  movieTimer,
   anim;
 function sync() {
   const params = new URLSearchParams({ t, level, index, entry });
@@ -164,6 +165,10 @@ function stop() {
   $('follow').textContent = 'Follow';
 }
 function pick(i, pos = 0) {
+  pauseMovie();
+  showCircuit(i, pos);
+}
+function showCircuit(i, pos) {
   stop();
   index = Math.max(0, Math.min(i, data.loops.length - 1));
   loop = data.loops[index];
@@ -206,22 +211,53 @@ function pick(i, pos = 0) {
   sync();
 }
 function load(addr, l = 0, i = 0, pos = 0) {
+  pauseMovie();
   t = addr;
   level = l;
   $('bit').value = t;
   data = survey(t, l);
+  showIteration(i, pos);
+}
+function showIteration(i, pos) {
+  const ctx = $('movie').getContext('2d');
+  const frame = ctx.createImageData(N, N);
+  for (let j = 0; j < F; j++) {
+    const color = data.bits[N + j] ? 0 : 255;
+    frame.data[4 * j] = frame.data[4 * j + 1] = frame.data[4 * j + 2] = color;
+    frame.data[4 * j + 3] = 255;
+  }
+  ctx.putImageData(frame, 0, 0);
   // The original player updates a supplied ring before drawing its first
   // row. The model stores precisely that preceding row as its left margin.
   $('film').href = '../index.html?1l&data=' + data.bits.slice(0, N).join('');
+  $('solo').href = '../index.html?1l&interiors&t=' + t + '&level=' + level;
   $('interior').href = '../index.html?1l&data=' + data.dual.slice(0, N).join('');
-  $('undo').disabled = !l;
-  $('level').textContent = 'Iteration ' + l;
+  $('undo').disabled = $('reset').disabled = !level;
+  $('level').textContent = 'Iteration ' + level;
   $('counts').textContent =
     data.loops.length.toLocaleString() +
     ' closed · ' +
     data.loops.filter((v) => v.wind).length +
     ' winding';
-  pick(i, pos);
+  showCircuit(i, pos);
+}
+function advance(direction) {
+  data = surveyRow(adjacentRow(data, direction));
+  level += direction;
+  showIteration(0, 0);
+}
+function pauseMovie() {
+  clearTimeout(movieTimer);
+  movieTimer = null;
+  $('play').textContent = 'Play interiors';
+}
+function schedule(elapsed = 0) {
+  clearTimeout(movieTimer);
+  movieTimer = setTimeout(() => {
+    const start = performance.now();
+    advance(1);
+    schedule(performance.now() - start);
+  }, Math.max(16, Number($('speed').value) - elapsed));
 }
 function jump() {
   if (/^-?\d{1,120}$/.test($('bit').value)) load(BigInt($('bit').value));
@@ -233,8 +269,17 @@ $('bit').onkeydown = (e) => {
 $('origin').onclick = () => load(0n);
 $('example').onclick = () => load(64n * BigInt(F));
 $('far').onclick = () => load(10n ** 70n);
-$('undo').onclick = () => load(t, level - 1);
-$('iterate').onclick = () => load(t, level + 1);
+$('play').onclick = () => {
+  if (movieTimer) return pauseMovie();
+  stop();
+  $('play').textContent = 'Pause interiors';
+  schedule();
+};
+$('speed').onchange = () => { if (movieTimer) schedule(); };
+$('reset').onclick = () => load(t);
+$('undo').onclick = () => { pauseMovie(); advance(-1); };
+$('iterate').onclick = () => { pauseMovie(); advance(1); };
+$('bit').onfocus = pauseMovie;
 $('prev').onclick = () => pick(index - 1);
 $('next').onclick = () => pick(index + 1);
 $('large').onclick = () => pick(0);
@@ -245,14 +290,16 @@ function center() {
   camera = { x: p.x, y: p.y, s: Math.max(camera.s, 7) };
   draw();
 }
-$('zoom').onclick = center;
+$('zoom').onclick = () => { pauseMovie(); center(); };
 $('position').oninput = (e) => {
+  pauseMovie();
   stop();
   entry = Number(e.target.value);
   draw();
   sync();
 };
 $('follow').onclick = () => {
+  pauseMovie();
   if (anim) {
     stop();
     sync();
@@ -266,6 +313,7 @@ $('follow').onclick = () => {
   }, 110);
 };
 chart.onwheel = (e) => {
+  pauseMovie();
   e.preventDefault();
   const scale = Math.max(0.08, Math.min(90, camera.s * Math.exp(-e.deltaY * 0.002)));
   camera.x += (e.offsetX - chart.clientWidth / 2) * (1 / camera.s - 1 / scale);
@@ -274,6 +322,7 @@ chart.onwheel = (e) => {
   draw();
 };
 chart.onpointerdown = (e) => {
+  pauseMovie();
   stop();
   chart.setPointerCapture(e.pointerId);
   drag = { x: e.clientX, y: e.clientY, a: camera.x, b: camera.y };
@@ -314,3 +363,4 @@ load(
   param('index'),
   param('entry'),
 );
+if (q.has('play')) $('play').click();

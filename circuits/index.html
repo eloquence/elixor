@@ -12,7 +12,12 @@ h1{font:normal clamp(30px,4vw,47px)/1.1 Georgia,serif;margin:22px 0 12px}
 p,footer,label{color:#b4c3ce}p{max-width:95ch;margin:8px 0 16px}
 button,select{cursor:pointer}button,input,select{background:#17222d;border:1px solid #384b5b;border-radius:5px;color:inherit;padding:7px 10px}
 button:hover{border-color:#85e7ce}button:disabled{opacity:.45}
-#follow{background:#7ce6c8;color:#07141a;min-width:80px}
+#play{background:#7ce6c8;color:#07141a;min-width:145px;font-weight:bold}
+#clock{padding:10px 0;margin-top:12px;border-block:1px solid #293847}
+#level{min-width:13ch;color:#7ce6c8}
+#steps{display:inline-flex;gap:9px;align-items:center}
+#movie{height:auto;width:249px;max-width:100%;margin:12px auto;cursor:default;background:white;image-rendering:pixelated}
+#follow{min-width:80px}
 section,aside{padding:14px;border:1px solid #2b3a49;border-radius:8px;background:#101820;min-width:0}
 main{display:grid;grid-template-columns:minmax(0,1fr) 294px;gap:16px;margin:17px 0}
 canvas{display:block;width:100%;height:clamp(335px,53vh,680px);background:#070d14;cursor:crosshair;margin:10px 0;touch-action:none}
@@ -21,11 +26,22 @@ input{accent-color:#7ce6c8}#bit{width:135px}#position{min-width:110px;flex:1}
 .mint,a{color:#7ce6c8}.gold{color:#ffb974}output,footer{overflow-wrap:anywhere}
 footer{border-top:1px solid #293847;padding-top:12px}
 #inspect{white-space:pre-wrap;display:block}
-@media(max-width:850px){main{grid-template-columns:1fr}#closeup{max-width:310px;margin:10px auto}}
+@media(max-width:850px){
+  main{grid-template-columns:minmax(0,1fr);gap:10px}
+  section,aside{display:contents}
+  #chart{height:clamp(240px,38vh,360px);margin:0}
+  #movie{margin:0 auto}
+  #filmTitle,#movie{order:1}
+  #controls,#details,#links,#local{order:2}
+  #closeup{max-width:310px;margin:10px auto}
+  #clock{gap:7px}
+  #steps{order:-1}
+  #reset{order:-1}
+}
 </style>
 <header><a href="../index.html">← ELIXOR PLAYER</a> <span>1L &nbsp; / &nbsp; UNIVERSE 249</span></header>
 <h1>Event circuits</h1>
-<p>Follow a line through the same bits that make the triangles in Elixor. Each occupied event has two connections. Enter by one and leave by the other. The colors trace the route, even when it doubles back in time.</p>
+<p>Each tick turns the bits inside the hexagons into a new 249-bit ring. Watch its opening Elixor frame alongside the largest complete circuit in the same 16-frame window.</p>
 <nav>
 <a id="slideshow" href="../bonds/index.html">Bonds slideshow →</a>
 <a id="space" href="space/index.html">Molecular space →</a>
@@ -33,9 +49,14 @@ footer{border-top:1px solid #293847;padding-top:12px}
 <a id="composition" href="composition.html">Explore composition →</a>
 <a id="depth" href="depth/index.html">Interior space →</a>
 <a href="motion.html">Watch moving loops →</a>
+</nav>
+<nav id="clock" aria-label="Interior movie">
+<button id="play">Play interiors</button>
+<button id="reset" title="Return to iteration zero">Reset</button>
+<span id="steps"><button id="undo" aria-label="Previous iteration">−</button><output id="level"></output><button id="iterate" aria-label="Use interior as next universe" title="Use interior as next universe">+</button></span>
+<label>Speed <select id="speed"><option value="2000">0.5 fps</option><option value="1000">1 fps</option><option selected value="500">2 fps</option><option value="250">4 fps</option><option value="125">8 fps</option></select></label>
 <label>Start bit <input id="bit"></label><button id="go">Go</button>
 <button id="origin">Origin</button><button id="example">Frame 64</button><button id="far">10⁷⁰</button>
-<button id="undo" aria-label="Previous iteration">−</button><output id="level"></output><button id="iterate">Use interior as next universe →</button>
 </nav>
 <main>
 <section>
@@ -43,20 +64,28 @@ footer{border-top:1px solid #293847;padding-top:12px}
 <button id="small">Small loop</button><button id="large">Largest</button>
 <output class="mint" id="size"></output></div>
 <canvas id="chart" aria-label="Unrolled event circuit"></canvas>
-<nav><button id="follow">Follow</button><input id="position" type="range" min="0" value="0" aria-label="Position on path">
+<nav id="controls"><button id="follow">Follow</button><input id="position" type="range" min="0" value="0" aria-label="Position on path">
 <button id="fit">Fit</button><button id="zoom">Zoom to point</button></nav>
+<div id="details">
 <p id="winding"></p>
 <output id="extent"></output>
 <p class="mint" id="rank"></p>
+</div>
 </section>
 <aside>
+<div id="filmTitle" class="bar"><span class="mint">Elixor · 1L</span><span>Opening frame</span></div>
+<canvas id="movie" width="249" height="249" aria-label="First 249 by 249 frame of this iteration"></canvas>
+<nav id="links" aria-label="Original player"><a id="solo" href="../index.html">Play interiors in 1L only →</a><a id="film" href="../index.html">Play this history in 1L</a><a id="interior" href="../index.html">Play the interior in 1L</a></nav>
+<div id="local">
+<hr style="border:0;border-top:1px solid #293847;margin:16px 0">
 <div class="bar"><span class="gold">Local section</span><output id="here"></output></div>
 <canvas id="closeup" aria-label="Interior bits separated by the selected event path"></canvas>
 <output id="inspect"></output>
 <p>The gold line follows the selected circuit. Thin edges show nearby paths. Each hexagon is a bit of the recovered 1L history. An edge is active exactly where its two bits differ.</p>
-<nav aria-label="Original player"><a id="film" href="../index.html">Play this history in 1L</a><a id="interior" href="../index.html">Play the interior in 1L</a></nav>
+</div>
 </aside>
 </main>
 <footer><output id="counts"></output><span>16 frames · complete circuits only · ranked by length</span></footer>
-<p>Click the line to inspect it. Zoom with the wheel and drag to pan. A position counts one event and its connecting parity check. Iteration zero starts from the all-ones history. Each iteration uses the hexagon bits as a new 1L history at the same address.</p>
+<p>Play interiors holds the start bit fixed and selects circuit #1 by length at each tick. Its identity can change. Iteration zero uses the all-ones history. The 1L links switch to ordinary playback from the displayed state or its next interior.</p>
+<p>Follow moves along a single circuit. Click the line to inspect it, zoom with the wheel and drag to pan. A position counts one event and its connecting parity check.</p>
 <script src="model.js"></script><script src="view.js"></script></html>

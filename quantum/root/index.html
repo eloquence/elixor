@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Elixor · Two roots of CNOT</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#76ebcd;--b:#cca6ff;--dim:#a6b6d0;--line:#28354b}
+body{margin:auto;padding:24px 4vw 50px;max-width:1450px;background:#080e19;color:#edf4ff;font:14px/1.5 system-ui,sans-serif}
+a{color:var(--a);text-decoration:none}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1px;margin:6px 0 0}
+p{margin:4px 0;color:var(--dim)}
+nav,header,section,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}
+nav{border-block:1px solid var(--line);padding:12px 0;margin-bottom:20px;gap:8px}
+label,output,span{font-size:13px;color:var(--dim)}
+output{font-family:ui-monospace,monospace}
+select,button{padding:7px 10px;background:#152034;color:inherit;border:1px solid #364562;border-radius:6px;cursor:pointer;font:inherit}
+button:hover,select:hover{border-color:var(--a)}
+select{margin-left:4px}
+#play{background:var(--a);color:#082521;font-weight:650;min-width:76px}
+#stamp{margin-left:auto}
+.legend i{width:125px;height:8px;background:linear-gradient(90deg,#0b1424,#224a76,#348eaa,#80efd8,#fff4bf)}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+figure{margin:0;min-width:0}
+figcaption{font-size:16px;font-weight:600;margin-bottom:8px}
+canvas{display:block;width:100%;cursor:crosshair}
+figure canvas{image-rendering:pixelated;outline:1px solid var(--line)}
+figure output{display:block;margin-top:8px}
+section{padding:14px 0 4px;margin-top:18px;border-top:1px solid var(--line)}
+#axis{margin-left:auto}
+#chart{height:150px}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--line);padding-top:12px}
+strong{color:#eef2fa}
+@media(max-width:850px){main{grid-template-columns:repeat(2,1fr)}footer{grid-template-columns:1fr}#stamp,#axis{margin-left:0}}
+</style>
+<a href="../index.html">← Q-Elixor</a> · <a href="exchange.html">Local exchange →</a>
+<header><div><h1>Two roots of CNOT</h1><p>One ring, four evolutions. Each row is a complete sweep.</p></div>
+<div class="legend"><span>Probability of 1</span> 0 <i></i> 1</div></header>
+<nav>
+<button id="play">Play</button><button id="restart">Restart</button><button id="next">Next frame →</button>
+<label>Seed<select id="seed"><option value="pulse">Single 1</option><option value="ones">All ones</option><option value="hole">Single 0</option></select></label>
+<label>Sites<select id="size"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option selected>16</option><option>18</option></select></label>
+<label>Film<select id="field"><option value="occupation">Occupation</option><option value="difference">Interference</option><option value="entanglement">Entanglement</option></select></label>
+<output id="stamp"></output>
+</nav>
+<main>
+<figure><figcaption>Elixor</figcaption><canvas></canvas><output></output></figure>
+<figure><figcaption>Dephased</figcaption><canvas></canvas><output></output></figure>
+<figure><figcaption style="color:var(--a)">Q-Elixor · +√X</figcaption><canvas></canvas><output></output></figure>
+<figure><figcaption style="color:var(--b)">Q-Elixor · −√X</figcaption><canvas></canvas><output></output></figure>
+</main>
+<p id="guide"></p>
+<section><strong>Probability of the exact starting string</strong><span style="color:var(--a)">● +√X</span><span style="color:var(--b)">● −√X</span><span>● Dephased</span><output id="axis"></output></section>
+<canvas id="chart" aria-label="Return probabilities on a logarithmic scale"></canvas>
+<footer>
+<p><strong>Read down for time.</strong> The first two panels always show occupation. The classical control removes coherence after every partial flip. The two quantum runs preserve it. For a single 1 or 0, the exceptional site is shown at the left edge, just before the sweep starts.</p>
+<p><strong>Read across for phase.</strong> A zero control leaves the target alone. A one applies either √X or its negative. Both square to X. Only the controlled branch changes sign. Point at any film to inspect a sweep. All amplitudes evolve without sampling.</p>
+</footer>
+<script src="model.js"></script><script src="viewer.js"></script>
+</html>

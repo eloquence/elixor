@@ -1,125 +1,225 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset=utf-8>
-  <title>elixor - the universes of xor</title>
-  <style>
-  #header {
-    font-size: small;
-  }
-  @media all and (min-width: 1100px) {
-    #subheader {
-      float:right;
-    }
-  }
-  button, input {
-    background: black;
-    color: white;
-    border-width: 1px;
-    border-style: solid;
-    border-color: #ccc;
-    text-align: center;
-  }
-  button:focus, input:focus {
-    border-color: #666;
-  }
-  body {
-    background: #001;
-    color: white;
-    margin-left: 2em;
-    margin-right: 2em;
-    font-family: sans;
-  }
-  .container {
-    background: white;
-    display: inline-flex;
-    float: left;
-  }
-  .linebreak {
-    clear: left;
-  }
-  a {
-    color: #ccc;
-  }
-  #circuits, #motion, .interiors:not([hidden]) {
-    display: inline-block;
-    margin-right: 1em;
-    color: #8ee4cf;
-    margin-bottom: 0.75em;
-    font: bold 14px sans-serif;
-  }
-  #footer {
-    font-size: small;
-    font-family: monospace;
-  }
-  #ECA {
-    background: #ccc;
-  }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elixor · The universes of XOR</title>
+  <link rel="stylesheet" href="elixor.css">
 </head>
+<body>
+<header>
+  <h1>
+    <svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
+      <title>7-bit Elixor · 1L · Frame 110 of 127</title>
+      <path stroke="currentColor" d="M1 0.5h1M3 0.5h1M5 0.5h1
+        M1 1.5h2M5 1.5h2
+        M0 2.5h1M2 2.5h3M6 2.5h1
+        M2 3.5h1M4 3.5h2
+        M2 4.5h2M5 4.5h2
+        M0 5.5h2M3 5.5h2M6 5.5h1
+        M1 6.5h2M4 6.5h2"/>
+    </svg>elixor
+  </h1>
+  <span class="tagline">The universes of XOR</span>
+  <nav>
+    <a href="#text">How it works</a>
+    <details>
+      <summary>Explore</summary>
+      <div class="menu">
+        <a id="bonds" href="bonds/index.html">Bonds slideshow</a>
+        <a id="circuits" href="circuits/index.html">Event circuits · 249</a>
+        <a id="paired" href="circuits/index.html?play">Interiors with molecules</a>
+        <a id="solo" href="?1l&amp;interiors">Interiors in 1L</a>
+        <a id="motion" href="circuits/motion.html">Moving loops</a>
+      </div>
+    </details>
+  </nav>
+</header>
+<main>
+  <div class="viewer">
+    <div class="stage" tabindex="0" role="region" aria-label="Elixor movie" aria-describedby="zoomHelp">
+      <div id="universes"></div>
+    </div>
+    <div id="wall" hidden aria-label="Compared universes"></div>
+    <div class="dock">
+      <button id="pause" accesskey="p" aria-pressed="false" title="Play or pause (P) · Step one frame (.)">Pause</button>
+      <div class="speed">
+        <button id="slower" aria-label="Slower">−</button>
+        <input id="fps" title="1–60 frames per second or MAX for every browser refresh">
+        <label for="fps">FPS</label>
+        <button id="faster" aria-label="Faster">+</button>
+      </div>
+      <div class="zoom">
+        <button id="zoomOut" aria-label="Zoom out" title="Zoom out (−)">−</button>
+        <button id="scale" title="Return to one screen pixel per bit">1×</button>
+        <button id="zoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+        <button id="fit" title="Largest whole-pixel zoom that fits" aria-pressed="true">Fit</button>
+      </div>
+      <button id="expand" title="Full screen" aria-label="Full screen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+    </div>
+  </div>
+  <aside aria-label="Movie controls">
+    <div id="interiorStatus" hidden>
+      <output id="iteration"></output> · Each frame starts from the next interior.
+      <a id="ordinary" href="?1l">Play ordinary 1L from here →</a>
+    </div>
+    <div class="mode">
+      <label class="god">God mode<input type="checkbox" role="switch" id="godmode" autocomplete="off" accesskey="g"></label>
+      <p id="modeHint">Compare multiple sizes side by side.</p>
+    </div>
+    <div class="fields">
+      <div>
+        <div class="ring-heading">
+          <label for="current" id="universeLabel">Ring size</label>
+          <a id="share" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Share this view</a>
+        </div>
+        <span id="shareStatus" role="status"></span>
+        <input id="shareURL" aria-label="View link" readonly hidden>
+        <div class="stepper">
+          <button id="prev" aria-label="Smaller ring" accesskey="j">−</button>
+          <input id="current" aria-label="Ring size in bits" inputmode="numeric" title="1 to 4096 bits">
+          <button id="next" aria-label="Larger ring" accesskey="k">+</button>
+        </div>
+      </div>
+    </div>
+    <section class="quadrants">
+      <h2>Quadrants</h2>
+      <div class="variants">
+        <label><input type="checkbox" checked id="1l">1L</label>
+        <label><input type="checkbox" checked id="1r">1R</label>
+        <label><input type="checkbox" checked id="2l">2L</label>
+        <label><input type="checkbox" checked id="2r">2R</label>
+      </div>
+      <button id="addGroup" hidden>Add to comparison</button>
+    </section>
+    <div class="playback">
+      <button id="randomize" accesskey="r">Randomize</button>
+      <button id="reboot" accesskey="b">Reboot</button>
+    </div>
+    <section id="periodPanel">
+      <h2>Movie period</h2>
+      <p id="periodHint">How many frames until all the Elixor rings repeat together?</p>
+      <button id="calculate">Calculate period</button>
+      <output id="periodResult" aria-live="polite"></output>
+    </section>
+  </aside>
+</main>
+<details class="player-help">
+  <summary>Player help &amp; keyboard shortcuts</summary>
+  <ul class="shortcuts">
+    <li><span><kbd>Space</kbd> or <kbd>P</kbd></span>Play or pause</li>
+    <li><span><kbd>.</kbd></span>Pause and step one frame</li>
+    <li><span><kbd>[</kbd> <kbd>]</kbd></span>Slower / faster</li>
+    <li><span><kbd>J</kbd> <kbd>K</kbd></span>Smaller / larger ring</li>
+    <li><span><kbd>−</kbd> <kbd>+</kbd></span>Zoom out / in</li>
+    <li><span><kbd>0</kbd> <kbd>1</kbd></span>Fit / actual pixels</li>
+    <li><span><kbd>F</kbd></span>Toggle full screen</li>
+    <li><span><kbd>C</kbd></span>Calculate / cancel period</li>
+    <li><span><kbd>R</kbd> <kbd>B</kbd></span>Randomize / reboot</li>
+    <li><span><kbd>G</kbd></span>Toggle God mode</li>
+    <li><span><kbd>A</kbd></span>Add to comparison</li>
+    <li><span><kbd>Esc</kbd></span>Leave a focused pane</li>
+  </ul>
+  <dl>
+    <dt>Share this view</dt>
+    <dd>Copy a link to this setup, including the speed, zoom and every movie
+    in God mode. Movies start over from their original seeds. Randomized
+    bits and the current frame stay here.</dd>
+    <dt>Playback</dt>
+    <dd>Set the speed in frames per second. Press <kbd>]</kbd> at 60 FPS for
+    <strong>MAX</strong>, which draws a frame on every browser refresh.
+    <strong>Randomize</strong> gives each ring a fresh set of bits.</dd>
+    <dt>Zoom and pan</dt>
+    <dd id="zoomHelp">Press + or − to zoom, or double-click a spot to look closer.
+    Drag to move around, or Tab to the movie and use the arrow keys.
+    Click the zoom number for one screen pixel per bit.
+    <strong>Fit</strong> uses the largest whole pixels that fit. If one pixel
+    per bit is still too big, pan to see the rest.</dd>
+    <dt>God mode</dt>
+    <dd>Pick the size and quadrants for the next movie, then press Enter or click
+    <strong>Add to comparison</strong>. Use <strong>Reboot all</strong> to start
+    them together. Click a pane’s title to focus on it and again to return.
+    Switching God mode off keeps the first pane.</dd>
+    <dt>Movie period</dt>
+    <dd>The calculator counts whole frames until all the Elixor rings repeat
+    together. It first finds a guaranteed repeat, then checks for shorter loops.
+    That can take a while. You can cancel and keep watching. The ECA comparison
+    and interior movie follow separate rules and are excluded.</dd>
+    <dt>Other rules</dt>
+    <dd>To compare an elementary cellular automaton with Elixor, set
+    <code>ECA</code> in the URL to a number from 0 to 255.
+    Try <a href="?ECA=60&amp;2l">rule 60 alongside 2L</a>.</dd>
+  </dl>
+</details>
+<article id="text">
+  <h2>What’s going on here?</h2>
+  <p>Elixor updates a ring of bits one bit at a time using XOR and turns
+  the ring’s history into a movie.</p>
+  <p>Start with a ring of bits, all set to 1. Pick a position on the ring.
+  The bit at that position is the <em>current bit</em>. It’s the one you’ll update
+  on this step.</p>
+  <p>Compare the current bit with one of its neighbors. If they’re different,
+  write a 1 in the current position. If they’re the same, write a 0 there.
+  That’s XOR. Leave the neighbor alone.</p>
+  <p>Try moving one spot to the right after each step and always comparing
+  with the neighbor on the left. On the first step, you compare two 1s and
+  write a 0. Move right. The current bit is now a 1, and its left neighbor
+  is the 0 you just wrote. They’re different, so you write a 1.</p>
+  <p>That’s 1L. L and R tell you which neighbor to look at. In type 1 you move
+  away from that neighbor. In type 2 you move toward it.</p>
+  <p>One trip around the ring makes a row. Stack as many rows as there are
+  bits in the ring and you get a square frame. With seven bits, that’s
+  a 7 × 7 picture. The next frame picks up where the last one left off.</p>
+  <h3>Can you run it backwards?</h3>
+  <p>Yes! XOR alone won’t tell you what both inputs were, but the neighbor is
+  still there. Visit the bits in reverse order and XOR each one with the same
+  neighbor again. That’s why 2L undoes 1L and 2R undoes 1R. The one-bit ring
+  is the oddball. It compares with itself and goes dark.</p>
+  <p>With two or more bits, every starting ring is already on a loop.
+  Start with a different mix of ones and zeros and you might land somewhere
+  else on the same loop, or on a completely different one.
+  All zeros? You’ll be there a while.</p>
+  <p>Try <a href="?size=6">size 6</a>. It takes 21 trips around the ring to
+  get back to the starting row, but each frame takes six trips. The movie
+  lines up again after seven frames.</p>
+  <p>Curious what happens if every bit waits for the others before changing?
+  <a href="?ECA=60&amp;2l">Rule 60</a> also uses XOR with the left neighbor,
+  but it reads every bit from the previous row. See how different that looks?</p>
+  <h3>Back to the movie</h3>
+  <p>Watch a triangle grow across a 249 × 249 frame. Each row shows the same
+  ring a little later. By the time the frame is full, all Elixor needs to
+  keep the movie going is the last row’s 249 bits and the same XOR rule.</p>
+  <h3 id="prior-art">Prior art</h3>
+  <p>Replace the bits with lamps and you’ve got
+  <a href="https://arxiv.org/pdf/math/9910056#page=1">problem 6 from the 1993
+  International Mathematical Olympiad</a>. All the lamps start on. Walk around
+  the circle and flip each lamp if the previous one is on. That’s 1L.</p>
+  <p>In <a href="https://www.wolframscience.com/nks/notes-9-10--sequential-cellular-automata/"><cite>A New Kind of Science</cite>
+  (2002, p. 1034)</a>, Stephen Wolfram shows how to draw one row for each
+  complete trip around the ring. His examples include sequential Rule 60,
+  the same XOR rule, and show how much the picture can change when you
+  add just one bit.</p>
+  <p>What Elixor explores is how much behavior you can get out of a single
+  number. The same number that determines the size of the ring also determines
+  the width and height of each movie frame. Change it by one and you may find
+  yourself watching an entirely different universe.</p>
+  <p>Have you seen this exact system described before, including the way
+  the movie is made? Please <a id="contact">email me</a>.
+  I’d be happy to credit you and the original source here.</p>
+</article>
+<footer><a href="https://github.com/eloquence/elixor">Elixor on GitHub ↗</a></footer>
+<script>
+  // Keep the address out of the HTML scanned by simple email harvesters.
+  document.getElementById('contact').href = 'mailto:' + atob('ZWxvcXVlbmNlQGdtYWlsLmNvbQ==');
+</script>
 <script src="js/jquery.min.js"></script>
 <script src="js/Uri.min.js"></script>
-<body>
-<div id="header">
-<span id="universeLabel">Universe</span>: <button id="prev" accesskey="J">&lt;&lt;</button> <input id="current" type="text" size="4"> <button id="next" accesskey="K">&gt;&gt;</button>
-FPS: <button id="slower">&lt;&lt;</button> <input id="fps" type="text" size="2"></input> <button id="faster">&gt;&gt;</button>
-<button id="pause" accesskey="p"><U>P</U>ause</button>
-<button id="randomize" accesskey="r" title="Assign random numbers to each universe array"><U>R</u>andomize all</button>
-<button id="reboot" accesskey="b">Re<u>b</u>oot</button>
-<div id="subheader">
-New universes: <label><input type="checkbox" checked id="1l"> 1L</label> <label><input type="checkbox" checked id="1r"> 1R</label> <label><input type="checkbox" checked id="2l"> 2L</label> <label><input type="checkbox" checked id="2r"> 2R</label>
-<label title="Remove the four universe limit"><input type="checkbox" id="godmode" accesskey="g"><u>G</u>od mode</label>
-</div>
-</div>
-<br clear="all">
-<a class="interiors" id="bonds" href="bonds/index.html">Bonds · molecule slideshow &rarr;</a>
-<a id="circuits" href="circuits/index.html">Explore event circuits in universe 249 &rarr;</a>
-<a id="motion" href="circuits/motion.html">Watch moving loops &rarr;</a>
-<div id="universes">
-
-</div>
-<br clear="all">
-<div id="text">
-<h2> What's going on here? </h2>
-<p>
-There are no random numbers (unless you randomize!) or complex formulas involved.
-Just 0, 1, XOR, and the universe size. You could do this in your head. :-)
-<p>
-The XOR operator converts two binary inputs into a single output. The output is
-1 if <em>only</em> one of the two inputs is 1, otherwise it is 0. The operation
-is irreversible because we  cannot know which of the two inputs was 1.
-<p>
-If we apply this operator repeatedly in a ring-shaped data structure, we get
-four different universe patterns for any ring size. Four because we can vary
-movement direction and comparison direction. Note the symmetries -- any of the
-four universes can be connected to copies of itself on all sides, ad infinitum.
-<p>
-The seed value of the ring is irrelevant -- it is set to 1 here; if it was set
-to 0 we would have to use XNOR instead of XOR, but the result would be the same.
-<p>
-We display as many lines as our universe size, then refresh. But at any point in time,
-the state of universe 249L1 is really just represented in 249 bits!
-You can check its state by looking at the <code>multiverse</code>
-variable in your developer console.
-<p>
-When you randomize, each of the universe arrays gets assigned a sequence of
-random 0s and 1s. In some universes, this will put you in a state that's
-otherwise unreachable -- in others it is just part of their natural cycle.
-You may notice that large-scale patterns tend to disappear while small-scale
-behavioral differences remain.
-<p>
-All universes repeat not just in space but also in time. When they start repeating varies. The contents of
-the ring appear to repeat at minimum at <em>universe size</em><sup>2</sup> (for any universe with
-a size that is a power of 2), and at maximum at 2<sup><em>universe size</em></sup>.
-<p>
-You can compare the results with an elementary cellular automaton of the same size by
-adding <code>?ECA=&lt;number between 0 and 255&gt;</code> to the URL, e.g.
-<a href="index.html?ECA=60&amp;2l">rule 60</a>. Rule 60 is the closest to the type 2
-universes shown here, but has a typically much shorter cycle length.
-</div>
-<div id="footer">
-<a href="http://github.com/eloquence/elixor">github</a>
-</div>
+<script src="circuits/model.js"></script>
+<script src="period.js"></script>
+<script src="share.js"></script>
+<script src="viewer.js"></script>
 <script src="elixor.js"></script>
 </body>
 </html>

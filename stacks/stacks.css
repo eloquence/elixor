@@ -1,0 +1,57 @@
+:root{color-scheme:dark;--bg:#0b0f14;--line:#28313d;--dim:#a1afbe;--fg:#e1eaf2;--a:#87efcf}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif;max-width:1540px;padding:0 3vw;margin:auto}
+header,footer,.bar,.transport,.group,.brand,label,.line,.meta{display:flex;align-items:center;gap:10px}
+header,footer,.line,.meta{justify-content:space-between}
+header{margin:0 0 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.brand,h1{font-size:23px;letter-spacing:-.7px;font-weight:580;margin:0}
+.brand span{color:#526071;font-weight:300}
+a{color:var(--a);text-decoration:none}
+button,select,input{font:inherit;color:var(--fg);background:#121923;border:1px solid #33404e;border-radius:6px;padding:6px 10px;cursor:pointer;accent-color:var(--a)}
+input{padding:6px;text-align:center;cursor:text;font-variant-numeric:tabular-nums}
+input[type=range],input[type=checkbox]{padding:0;cursor:pointer;margin:0}
+button:hover,select:hover,input:hover{border-color:var(--a)}
+button[aria-pressed=true]{color:var(--a);background:#16322e;border-color:#509e8d}
+button:disabled,select:disabled{opacity:.42;cursor:default}
+.group{gap:0}
+.group button{border-radius:0;margin-left:-1px}
+.group button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.group button:last-child{border-radius:0 6px 6px 0}
+#size{width:72px}#index{width:88px}#link{margin-left:6px;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px}
+#viewport{height:max(510px,calc(100dvh - 196px));background:#05070a;overflow:auto;display:flex;position:relative;scrollbar-width:thin}
+#surface{margin:auto;position:relative;flex:none}
+canvas{display:block;image-rendering:pixelated}
+#film{width:100%;height:100%;cursor:crosshair;touch-action:none}
+#mark{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%);border:2px solid #ff996c;box-shadow:0 0 0 1px #17191c;pointer-events:none}
+.transport{padding-top:12px;flex-wrap:wrap}
+#play{background:var(--a);color:#08241b;font-weight:650;min-width:76px;border-color:transparent}
+.push{margin-left:auto}
+aside{min-width:0}
+.meta{margin-bottom:13px}
+.meta b{color:var(--a);letter-spacing:1px}
+output,#range{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+#modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#modes button{display:flex;align-items:center;gap:10px;padding:10px 11px;text-align:left}
+svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+p,small,footer,details,label,.zoom{color:var(--dim);font-size:13px}
+#description{min-height:60px;margin:12px 0}
+.toggle{margin:12px 0;gap:8px;cursor:pointer}
+#colorNote span:first-child{color:#ff9794}#colorNote span:nth-child(2){color:#9df2b3}#colorNote span:nth-child(3){color:#96baff}
+.zoom,.inspect{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+small{display:block;margin-top:8px;font-size:12px}
+.sample{display:flex;align-items:center;gap:14px;margin:12px 0}
+#slice{width:116px;height:116px;flex:none}
+#position{white-space:pre-line;line-height:1.7}
+#tip{font-size:12px;margin:5px 0 0}
+#depth{width:100%}
+#phase{color:var(--a);font-size:13px;margin-top:8px}
+footer{padding:14px 0;margin-top:14px;border-top:1px solid var(--line);font-size:12px}
+details{padding:0 0 28px;max-width:720px}
+summary{cursor:pointer;color:var(--fg)}
+body.only{padding:0;max-width:none}
+.only header,.only aside,.only footer,.only details,.only .transport{display:none}
+.only main{display:block}
+.only #viewport{height:100dvh}
+@media(max-width:950px){body{padding:0 2vw}main{gap:14px;grid-template-columns:minmax(0,1fr) 270px}.sample{gap:10px}#slice{width:98px;height:98px}}
+@media(max-width:780px){main{display:block}#viewport{height:min(91vw,60dvh)}header,footer,.bar{flex-wrap:wrap}header{margin-bottom:10px}.brand,h1{font-size:20px}#sizes button{padding:6px 6px}#link{position:absolute;right:3vw;top:20px}.transport{gap:6px}aside{margin-top:16px}#description{min-height:0}#index{width:60px}.push{margin-left:0}.transport button,.transport select{padding:6px 8px}#play{min-width:54px}.bar{gap:7px}}

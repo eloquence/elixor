@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elixor · Stacks</title>
+<link rel="stylesheet" href="stacks.css">
+<body>
+<header>
+  <div class="brand"><a href="../index.html">Elixor</a><span>/</span><h1>Stacks</h1></div>
+  <div class="bar">
+    <label>N <input id="size" type="number" min="3" max="256" value="25" aria-label="Ring size"></label>
+    <div class="group" id="sizes" aria-label="Ring presets">
+      <button>7</button><button>25</button><button>63</button><button>64</button><button>65</button><button>127</button><button>249</button>
+    </div>
+    <a id="link" href="#">Permalink ↗</a>
+  </div>
+</header>
+<main>
+<div class="movie">
+  <div id="viewport">
+    <div id="surface"><canvas id="film" aria-label="All bits in this stack"></canvas><i id="mark" hidden></i></div>
+  </div>
+  <div class="transport">
+    <button id="play">Play</button>
+    <div class="group"><button id="start" title="Start over" aria-label="Start over">↤</button><button id="prev" title="Previous stack" aria-label="Previous stack">←</button><button id="next" title="Next stack" aria-label="Next stack">→</button></div>
+    <label>Stack <input id="index" inputmode="numeric" value="0" autocomplete="off"></label>
+    <label class="push">FPS <select id="fps"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option><option>30</option></select></label>
+  </div>
+</div>
+<aside>
+  <div class="meta"><b>1L</b> <output id="volume"></output></div>
+  <div id="modes">
+    <button value="planes"><svg viewBox="0 0 24 24"><path d="M2 2H10V10H2ZM14 2H22V10H14ZM2 14H10V22H2ZM14 14H22V22H14Z"/></svg>Planes</button>
+    <button value="weave"><svg viewBox="0 0 24 24"><path d="M1 4H23M1 8H23M1 16H23M1 20H23M4 1V23M8 1V23M16 1V23M20 1V23"/></svg>Weave</button>
+    <button value="fibres"><svg viewBox="0 0 24 24"><path stroke-dasharray="2 2" stroke-width="2" d="M2 2H24M2 6H24M2 10H24M2 14H24M2 18H24M2 22H24"/></svg>Fibres</button>
+    <button value="address"><svg viewBox="0 0 24 24"><path d="M2 2H22V22H2ZM2 12H22M12 2V22M2 7H12M7 2V12M12 17H22M17 12V22"/></svg>Quadrants</button>
+  </div>
+  <p id="description"></p>
+  <label class="line">Plane <select id="axis"><option value="0">XY · across frames</option><option value="1">YZ · across columns</option><option value="2">ZX · across rows</option></select></label>
+  <label class="toggle"><input id="color" type="checkbox"> Compare axes in RGB</label>
+  <p id="colorNote" hidden><span>R · XYZ</span> &nbsp; <span>G · YZX</span> &nbsp; <span>B · ZXY</span><br>Three readings at each pixel. Gray means agreement.</p>
+  <div class="line zoom"><span>View</span><div class="group"><button id="fit">Fit</button><button id="minus" aria-label="Zoom out">−</button><button id="native" title="One display pixel per bit">1:1</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+  <small id="resolution"></small>
+  <div id="phase" title="Compare the state one stack ahead with all shifts up to one frame in either direction."></div>
+  <div class="inspect">
+    <div class="line"><strong>Original frame</strong><output id="number"></output></div>
+    <div class="sample">
+      <canvas id="slice" aria-label="Selected original XY frame"></canvas>
+      <div><output id="position"></output><p id="tip">Point to inspect a bit. Click to pin it across layouts.</p></div>
+    </div>
+    <input id="depth" type="range" min="0" aria-label="Frame within stack">
+  </div>
+</aside>
+</main>
+<footer><span id="range"></span><span>Space · play &nbsp; ← → · step &nbsp; 1–4 · layout &nbsp; F · film only</span></footer>
+<details><summary>How to read the film</summary>
+<p>Begin with N ones. Write the XOR of the previous bit and the bit N places back. A row is N bits, a frame is N rows, a stack is N frames. Every tick replaces the entire stack with the next one. No overlap, interpolation or reseeding. The rate control is a maximum. Slow devices hold a stack longer instead of skipping ahead.</p>
+<p><strong>Try 63, 64 and 65 in succession.</strong> The phase check asks whether advancing a whole stack is equivalent to shifting the original stream by at most one frame. It compares all N bits of the ring. An exact match applies to every stack on this orbit, even where screen motion looks more complicated.</p>
+<p>The bit at column x, row y and frame z has offset x + Ny + N²z. All coordinates start at zero. In binary, dark is 0 and light is 1. Slate areas are unused space. Planes, Weave and Fibres use the same order of slices, left to right then down. Switching planes rotates the axes. Quadrants uses only the raw bit address.</p>
+<p>In RGB mode the main bit is red. At (x,y,z) the other two bits come from (y,z,x) and (z,x,y). Each channel on its own contains every bit. Color shows the choice of coordinates and carries no extra state.</p>
+<p>The canvas stores the entire stack. If it is larger than your screen, Fit shows a reduced preview. Use 1:1 or zoom in and drag to inspect the full raster. The small frame always follows the original XY film. Move its slider to locate a different frame. Press Escape to release the pin or leave film-only mode.</p>
+</details>
+<script src="../circuits/model.js"></script>
+<script src="film.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
