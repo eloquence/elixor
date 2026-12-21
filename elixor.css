@@ -26,19 +26,6 @@ details { position: relative }
 summary { list-style: none }
 summary::-webkit-details-marker { display: none }
 summary::after { content: ' ⌄'; color: var(--accent) }
-.menu {
-  position: absolute;
-  z-index: 1;
-  background: #151f2c;
-  box-shadow: 0 12px 30px #0008;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  right: 0;
-  top: 32px;
-  width: 235px;
-  padding: 8px;
-}
-.menu a:not([hidden]) { display: block; padding: 9px }
 main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 274px;
@@ -76,7 +63,8 @@ main {
 .container { background: white }
 .left { justify-self: end }
 .comparison { grid-area: 3 / 1 / 4 / 3; justify-self: center }
-canvas { display: block; image-rendering: pixelated }
+canvas { display: block }
+.viewer canvas { image-rendering: pixelated }
 #ECA { background: #ccc }
 aside { padding: 4px 0; min-width: 0 }
 section { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px }

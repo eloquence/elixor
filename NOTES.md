@@ -1,6 +1,10 @@
 # Elixor · The Obvious Strangeness of Being
 
-[Bonds](bonds/index.html) · [Event circuits](circuits/index.html) · [Motion](circuits/motion.html) · [One contact](circuits/encounters/index.html)
+[Movie](index.html) · [Depth](index.html?view=depth) · [Travel](index.html?view=travel)
+
+Depth compares the longest molecules across interiors. Travel joins
+paths into a continuous tour. The earlier experimental viewers described
+below are preserved in Git at `d52e573`.
 
 [Geometry](#how-a-triangle-gives-rise-to-a-molecule) · [Motion and interaction](#motion-and-interaction) · [Internal time and quantum equivalence](#internal-time-and-quantum-equivalence) · [Novelty assessment](#novelty-assessment-for-molecules) · [Research priorities](#research-priorities) · [Earlier discoveries](#earlier-discoveries)
 
@@ -223,7 +227,7 @@ signals between the stretches has been inferred.
 
 ### Distance when all three pairings count equally
 
-In [Molecular space](circuits/space/index.html) each occupied edge
+In Molecular space each occupied edge
 becomes a site. Each pairing contributes one bond. From the opening
 circuit's first site (X at bit 409,096), 64 hops reach 129 sites
 along the circuit, 1,003 with its internal hexagon bonds, and 5,018
@@ -283,7 +287,7 @@ the [unique interior history](#the-interior-clock).
 
 ### Filaments and ribbons in the 1,023-bit universe
 
-The [first Bonds slide at size 1,023](bonds/index.html?size=1023)
+The [first Bonds slide at size 1,023](index.html?view=depth&sizes=1023&levels=1&layout=bonds)
 shows fine, branching filaments alongside broad, twisting ribbons.
 The spring layout and viewing angle affect those appearances. We
 used them to choose sites, then measured the bonds without coordinates.
@@ -334,8 +338,7 @@ compatible seeds. If dependent, the entire band is fixed.
 | Frame 64 | 17,662 | 0 | 27 |
 | Bit 10^70 | 22,404 | 1 | 14 |
 
-The
-[exception](circuits/index.html?t=10000000000000000000000000000000000000000000000000000000000000000000000&index=14)
+The exception at bit 10^70 (circuit 14)
 begins at offset 22,022 and runs for 1,698 events. Its rank is 248. Two
 distinct interior histories agree on all 2,508 touching hexagons. The
 difference of the two seeds is printed by the survey. This is a
@@ -470,7 +473,7 @@ the pair already fixed the entire seed.
 
 **Second test, supplying two bits of H.** We added the H values at
 the earliest shared center and its predecessor. This produced a
-[particularly informative example](circuits/encounters/index.html)
+particularly informative example
 in the first window. Circuit numbers start at one in each history's
 list, ordered by length. Circuits #40 (2,684 edges) and #474 (300
 edges) meet at 11 sites. With H[326137] and H[326138] fixed at their
@@ -513,7 +516,7 @@ and whether either target continues an individual source.
 
 ### Composition of the large folded circuits
 
-[Explore composition](circuits/composition.html). Apply S[i] =
+Apply S[i] =
 H[i] + H[i+250] at the stream address of each occupied edge. Exactly
 one copy supplies that edge. The address shift preserves the port
 and vertex class. At each change of copy the unused third port must
@@ -531,9 +534,9 @@ paths leave the crop. Keep those identities unresolved. The contributor
 relation is an exact decomposition, with no assumption that the largest
 contributor is the same individual at the next step.
 
-### What the depth views show
+### What the earlier depth views showed
 
-[Separate](circuits/depth/index.html) pulls the two contributions apart
+Separate pulls the two contributions apart
 for inspection. A switch here means changing which copy supplies an edge
 as we walk along a fixed circuit. The contact experiment above instead
 varies one pairing between histories. Starting from a switch, follow the
@@ -544,13 +547,13 @@ Thus 35,466 return to the selected circuit and 14,940 lead elsewhere. The
 continuous separation is illustrative. The two sources and the result of
 cancellation are exact.
 
-[Cylinder](circuits/depth/index.html?mode=cylinder) uses basis vectors (3,
+Cylinder uses basis vectors (3,
 √3) and (−3, √3) for the steps 247 and 250. The lattice period (250,−247)
 therefore gives the Euclidean vector (1491, 3√3). Its length is the
 circumference. Projection onto the perpendicular gives an axial coordinate
 proportional to the bit address. Rotation and tilt keep the history fixed.
 
-[Membrane](circuits/depth/index.html?mode=surface) puts the interior
+Membrane puts the interior
 bits in hexagonal prisms. A vertical wall separates unlike neighbors.
 Horizontal faces separate successive layers wherever their bits differ.
 For step d a power of two, that difference is exactly the deeper bit
@@ -565,7 +568,7 @@ in the opening radius-eight patch of ten layers at step one, with
 extra information to specify how to follow a sheet through every
 junction. A unique smooth surface has yet to be established.
 
-[Sections](circuits/depth/index.html?mode=slice) compares that circuit
+Sections compares that circuit
 plane with three directions through the interior sequence. Let I be the
 identity and R advance one address. On 249-bit histories the same map from the
 deeper layer to the shallower can be written three ways.
@@ -780,7 +783,7 @@ These commands cover the molecule experiments. The walker and
 triangle-clock results above are separate from this test suite.
 
 ```sh
-node --test elixor.test.cjs bonds/deck.test.cjs circuits/circuits.test.cjs circuits/depth/geometry.test.cjs circuits/encounters/encounters.test.cjs circuits/space/space.test.cjs
+node --test elixor.test.cjs molecules/views.test.cjs circuits/circuits.test.cjs circuits/depth/geometry.test.cjs circuits/encounters/encounters.test.cjs circuits/space/space.test.cjs
 python3 -B circuits/survey.py
 node circuits/folds.cjs
 python3 -B circuits/persistence.py

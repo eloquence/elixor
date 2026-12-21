@@ -10,7 +10,7 @@ question.
 
 ## Watch the raw stream
 
-[Open the player](index.html). Start from the first row of N ones.
+The original player is in Git at `d52e573`. Start from the first row of N ones.
 Each tick advances exactly N³ bits. The four layouts are reversible
 permutations, with unused cells in slate. Nothing from the circuit
 search below is drawn. One channel suffices to recover the stack even
@@ -24,8 +24,8 @@ when RGB is enabled.
 
 Switch with 1–4, step with the arrows, play with Space, or use F for
 the film alone. Pin a bit to track its coordinates through a reordering.
-The default is 25, which tiles exactly. See also [64](index.html?n=64&view=fibres)
-and [65](index.html?n=65&view=fibres). At 64 a stack is equivalent
+The default is 25, which tiles exactly. See also 64
+and 65. At 64 a stack is equivalent
 to a forward shift of 64 bits, at 65 to a backward shift of one bit.
 The player checks for such coincidences within ±N² bits by matching
 a full N-bit state. Compare 63, where the check finds no such shift.

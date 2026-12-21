@@ -47,7 +47,7 @@ function load(search, requestAnimationFrame = fn => fn()) {
     }
     return elements.get(id);
   }
-  vm.runInNewContext(fs.readFileSync(__dirname + '/elixor.js', 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(__dirname + '/elixor.js', 'utf8') + '\nstartMovie();', context);
   return { context, $, tick: () => timers.splice(0).forEach(fn => fn()) };
 }
 
@@ -206,7 +206,6 @@ test('switching players preserves the interior and starting address', () => {
   const { $, tick } = load('?1l&interiors&t=-100&level=7');
   tick();
   assert.equal($('#ordinary').href, '?1l&data=' + startingRow(-100n, 8).join(''));
-  assert.equal($('#paired').href, 'circuits/index.html?play&t=-100&level=8');
 });
 
 test('each variant owns exactly one ring of the requested size', () => {

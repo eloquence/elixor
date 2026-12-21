@@ -1,6 +1,6 @@
 # Q-Elixor · two roots of CNOT
 
-Open [the viewer](index.html). The default seed has one occupied site.
+The original viewer is in Git at `d52e573`. The default seed has one occupied site.
 The first target is its right neighbor. One frame contains N sweeps,
 each visiting targets 0 through N−1 in order. All quantum readouts
 are predictions at that time, with no intermediate collapse.
@@ -79,7 +79,7 @@ control phases and initial states.
 
 ## Local exchange
 
-[Open the comparison](exchange.html). The last site starts at 1. Set
+The comparison viewer is also in `d52e573`. The last site starts at 1. Set
 the first target (site 0) to 0 or 1, all remaining sites to zero.
 Use the negative root. No site is pinned during evolution.
 

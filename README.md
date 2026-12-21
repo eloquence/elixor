@@ -11,29 +11,23 @@ Some sizes take impractically long to finish. Cancel at any time.
 Each run uses a fresh local worker and stores no results. The ECA comparison
 and interior playback are outside this calculation.
 
-[Bonds](bonds/index.html) is a standalone rotating slideshow for the
-1L universe. Set the ring size and seconds per slide. **Interiors**
-follows the largest complete circuit in each successive interior.
-**By length** works even when the ring has no unique interior and
-walks through one window's circuits from longest to shortest.
-The player reads every bit of 16 frames up to size 512. Larger rings
-use a shorter window of complete rows, shown below the player.
+[Depth](https://eloquence.github.io/elixor/?view=depth) compares the longest
+closed paths (molecules) in successive interiors of 1L rings. Try entering
+63, 255, 1023 and choosing the Bonds fold. Click a molecule to view it
+up close and use the arrow keys to browse.
 
-[Event circuits](https://eloquence.github.io/elixor/circuits/) traces connected
-paths through the 249-bit 1L history. Follow a circuit, inspect the bits on
-either side, or use the interior as the next universe. Both players also
-work offline by opening [index.html](index.html).
+[Travel](https://eloquence.github.io/elixor/?view=travel) follows a single
+thread through a stretch of the 1L movie. It visits molecules and the
+corridors made by joining loose ends. Press I for immersive mode.
 
-Choose **Play interiors with molecules** to watch two views of the
-same sequence of 249-bit states. Each tick shows the opening 1L frame
-and the largest complete circuit in the 16 frames starting at that bit.
-The circuit is selected anew by length each time. Pause to inspect it
-or step through the sequence in either direction. **Play interiors in
-1L** shows just the opening frames in the original player.
+Open [index.html](index.html) locally to use all three views offline.
+The entry point is `app.js`. Depth and Travel share the tracing and layout
+code in `molecules/` and run the larger folds in local workers.
 
-Run the player and circuit tests with
-`node --test elixor.test.cjs period.test.cjs bonds/deck.test.cjs circuits/circuits.test.cjs circuits/space/space.test.cjs`. The independent
-event search and circuit survey run with `python3 circuits/survey.py`.
+Run the JavaScript tests with
+`node --test $(find . -name '*.test.cjs') quantum/root/test.cjs`.
+The independent event search and circuit survey run with
+`python3 circuits/survey.py`.
 
 Different presentation, same idea:
 

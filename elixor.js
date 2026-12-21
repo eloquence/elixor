@@ -1,7 +1,7 @@
 var multiverse = []; // made globally visible so we can poke at it
 var ECA = {};
 
-(function() {
+function startMovie() {
   'use strict';
   var index = 0; // keeps track of all universes ever made
   const variants = ['1l', '1r', '2l', '2r'];
@@ -16,12 +16,10 @@ var ECA = {};
   var settings = getInitialSettings();
   var interiors = settings.interiors;
   var iteration = settings.level;
-  var address = settings.address;
   var calculation = null;
   if (interiors) {
     fps = 2;
     $('#interiorStatus').prop('hidden', false);
-    $('#solo').prop('hidden', true);
   }
 
   const viewer = $('.stage')[0] && createViewer($('.stage')[0]);
@@ -111,8 +109,6 @@ var ECA = {};
       if (interiors) {
         interiors = false;
         $('#interiorStatus').prop('hidden', true);
-        $('#solo').prop('hidden', false);
-        $('#paired').prop('href', 'circuits/index.html?play');
       }
       settings.size = settings.size === 4096 ? 4095 : settings.size + 1;
       settings.data = undefined;
@@ -251,7 +247,6 @@ var ECA = {};
     const first = groups[0];
     const size = godmode ? first.size : settings.size;
     const seed = godmode ? first.seed : settings.data;
-    $('#bonds').prop('href', 'bonds/index.html?size=' + size);
     const uri = new Uri(window.location.href.split(/[?#]/)[0]);
     uri.addQueryParam('size', size);
     const selected = variants.filter(key => godmode ?
@@ -352,12 +347,9 @@ var ECA = {};
       if (godmode) return;
       if (interiors) {
         iteration = settings.level;
-        address = settings.address;
         if (size !== 249 || !settings['1l'] || settings['1r'] || settings['2l'] || settings['2r']) {
           interiors = false;
           $('#interiorStatus').prop('hidden', true);
-          $('#solo').prop('hidden', false);
-          $('#paired').prop('href', 'circuits/index.html?play');
         }
       }
       cleanUp();
@@ -403,7 +395,6 @@ var ECA = {};
     $('#randomize').click(function() {
       resetPeriod();
       iteration = 0;
-      address = undefined;
       multiverse.forEach(function(universe) {
         universe.data.forEach(function(ele, ind, arr) {
           arr[ind] = Math.round(Math.random());
@@ -421,7 +412,6 @@ var ECA = {};
     $('#reboot').click(function() {
       resetPeriod();
       iteration = settings.level;
-      address = settings.address;
       multiverse.forEach(function(universe) {
         if (interiors)
           universe.data = settings.data.slice();
@@ -581,8 +571,6 @@ var ECA = {};
       if (interiors) {
         var nextRow = inside(universe.data);
         $('#ordinary').prop('href', '?1l&data=' + universe.data.join(''));
-        $('#paired').prop('href', address === undefined ? 'circuits/index.html?play' :
-          'circuits/index.html?play&t=' + address + '&level=' + iteration);
         $('#iteration').prop('textContent', 'Iteration ' + iteration++);
       }
       const ctx = $('#universe' + universe.index)[0].getContext('2d');
@@ -621,4 +609,4 @@ var ECA = {};
     });
   }
 
-}());
+}

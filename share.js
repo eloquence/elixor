@@ -1,6 +1,6 @@
 // Keep a real link for context menus and modified clicks. A normal click
 // copies it without navigating away from a running movie.
-function connectShareLink(link, update) {
+function connectShareLink(link, update = () => {}) {
   const status = document.getElementById('shareStatus');
   const fallback = document.getElementById('shareURL');
   let timer;

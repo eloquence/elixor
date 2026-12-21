@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elixor · The universes of XOR</title>
   <link rel="stylesheet" href="elixor.css">
+  <link rel="stylesheet" href="molecules/views.css">
 </head>
 <body>
 <header>
@@ -21,20 +22,14 @@
     </svg>elixor
   </h1>
   <span class="tagline">The universes of XOR</span>
-  <nav>
-    <a href="#text">How it works</a>
-    <details>
-      <summary>Explore</summary>
-      <div class="menu">
-        <a id="bonds" href="bonds/index.html">Bonds slideshow</a>
-        <a id="circuits" href="circuits/index.html">Event circuits · 249</a>
-        <a id="paired" href="circuits/index.html?play">Interiors with molecules</a>
-        <a id="solo" href="?1l&amp;interiors">Interiors in 1L</a>
-        <a id="motion" href="circuits/motion.html">Moving loops</a>
-      </div>
-    </details>
+  <nav aria-label="View">
+    <a data-view="movie" href="?view=movie">Movie</a>
+    <a data-view="depth" href="?view=depth">Depth</a>
+    <a data-view="travel" href="?view=travel">Travel</a>
+    <a id="guide" href="#text">How it works</a>
   </nav>
 </header>
+<div id="movie">
 <main>
   <div class="viewer">
     <div class="stage" tabindex="0" role="region" aria-label="Elixor movie" aria-describedby="zoomHelp">
@@ -187,6 +182,12 @@
   <p>Curious what happens if every bit waits for the others before changing?
   <a href="?ECA=60&amp;2l">Rule 60</a> also uses XOR with the left neighbor,
   but it reads every bit from the previous row. See how different that looks?</p>
+  <h3>Where do the molecules come from?</h3>
+  <p>Take a stretch of the 1L movie. Draw a little triangle for each 1.
+  Follow its edges, crossing to the next triangle at a shared corner.
+  Some paths loop back to where they started. We call those loops molecules.</p>
+  <p><a href="?view=depth">Depth</a> folds the longest loops into 3D so you can
+  compare them. <a href="?view=travel">Travel</a> takes you on a ride along the edges.</p>
   <h3>Back to the movie</h3>
   <p>Watch a triangle grow across a 249 × 249 frame. Each row shows the same
   ring a little later. By the time the frame is full, all Elixor needs to
@@ -210,10 +211,75 @@
   I’d be happy to credit you and the original source here.</p>
 </article>
 <footer><a href="https://github.com/eloquence/elixor">Elixor on GitHub ↗</a></footer>
-<script>
-  // Keep the address out of the HTML scanned by simple email harvesters.
-  document.getElementById('contact').href = 'mailto:' + atob('ZWxvcXVlbmNlQGdtYWlsLmNvbQ==');
-</script>
+</div>
+<template id="depth">
+  <main class="explorer">
+    <div class="tools">
+      <label>Ring sizes <input id="sizes" spellcheck="false" title="Enter sizes or ranges, e.g. 63, 97-103"></label>
+      <label>Interiors <input id="levels" type="number" min="1" max="16"></label>
+      <label>Fold <select id="layout"><option value="stress">Stress</option><option value="bonds">Bonds</option></select></label>
+      <span id="status" role="status"><span class="dot"></span><span></span></span>
+    </div>
+    <section class="guide" aria-label="How Depth works" hidden>
+      <p>Each row starts with a ring and shows the longest closed loop we find in each
+      of its 1L histories. Enter sizes from 5 to 2,048, separated by commas or as
+      ranges like 97–103. You can compare up to 24 sizes.</p>
+      <p>Interior 0 is the starting history. The next column uses a new starting ring
+      of the same size. To find it, look for a ring that gives you the previous ring
+      when you XOR it with itself advanced by N + 1 bit updates. That’s its <b>interior</b>.
+      Sizes with remainder 2 on division by 3 have no unique interior.
+      You can also <a href="?1l&amp;interiors">watch the interiors of size 249 as a movie</a>.</p>
+      <p>We read 16 frames per history, or as many whole rows as fit in 4,194,304 bits
+      for rings larger than 512. We join neighboring edges along the loop and add bonds
+      across contacts. Color shows distance along those bonds. <b>Stress</b> tries to
+      match those distances in 3D. <b>Bonds</b> folds groups of sites together before
+      refining the individual positions. Click a dashed note to reveal repeated folds.</p>
+      <p>Open a molecule to see it turn. Drag to rotate, scroll to zoom, use the arrow
+      keys to move through the grid and press Esc to return.</p>
+    </section>
+    <div id="grid"></div>
+    <dialog id="full" aria-label="Molecule">
+      <canvas></canvas><div class="cap"></div><button class="close" type="button">Close</button>
+    </dialog>
+  </main>
+</template>
+<template id="travel">
+  <main class="explorer">
+    <div class="tools">
+      <label>Ring size <input id="N" type="number" min="3" max="1024"></label>
+      <label>Frames <input id="F" type="number" min="1"></label>
+      <label>Speed <input id="speed" type="range" min="0" max="100"> <output id="speedOut"></output></label>
+      <label>Fold <select id="fold">
+        <option value="springs">Springs</option>
+        <option value="spectral">Spectral</option>
+        <option value="stress">Stress</option>
+        <option value="none">None (tube)</option>
+      </select></label>
+      <button id="pause" aria-pressed="false" aria-label="Pause">Pause</button>
+      <button id="immerse">Immersive</button>
+    </div>
+    <section class="guide" aria-label="How Travel works" hidden>
+      <p>Ride a thread through the 1L movie. Each 1 gives us a triangle. Follow its
+      edges and cross at shared corners. A path that closes is a <b>molecule</b>.
+      We join loose ends along the boundary to make <b>corridors</b>.</p>
+      <p>The ride connects these rooms into one tour that visits every edge.
+      An amber ring marks a door. You pass through it once on the way in and again
+      on the way out. Each new room grows as the previous one shrinks.</p>
+      <p><b>Springs</b> pull bonded sites together and push crowded ones apart.
+      <b>Spectral</b> uses the slowest vibrations of the network. <b>Stress</b> tries
+      to match distances along bonds in 3D. <b>None</b> leaves the movie wrapped
+      around a tube. Large molecules stay on the tube while they fold in the background.</p>
+      <p>Press Space to pause, ← or → to change speed and I for immersive mode.
+      Press Esc or tap the view to leave immersive mode.</p>
+    </section>
+    <div class="ride">
+      <canvas id="c" aria-label="Journey through the molecules"></canvas>
+      <div id="hud"></div>
+      <div id="busy"><i></i><span></span></div>
+      <div id="bar"></div>
+    </div>
+  </main>
+</template>
 <script src="js/jquery.min.js"></script>
 <script src="js/Uri.min.js"></script>
 <script src="circuits/model.js"></script>
@@ -221,5 +287,14 @@
 <script src="share.js"></script>
 <script src="viewer.js"></script>
 <script src="elixor.js"></script>
+<script src="molecules/model.js"></script>
+<script src="molecules/layouts.js"></script>
+<script src="molecules/depth-worker.js"></script>
+<script src="molecules/depth-renderer.js"></script>
+<script src="molecules/depth.js"></script>
+<script src="molecules/travel-worker.js"></script>
+<script src="molecules/tour.js"></script>
+<script src="molecules/travel.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
