@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 220">
+<polygon points="135,40.72 175,40.72 195,75.36 175,110 195,144.64 175,179.28 135,179.28 115,144.64 75,144.64 55,110 75,75.36 115,75.36" fill="#86ebce" fill-opacity=".08" stroke="#86ebce" stroke-width="3"/><circle cx="135" cy="40.72" r="5" stroke="#86ebce" fill="#86ebce" stroke-width="2"/>
+<circle cx="175" cy="40.72" r="5" stroke="#86ebce" fill="#090f18" stroke-width="2"/>
+<circle cx="195" cy="75.36" r="5" stroke="#86ebce" fill="#86ebce" stroke-width="2"/>
+<circle cx="175" cy="110" r="5" stroke="#86ebce" fill="#090f18" stroke-width="2"/>
+<circle cx="195" cy="144.64" r="5" stroke="#86ebce" fill="#86ebce" stroke-width="2"/>
+<circle cx="175" cy="179.28" r="5" stroke="#86ebce" fill="#090f18" stroke-width="2"/>
+<circle cx="135" cy="179.28" r="5" stroke="#86ebce" fill="#86ebce" stroke-width="2"/>
+<circle cx="115" cy="144.64" r="5" stroke="#86ebce" fill="#090f18" stroke-width="2"/>
+<circle cx="75" cy="144.64" r="5" stroke="#86ebce" fill="#86ebce" stroke-width="2"/>
+<circle cx="55" cy="110" r="5" stroke="#86ebce" fill="#090f18" stroke-width="2"/>
+<circle cx="75" cy="75.36" r="5" stroke="#86ebce" fill="#86ebce" stroke-width="2"/>
+<circle cx="115" cy="75.36" r="5" stroke="#86ebce" fill="#090f18" stroke-width="2"/>
+</svg>

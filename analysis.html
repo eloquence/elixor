@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Further mathematical analysis (AI-driven) · Elixor</title>
+  <link rel="stylesheet" href="analysis/article.css">
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="index.html"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
+      <title>7-bit Elixor · 1L · Frame 96 of 127</title>
+      <path stroke="currentColor" d="M1 0.5h3M6 0.5h1
+        M0 1.5h1M2 1.5h1M6 1.5h1
+        M2 2.5h4
+        M2 3.5h1M4 3.5h1
+        M2 4.5h2
+        M2 5.5h1
+        M2 6.5h5"/>
+    </svg>elixor</a>
+  <nav aria-label="View">
+    <a href="index.html">Movie</a>
+    <a href="index.html?view=depth">Depth</a>
+    <a href="index.html?view=travel">Travel</a>
+  </nav>
+</header>
+<main>
+  <div class="opening">
+    <div>
+      <h1>Further mathematical analysis <span>(AI-driven)</span></h1>
+      <p>Watch Elixor for a while and you’ll see triangles grow, shrink and disappear.
+      Could you predict the next triangle if you forgot the bits and remembered only the gaps between ones?</p>
+      <p>You can. Now try the same trick with the loops we call molecules.</p>
+    </div>
+    <figure>
+      <a href="index.html?view=depth&amp;sizes=249&amp;levels=1&amp;layout=bonds">
+        <img src="analysis/249.png" width="1050" height="760" alt="A single folded circuit with a broad open loop on the left and a dense web of smaller contacts on the right.">
+      </a>
+      <figcaption>One loop of 171,636 edges from a 249-bit ring. <a href="index.html?view=depth&amp;sizes=249&amp;levels=1&amp;layout=bonds">Turn it in Depth ↗</a></figcaption>
+    </figure>
+  </div>
+  <nav class="contents" aria-label="On this page">
+    <a href="#clock">01 &nbsp;Triangles</a>
+    <a href="#scale">02 &nbsp;Scale</a>
+    <a href="#loops">03 &nbsp;Molecules</a>
+    <a href="#moves">04 &nbsp;Motion</a>
+    <a href="#time">05 &nbsp;Time</a>
+    <a href="#limits">06 &nbsp;Limits</a>
+  </nav>
+  <p class="note">This page grew out of an investigation with AI assistance. The diagrams and stills come from Elixor’s rules and renderers.
+  The results haven’t been peer reviewed. <a href="supplements/README.md">Supplements</a> give the proofs, tables and scripts behind each section.</p>
+
+  <section id="clock">
+    <h2><small>01</small> A clock made of triangles</h2>
+    <p>Take the <a href="index.html?size=249&amp;1l">1L movie</a>. Each bit gets compared with its left neighbor, which may have just changed. Different gives 1, same gives 0. Write down every result in order and call the stream <i>S</i>. On a ring of <i>N</i> bits, the two inputs are the previous result and the result one lap ago.</p>
+    <div class="equation">S[t] = S[t − 1] ⊕ S[t − N]</div>
+    <p>That little ⊕ means XOR. Draw one lap per row and a run of five zeros forces four zeros directly above its last four positions. Each adjacent pair agrees, so the bit one lap earlier must be zero. Repeat and you get a triangle.</p>
+    <figure class="wide pair">
+      <div>
+        <div class="film"><img src="analysis/frame-66.png" width="249" height="249" alt="Frame 66 of 1L. An outline marks an empty white triangle near the upper right.">
+          <svg viewBox="0 0 249 249" aria-hidden="true"><path d="M200 17V74H143Z"/></svg>
+        </div>
+        <b>66 &nbsp; / &nbsp; 57 zeros along the base</b>
+      </div>
+      <div>
+        <div class="film"><img src="analysis/frame-67.png" width="249" height="249" alt="Frame 67. An outline marks a densely patterned region where the empty triangle used to be.">
+          <svg viewBox="0 0 249 249" aria-hidden="true"><path d="M200 16V81H135Z"/></svg>
+        </div>
+        <b>67 &nbsp; / &nbsp; A pattern takes its place</b>
+      </div>
+      <figcaption>Two consecutive frames, starting the count at 1. Follow the outlined region. We’ll come back to what fills it.</figcaption>
+    </figure>
+    <p>Now take any <i>N</i> consecutive bits that start and end with 1. Count the distances between successive ones, including a distance of 1 for adjacent ones. Those distances add up to <i>N</i> − 1. Keep them in order.</p>
+    <figure class="gaps">
+      <svg viewBox="0 0 620 202" role="img" aria-label="The seven-bit window 1010011 has gaps 2, 3, 1. Five writes later, 1100111 has gaps 1, 3, 1, 1.">
+        <g fill="none" stroke-width="2">
+          <path stroke="#87ebcf" d="M40 43V31H220V43M130 158V170H400V158"/>
+          <path stroke="#ffc47d" d="M220 43V31H490V43M400 158V170H490V158M490 158V170H580V158"/>
+          <path stroke="#9fb4ca" d="M490 43V31H580V43M40 158V170H130V158"/>
+        </g>
+        <g text-anchor="middle" fill="#9fb4ca" font-size="21">
+          <text x="130" y="23" fill="#87ebcf">2</text><text x="355" y="23" fill="#ffc47d">3</text><text x="535" y="23">1</text>
+          <text x="85" y="195">1</text><text x="265" y="195" fill="#87ebcf">3</text><text x="445" y="195" fill="#ffc47d">1</text><text x="535" y="195" fill="#ffc47d">1</text>
+          <text x="40 130 220 310 400 490 580" y="71" font-size="30" fill="#f3f6fa">1010011</text>
+          <text x="310" y="107">↓  write 0 0 1 1 1</text>
+          <text x="40 130 220 310 400 490 580" y="149" font-size="30" fill="#f3f6fa">1100111</text>
+        </g>
+      </svg>
+      <figcaption>Seven bits, one tick. The last two bits of the old window become the first two of the new one.</figcaption>
+    </figure>
+    <p>Call the first two gaps <i>p</i> and <i>q</i>. Take both off the front. Append <i>p</i> + 1, then append <i>q</i> − 1 copies of 1. In our example, <strong>[2, 3, 1] becomes [1, 3, 1, 1]</strong>.</p>
+    <p>That one operation predicts three things. The next writes are <i>p</i> zeros followed by <i>q</i> ones. The next window with ones at both ends arrives after <i>p</i> + <i>q</i> writes. And a triangle of side <i>q</i> − 1 closes in the old window, at the end of the gap before the third one. A side of zero means no triangle.</p>
+    <details>
+      <summary>Why it works, and how to run it backwards</summary>
+      <p>The last bit of the window is 1. XOR with the first bit flips it to 0. The zeros that follow leave it there until the next 1 flips it back. The only possible earlier return, after <i>p</i> writes, ends in 0. The next return begins at the third 1.</p>
+      <p>To undo a tick, count the trailing ones in the gap list. Remove those <i>r</i> ones and the number <i>c</i> before them. Put <i>c</i> − 1 and <i>r</i> + 1 back at the front.</p>
+      <p>There’s one special case for rings of at least three bits. A single gap [<i>N</i> − 1] turns into all unit gaps after 2<i>N</i> − 1 writes and closes a triangle of side <i>N</i> − 1. Reverse that rule when the list is all ones. The all-zero history never enters this clock.</p>
+    </details>
+    <p>The gap list still contains every bit of the window. What changes is the work you do. You can now predict triangle closures and their timing using only the gap rule. That’s the standard we’d like molecules to meet.</p>
+  </section>
+
+  <section id="scale">
+    <h2><small>02</small> Eight bits inside 249</h2>
+    <p>Back to the white triangle. Move its bottom right corner forward 256 rows. A frame is 249 rows tall, so you land seven rows lower in the next frame. Extend the base eight places to the left.</p>
+    <figure class="inset">
+      <img src="analysis/prediction.svg" width="325" height="325" alt="A triangular array of mint pixels growing from eight highlighted seed positions at the left of the base.">
+      <figcaption><strong>10011001</strong> <br>The first eight bits of the new base. Gold marks the ones in this starting word. Mint marks all the other ones predicted from it. The crop has 65 rows.</figcaption>
+    </figure>
+    <p>Those eight bits determine <strong>all 2,145 cells</strong> in the larger triangle. To get the next bit along the base, XOR the bits seven and eight places back. Keep generating bits. Start the row above at position 8, the next at 16, and so on, counting from zero. The illustration uses that recipe. Every cell agrees with frame 67.</p>
+    <details>
+      <summary>Where do 256 and 8 come from?</summary>
+      <p>Apply the recurrence twice and the two copies of the middle term cancel. That doubles both lags. Keep doubling until the lags are 256 and 256 × 249. Write <i>Y</i> for the stream 63,744 bits ahead.</p>
+      <div class="equation">S[t] = Y[t] ⊕ Y[t − 7] ⊕ Y[t − 8]</div>
+      <p>Here 256 = 249 + 7, so the term 256 places back splits by the original rule into the terms 7 and 8 places back. Inside the empty triangle the left side vanishes. That leaves the size-eight recurrence running in reverse. Each row above is the XOR of neighboring bits below, which advances that recurrence by eight places.</p>
+    </details>
+  </section>
+
+  <section id="loops">
+    <h2><small>03</small> How a bit becomes a loop</h2>
+    <p>Look at the two inputs and the output of one XOR together. The only possible triples are <strong>000, 011, 101 and 110</strong>. Whenever a 1 appears, there’s exactly one other 1 to pair it with.</p>
+    <p>Now draw a little triangle for each 1 at position <i>i</i>. Its three corners carry the addresses <i>i</i>, <i>i</i> + 1 and <i>i</i> + <i>N</i>. These are the three updates in which that bit plays a part. At any occupied corner exactly two triangles meet, by the very same XOR rule. Walk clockwise around each triangle. At a shared corner, pair the two arriving sides with each other and the two departing sides with each other.</p>
+    <figure class="junction">
+      <svg viewBox="0 0 640 225" role="img" aria-label="Two triangles meet at a corner. Two pairs of sides cross there. A third pairing joins the two opposite sides.">
+        <g fill="#132334" stroke="#51647b" stroke-width="2">
+          <path d="M92 106L280 106L186 269Z" transform="translate(40 -55)"/>
+          <path d="M320 51L508 51L414 214Z"/>
+        </g>
+        <g fill="none" stroke-width="5" stroke-linecap="round">
+          <path stroke="#87ebcf" d="M132 51H320L414 214"/>
+          <path stroke="#84aeff" d="M226 214L320 51H508"/>
+          <path stroke="#ffc47d" d="M132 51L226 214M508 51L414 214"/>
+          <path stroke="#ffc47d" stroke-width="2" stroke-dasharray="5 6" d="M179 132H461"/>
+        </g>
+        <g fill="#ffc47d"><circle cx="179" cy="132" r="6"/><circle cx="461" cy="132" r="6"/></g>
+        <circle cx="320" cy="51" r="8" fill="#eef4fa"/>
+        <g font-size="19" text-anchor="middle">
+          <text x="320" y="25" fill="#eef4fa">shared corner</text>
+          <text x="320" y="161" fill="#ffc47d">contact</text>
+        </g>
+      </svg>
+      <figcaption>One junction. Follow mint or blue through the shared corner. The two opposite sides form a contact, shown in gold.</figcaption>
+    </figure>
+    <p>Follow the paired sides. There’s only one way out at each step. If you get back to the start, you’ve found a <strong>molecule</strong>. In a finite stretch of movie, a path can also run off the edge before we see it close.</p>
+    <p>Each side participates in three pairings, one at each end and one across a contact. The surprise is that <strong>any of the three can play the role of contact</strong>. Cycle the roles and you recover the same system of loops with the edges relabeled.</p>
+    <p>Contacts also mean no group of molecules is self-contained. Take any finite set of complete molecules. The one carrying the latest bit always touches something later, outside the set.</p>
+    <details>
+      <summary>See the symmetry in nine numbers</summary>
+      <p>Give the three sides of the triangle for bit <i>i</i> a consistent direction around its perimeter. Read the addresses of the two ends and the opposite corner.</p>
+      <table>
+        <thead><tr><th>Side</th><th>Start</th><th>End</th><th>Opposite</th></tr></thead>
+        <tbody>
+          <tr><th>X</th><td>i</td><td>i + 1</td><td>i + N</td></tr>
+          <tr><th>Y</th><td>i + 1</td><td>i + N</td><td>i</td></tr>
+          <tr><th>Z</th><td>i + N</td><td>i</td><td>i + 1</td></tr>
+        </tbody>
+      </table>
+      <p>Within each column, pair the sides that have the same address. Rotating the columns simply cycles X, Y and Z. This holds for the full history, before cutting out a window.</p>
+    </details>
+    <h3>What makes a molecule look like this?</h3>
+    <p>Take each edge of a loop as a site. Link it to the sites just before and after it, then add contacts that lead back to the same loop. Depth gives that network positions in three dimensions. The colors measure distance from one site along the network.</p>
+    <figure class="wide gallery">
+      <a href="index.html?view=depth&amp;sizes=63&amp;levels=1&amp;layout=bonds"><img loading="lazy" src="analysis/63.png" width="1050" height="760" alt="An open mesh enclosing two large cavities."><b>63 bits</b>10,984 edges</a>
+      <a href="index.html?view=depth&amp;sizes=255&amp;levels=1&amp;layout=bonds"><img loading="lazy" src="analysis/255.png" width="1050" height="760" alt="A narrow branching network with fine lace between its arms."><b>255 bits</b>102,736 edges</a>
+      <a href="index.html?view=depth&amp;sizes=1023&amp;levels=1&amp;layout=bonds"><img loading="lazy" src="analysis/1023.png" width="1050" height="760" alt="A slender loop with a twisting ribbon along one side."><b>1,023 bits</b>377,892 edges</a>
+      <figcaption>The longest complete circuit in each opening Depth window, with the Bonds fold. Depth reads 16 frames at 63 and 255 bits, and 4,100 whole rows at 1,023 bits. <a href="index.html?view=depth&amp;sizes=63,255,1023&amp;levels=1&amp;layout=bonds">Compare all three ↗</a></figcaption>
+    </figure>
+    <p>Look at the ribbon at 1,023. Which parts of it are inevitable? The order of the edges and their contacts come straight from the bits. The curvature, thickness on screen and even which parts look close depend on the layout and camera. Try switching from Bonds to Stress to see what survives.</p>
+    <figure class="journey">
+      <a href="index.html?view=travel&amp;N=127&amp;F=2&amp;fold=stress&amp;step=4495"><img loading="lazy" src="analysis/ride.webp" width="1440" height="720" alt="A white path follows a chain of connected loops through a 127-bit Travel scene."></a>
+      <figcaption><a href="index.html?view=travel&amp;N=127&amp;F=2&amp;fold=stress&amp;step=4495">Travel ↗</a> joins loose ends at the window boundary and switches connections at selected contacts to make one continuous tour. The white trail shows where you’ve been. A door is a choice made in building the tour.</figcaption>
+    </figure>
+  </section>
+
+  <section id="moves">
+    <h2><small>04</small> Can a molecule move?</h2>
+    <p>Following a loop takes you back to your starting point. To ask whether the loop itself moves, we need a clock. Depth uses one that comes from the loops’ own geometry.</p>
+    <p>Give each pairing at a corner its own point. Connect those points along the triangle sides they share. Draw the possible connections at equal angles and you get a honeycomb that wraps around a cylinder at size 249. Now fill its hexagons with bits. An occupied edge should separate unlike bits. The filling can itself be a valid 1L history, <i>H</i>. We call it the <strong>interior</strong> of the original history <i>S</i>.</p>
+    <div class="equation">S[t] = H[t] ⊕ H[t + N + 1]</div>
+    <figure class="junction">
+      <svg viewBox="0 0 510 236" role="img" aria-label="Three neighboring hexagons marked 1 surrounded by hexagons marked 0. Twelve bright edges separate the two regions.">
+        <defs>
+          <polygon id="hex" points="-22,-38.1 22,-38.1 44,0 22,38.1 -22,38.1 -44,0"/>
+          <g id="empty"><use href="#hex"/><text y="6">0</text></g>
+          <g id="filled"><use href="#hex"/><text y="6">1</text></g>
+        </defs>
+        <style>
+          #empty use, #filled use { stroke: #395065; fill: #101b29 }
+          #filled use { fill: #16423e }
+          #empty text, #filled text { text-anchor: middle; font-size: 19px; fill: #9bacbf }
+          #filled text { fill: #87ebcf }
+        </style>
+        <g transform="translate(266 118)">
+          <use href="#empty" x="-198" y="-76.2"/><use href="#empty" x="-198"/><use href="#empty" x="-198" y="76.2"/>
+          <use href="#empty" x="-132" y="-38.1"/><use href="#empty" x="-132" y="38.1"/>
+          <use href="#empty" x="-66" y="-76.2"/><use href="#empty" x="-66" y="76.2"/>
+          <use href="#empty" x="66" y="-76.2"/><use href="#empty" x="66"/><use href="#empty" x="66" y="76.2"/>
+          <use href="#empty" x="132" y="-38.1"/><use href="#empty" x="132" y="38.1"/>
+          <use href="#empty" x="198" y="-76.2"/><use href="#empty" x="198"/><use href="#empty" x="198" y="76.2"/>
+          <use href="#filled" x="-66"/><use href="#filled" y="-38.1"/><use href="#filled" y="38.1"/>
+          <path d="M-22 -76.2H22L44 -38.1 22 0 44 38.1 22 76.2H-22L-44 38.1H-88L-110 0 -88 -38.1H-44Z" fill="none" stroke="#87ebcf" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <figcaption>A local illustration of the boundary rule. Count the bright edges around the three ones. The edges between them disappear because 1 ⊕ 1 = 0.</figcaption>
+    </figure>
+    <p>One tick replaces <i>S</i> with <i>H</i>, keeping the ring size and addresses fixed. This is different from playing another frame of <i>S</i>. At 249 bits we can take this step as often as we like.</p>
+    <details>
+      <summary>Why does Depth sometimes say “no unique interior”?</summary>
+      <p>If two fillings work, their XOR repeats every <i>N</i> + 1 bits. In such a history the 1L rule reduces to taking the XOR of the previous two bits. Apart from all zeros, the only possibilities are the three shifts of repeating 011. They fit exactly when <i>N</i> leaves remainder 2 on division by 3.</p>
+      <p>At those sizes some histories have no filling and others have four. At every other size the map from fillings to histories is one-to-one. Since both sets have the same finite size, every history has exactly one interior.</p>
+    </details>
+    <p>For a first test, ask a deliberately narrow question. Can the exact same loop reappear one hexagon away on the next tick? On the 249-bit ring the two smallest possible shapes each have 12 edges. We checked both shapes at the initial position and all six neighboring positions. No loop, of any size, can stay exactly where it is.</p>
+    <figure class="pair shapes">
+      <div><img src="analysis/a.svg" width="250" height="220" alt="Circuit A, a 12-edge path on the honeycomb."><b>A &nbsp; / &nbsp; −247 bits</b></div>
+      <div><img src="analysis/b.svg" width="250" height="220" alt="Circuit B, the other 12-edge path in the same orientation of the honeycomb."><b>B &nbsp; / &nbsp; +497 bits</b></div>
+      <figcaption>Filled and hollow points distinguish the two ends of each directed triangle side. Each shape has just one possible move among those tested. The numbers give the shift of the smallest occupied bit address. A move is possible only for some starting rings.</figcaption>
+    </figure>
+    <p>Specifying either loop at a given address fixes eight independent conditions on the ring. Every further move adds exactly three. That lets us count compatible rings without playing every movie.</p>
+    <table>
+      <thead><tr><th>Successive moves</th><th>Conditions</th><th>Compatible rings</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>8</td><td>2<sup>241</sup></td></tr>
+        <tr><td>1</td><td>11</td><td>2<sup>238</sup></td></tr>
+        <tr><td>2</td><td>14</td><td>2<sup>235</sup></td></tr>
+        <tr><td>80</td><td>248</td><td>2</td></tr>
+        <tr><td>81</td><td>Inconsistent</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Exactly two rings per shape and fixed anchor allow 80 moves. None allow 81.</strong> Those long runs are exceptionally rare. In three samples of 16 frames each, only three of the smallest loops made four moves. None made five.</p>
+    <h3>What if two loops touch?</h3>
+    <p>Two A loops or two B loops can move together at every possible touching offset. For an A touching a B, all six offsets forbid a joint move. In three of those arrangements each move is possible on its own, and the two destination shapes could coexist. It’s the transition that’s impossible.</p>
+    <p>Contact isn’t the whole story. Some A and B loops that don’t touch can’t move together either. And to predict a single move we still need two bits of the next interior. The loop and the contacts that touch it don’t determine those bits. Could loops further away?</p>
+  </section>
+
+  <section id="time">
+    <h2><small>05</small> What changes when you change clocks?</h2>
+    <p>After any fixed number of updates, each bit is an XOR of some starting bits. No combination of those fixed-time outputs using XOR alone gives you AND. Now read a bit each time the triangle clock ticks.</p>
+    <p>Start a 12-bit window with three inputs <i>a</i>, <i>b</i> and <i>c</i>. Count the starting window as tick zero. Watch the fourth bit.</p>
+    <div class="word" aria-label="One, zero, c, a, one, one, one, zero, zero, zero, b, one">1 0 <em>c</em> <mark>a</mark> 1 1 1 0 0 0 <em>b</em> 1</div>
+    <figure>
+      <table class="truth">
+        <thead><tr><th>Inputs<br>a b c</th><th>Writes to<br>tick 17</th><th>Tick 17<br>a AND b</th><th>Tick 34<br>a AND b AND c</th></tr></thead>
+        <tbody>
+          <tr><td>0 0 0</td><td>77</td><td>0</td><td>0</td></tr>
+          <tr><td>0 0 1</td><td>69</td><td>0</td><td>0</td></tr>
+          <tr><td>0 1 0</td><td>63</td><td>0</td><td>0</td></tr>
+          <tr><td>0 1 1</td><td>72</td><td>0</td><td>0</td></tr>
+          <tr><td>1 0 0</td><td>64</td><td>0</td><td>0</td></tr>
+          <tr><td>1 0 1</td><td>62</td><td>0</td><td>0</td></tr>
+          <tr><td>1 1 0</td><td>70</td><td><mark>1</mark></td><td>0</td></tr>
+          <tr><td>1 1 1</td><td>60</td><td><mark>1</mark></td><td><mark>1</mark></td></tr>
+        </tbody>
+      </table>
+      <figcaption>All eight possible inputs. Each row uses the same XOR rule. The input determines when you look.</figcaption>
+    </figure>
+    <p>At tick 17, replace just that fourth bit with a value of your choice, <i>z</i>. At tick 34 you’ll read <i>z</i> AND <i>c</i>. The intermediate bit really does feed into the second operation. We have two successive AND operations in event time. Whether we can keep composing them is open.</p>
+  </section>
+
+  <section id="limits">
+    <h2><small>06</small> How much can you recover?</h2>
+    <p>Suppose someone hands you a drawing of the 1L computation with the ring size erased. Each update is a point. Keep the wires carrying 1 and the arrows showing which way the bits went. Erase the coordinates and the wire labels. Leave the entire history unrolled.</p>
+    <p>Walk around any closed route in this graph. Count +1 for each arrow you follow and −1 for each arrow you go against. Call the total <i>D</i>. For any nonzero history with <i>N</i> ≥ 3, the original size is hidden in these totals.</p>
+    <div class="equation">N = 2 + gcd of all |D|</div>
+    <figure class="wires">
+      <svg viewBox="0 0 540 168" role="img" aria-label="Six arrows pointing right along a chain and one long curved forward arrow joining its endpoints. Walking back along the curve gives six minus one, or five.">
+        <defs>
+          <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#87ebcf" d="M0 0L6 3L0 6Z"/></marker>
+          <marker id="long" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#ffc47d" d="M0 0L6 3L0 6Z"/></marker>
+        </defs>
+        <path stroke="#ffc47d" d="M30 112Q270 -44 505 109" stroke-width="2.5" marker-end="url(#long)" fill="none"/>
+        <path d="M30 116H110 190 270 350 430 510" fill="none" stroke="#87ebcf" stroke-width="2.5" marker-mid="url(#tip)" marker-end="url(#tip)"/>
+        <g text-anchor="middle" font-size="17"><text x="270" y="23" fill="#ffc47d">one long wire</text><text x="270" y="150" fill="#87ebcf">six short wires</text></g>
+      </svg>
+      <figcaption>Timing diagram for seven bits, showing both wire lengths before filtering for ones. Six short steps forward and one long step back give 5. The proof has to work even when many wires are missing.</figcaption>
+    </figure>
+    <p>A short wire spans one update and a long wire spans <i>N</i> − 1. Returning to the starting time forces every total to be a multiple of <i>N</i> − 2. The harder part is showing that enough routes survive to give exactly that greatest common divisor.</p>
+    <details>
+      <summary>Why the routes give exactly <i>N</i> − 2</summary>
+      <p>Label each update with a bit <i>h</i> that is 1 in the distant past and 0 in the distant future. Give the short wire leaving update <i>t</i> the weight <i>h</i>[<i>t</i>] − <i>h</i>[<i>t</i> − <i>N</i> + 1] and its long wire the weight <i>h</i>[<i>t</i> − 1] − <i>h</i>[<i>t</i>]. At every update the weights coming in match the weights going out.</p>
+      <p>A wire carrying 0 isn’t in the drawing, so it needs weight zero. That ties the labels of nearby updates together. Each tied group stays finite because a run of <i>N</i> zeros would make the whole history zero. So we can set <i>h</i> = 1 on every group that reaches the past and 0 elsewhere.</p>
+      <p>The weighted wires then split into closed routes. Their totals add up to −(<i>N</i> − 2), so the greatest common divisor can’t be larger than <i>N</i> − 2.</p>
+    </details>
+    <h3>What a walker can know</h3>
+    <p>There’s another way to recover information. Start at a 1 in the bit stream. Of the bits <i>N</i> and <i>N</i> − 1 positions ahead, exactly one is a 1. Go there. Record only whether each jump was long or short. This walk follows the recurrence directly and can leave a molecule.</p>
+    <p><strong>Just <i>N</i> − 1 jumps determine the whole ring</strong> relative to your starting point. The jumps locate <i>N</i> occupied bits, including the first one. Their equations turn out to be independent.</p>
+    <details>
+      <summary>Why are the equations independent?</summary>
+      <p>Let <i>B</i> shift the stream back by one bit, so B<sup>N</sup> = 1 ⊕ B. After <i>j</i> jumps including <i>a</i> short ones, the walker has gone <i>jN</i> − <i>a</i> positions. Relative to the point <i>N</i>(<i>N</i> − 1) ahead of the start, the visited bit is given by</p>
+      <div class="equation">B<sup>a</sup> (1 ⊕ B)<sup>N − 1 − j</sup>.</div>
+      <p>Because <i>a</i> ≤ <i>j</i>, these polynomials have degree below <i>N</i>. Each has a different number of factors of 1 ⊕ B. In any nonempty sum the term with the fewest such factors cannot cancel. The equations therefore give a unique solution.</p>
+    </details>
+    <h3>A limit on quantum correlations</h3>
+    <p>Give two walkers independent fair input bits. Each answers with one bit. They win if their answers differ exactly when both inputs are 1. This is the CHSH game.</p>
+    <p>Suppose each walker knows their starting address in a shared coordinate system, can read the full <i>N</i> − 1 jumps and answers using only their own input and record. Require that changing either input leaves the other walker’s complete record statistically unchanged.</p>
+    <p>Each can recover the same starting ring. Its distribution must therefore be independent of both inputs. For any one ring, XOR together the four winning equations. Every local answer appears twice and cancels, while the required outcomes give 1. At least one equation must fail.</p>
+    <p>So these walkers win at most <strong>three times in four</strong>. The result depends on the specified access to the history. It says nothing about the relative cost of classical and quantum computation.</p>
+  </section>
+  <section class="end">
+    <h2>One level higher?</h2>
+    <p>The gap rule gives us a practical test. If you give me the gaps, I can put the bits away and tell you when the next triangle will close.</p>
+    <p>Imagine handing me a map of molecules and their contacts instead. Could I draw the next map without going back to the bits? Two histories with the same map and different successors would settle the question for that choice of map.</p>
+    <p>We know how to draw the molecules. We’re still looking for their equivalent of the gap rule.</p>
+    <h3>Related work</h3>
+    <p>Each 1L update is the three-dot rule of the Ledrappier system, with rows joined end to end around the ring. <a href="https://arxiv.org/abs/1901.10432">Franks and Kra</a> describe that rule and how its rows evolve. <a href="https://imag.umontpellier.fr/~quint/Publications/percoe.pdf">Quint</a> follows paths and ribbons through it, the closest comparison for molecules. Loops on a honeycomb that separate unlike bits appear in the <a href="https://arxiv.org/abs/1707.09335">loop O(<i>n</i>) model</a> and in <a href="https://arxiv.org/abs/1102.3782">Wilson’s XOR-Ising loops</a>. <a href="https://www.sciencedirect.com/science/article/pii/S016727899600259X">Hanson and Crutchfield</a> and <a href="https://csc.ucdavis.edu/~cmg/compmech/pubs/dcs.htm">Rupe and Crutchfield</a> identify moving structures in cellular automata and their interactions. We haven’t found these molecules or their rules of motion described elsewhere. If you have, please <a href="index.html#prior-art">get in touch</a>.</p>
+    <p class="note">The <a href="supplements/README.md">supplements</a> collect the proofs and data behind this page. The <a href="supplements/examples.test.cjs">worked examples</a> can be checked with Node.js. The <a href="supplements/persistence.py">persistence calculation</a> tests the two smallest shapes, and the <a href="molecules/model.js">tracing code</a> builds the paths used in Depth and Travel.</p>
+  </section>
+</main>
+<footer><a href="index.html">← Back to Elixor</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -12,22 +12,24 @@ function startMovie() {
   var godmode = false;
   var defaultSize = 249; // if no query is specified
   var showECA = false; // whether to show an elementary CA for comparison
-  const query = new Uri(window.location.search);
+  const $ = id => document.getElementById(id);
+  const query = new URLSearchParams(window.location.search);
   var settings = getInitialSettings();
   var interiors = settings.interiors;
   var iteration = settings.level;
   var calculation = null;
   if (interiors) {
     fps = 2;
-    $('#interiorStatus').prop('hidden', false);
+    $('interiorStatus').hidden = false;
   }
 
-  const viewer = $('.stage')[0] && createViewer($('.stage')[0]);
+  const stage = document.querySelector('.stage');
+  const viewer = stage && createViewer(stage);
   makeUniverseGrid();
   restoreSetup();
   setupEvents();
-  $('#current').val(settings.size);
-  $('#fps').val(fps);
+  $('current').value = settings.size;
+  $('fps').value = fps;
   updateLink();
   if (paused) drawFrame();
   updateMultiverse();
@@ -50,7 +52,7 @@ function startMovie() {
     variants.forEach(function(variant) {
 
       // Set checkboxes
-      $('#' + variant).prop('checked', settings[variant]);
+      $(variant).checked = settings[variant];
 
       // Create the universe(s)
       if (settings[variant]) {
@@ -65,7 +67,7 @@ function startMovie() {
 
     const rings = multiverse.slice(firstNew);
     if (rings.length) groups.push({size: settings.size, seed: settings.data, rings});
-    $('#godmode').prop('disabled', !groups.length);
+    $('godmode').disabled = !groups.length;
     if (!godmode && showECA) {
       addComparison();
     }
@@ -78,11 +80,11 @@ function startMovie() {
   function addComparison() {
     ECA.size = settings.size;
     resetECA();
-    $('#universes').append('<div class="container comparison"><canvas id="ECA" width="' + settings.size + '" height="' + settings.size + '"></canvas></div>');
+    $('universes').insertAdjacentHTML('beforeend', '<div class="container comparison"><canvas id="ECA" width="' + settings.size + '" height="' + settings.size + '"></canvas></div>');
   }
 
   function updateWall() {
-    $('#addGroup').prop('disabled', !variants.some(key => settings[key]));
+    $('addGroup').disabled = !variants.some(key => settings[key]);
     if (viewer) viewer.compare(groups, removeGroup);
     updateLink();
   }
@@ -97,35 +99,35 @@ function startMovie() {
 
   function setGodMode(enabled) {
     godmode = enabled;
-    $('#addGroup').prop('hidden', !enabled);
-    $('#randomize').prop('textContent', enabled ? 'Randomize all' : 'Randomize');
-    $('#reboot').prop('textContent', enabled ? 'Reboot all' : 'Reboot');
-    $('#universeLabel').prop('textContent', enabled ? 'New ring size' : 'Ring size');
+    $('addGroup').hidden = !enabled;
+    $('randomize').textContent = enabled ? 'Randomize all' : 'Randomize';
+    $('reboot').textContent = enabled ? 'Reboot all' : 'Reboot';
+    $('universeLabel').textContent = enabled ? 'New ring size' : 'Ring size';
     if (enabled) {
-      $('#modeHint').prop('textContent', 'You can now compare universes of different sizes.');
-      $('.comparison').remove();
+      $('modeHint').textContent = 'You can now compare universes of different sizes.';
+      document.querySelectorAll('.comparison').forEach(element => element.remove());
       // Interior playback uses a different clock. Continue with its current
       // ring under the ordinary rule when joining a comparison.
       if (interiors) {
         interiors = false;
-        $('#interiorStatus').prop('hidden', true);
+        $('interiorStatus').hidden = true;
       }
       settings.size = settings.size === 4096 ? 4095 : settings.size + 1;
       settings.data = undefined;
-      $('#current').val(settings.size);
+      $('current').value = settings.size;
       updateWall();
     } else {
-      $('#modeHint').prop('textContent', 'Compare multiple sizes side by side.');
+      $('modeHint').textContent = 'Compare multiple sizes side by side.';
       const first = groups[0];
       if (first) {
         groups.length = 1;
         multiverse = first.rings.slice();
         settings.size = first.size;
         settings.data = first.seed;
-        $('#current').val(first.size);
+        $('current').value = first.size;
         for (const key of variants) {
           settings[key] = first.rings.some(ring => ring.variant === key);
-          $('#' + key).prop('checked', settings[key]);
+          $(key).checked = settings[key];
         }
       }
       if (showECA) {
@@ -140,7 +142,7 @@ function startMovie() {
 
   function addGroup() {
     if (!godmode || !variants.some(key => settings[key])) return;
-    const size = Number($('#current').val());
+    const size = Number($('current').value);
     if (!validSize(size)) return;
     settings.size = size;
     makeUniverseGrid();
@@ -149,9 +151,9 @@ function startMovie() {
   function resetPeriod(message = '') {
     if (calculation) calculation.terminate();
     calculation = null;
-    $('#periodPanel').prop('hidden', interiors || !multiverse.length);
-    $('#periodResult').prop('textContent', message);
-    $('#calculate').prop('textContent', 'Calculate period');
+    $('periodPanel').hidden = interiors || !multiverse.length;
+    $('periodResult').textContent = message;
+    $('calculate').textContent = 'Calculate period';
   }
 
   function calculatePeriod() {
@@ -167,12 +169,12 @@ function startMovie() {
     try {
       const worker = new Worker(url);
       calculation = worker;
-      $('#calculate').prop('textContent', 'Cancel calculation');
-      $('#periodResult').prop('textContent', 'Checking the rings…');
+      $('calculate').textContent = 'Cancel calculation';
+      $('periodResult').textContent = 'Checking the rings…';
       worker.onmessage = ({ data }) => {
         if (worker !== calculation) return;
         if (data.progress) {
-          $('#periodResult').prop('textContent', data.progress);
+          $('periodResult').textContent = data.progress;
           return;
         }
         resetPeriod(data.frames + (data.frames === 1n ? ' frame' : ' frames'));
@@ -221,25 +223,25 @@ function startMovie() {
     settings.size = Number(match[1]);
     variants.forEach((key, i) => {
       settings[key] = match[2][i] === '1';
-      $('#' + key).prop('checked', settings[key]);
+      $(key).checked = settings[key];
     });
     return true;
   }
 
   function restoreSetup() {
-    const draft = query.getQueryParamValue('god');
+    const draft = query.get('god');
     if (draft && !interiors && groups.length) {
       setGodMode(true);
-      for (const spec of query.getQueryParamValues('add')) {
+      for (const spec of query.getAll('add')) {
         if (applySpec(spec) && variants.some(key => settings[key])) makeUniverseGrid();
       }
       applySpec(draft);
-      $('#addGroup').prop('disabled', !variants.some(key => settings[key]));
+      $('addGroup').disabled = !variants.some(key => settings[key]);
     }
-    const speed = query.getQueryParamValue('fps');
+    const speed = query.get('fps');
     if (speed === 'MAX') fps = speed;
     else if (/^([1-9]|[1-5]\d|60)$/.test(speed)) fps = Number(speed);
-    if (query.getQueryParamValue('paused') === null) setPaused(true);
+    if (query.has('paused')) setPaused(true);
     if (viewer) viewer.restore(query);
   }
 
@@ -247,35 +249,46 @@ function startMovie() {
     const first = groups[0];
     const size = godmode ? first.size : settings.size;
     const seed = godmode ? first.seed : settings.data;
-    const uri = new Uri(window.location.href.split(/[?#]/)[0]);
-    uri.addQueryParam('size', size);
+    const uri = shareLink(window.location.href.split(/[?#]/)[0]);
+    uri.add('size', size);
     const selected = variants.filter(key => godmode ?
       first.rings.some(ring => ring.variant === key) : settings[key]);
-    if (!selected.length) uri.addQueryParam('none', null);
+    if (!selected.length) uri.add('none', null);
     else if (selected.length < variants.length)
-      selected.forEach(key => uri.addQueryParam(key, null));
+      selected.forEach(key => uri.add(key, null));
     if (interiors && settings.address !== undefined) {
-      uri.addQueryParam('t', settings.address);
-      uri.addQueryParam('level', settings.level);
-    } else if (seed) uri.addQueryParam('data', seed.join(''));
-    if (interiors) uri.addQueryParam('interiors', null);
-    if (showECA) uri.addQueryParam('ECA', settings.rule);
+      uri.add('t', settings.address);
+      uri.add('level', settings.level);
+    } else if (seed) uri.add('data', seed.join(''));
+    if (interiors) uri.add('interiors', null);
+    if (showECA) uri.add('ECA', settings.rule);
     if (godmode) {
-      uri.addQueryParam('god', movieSpec(settings.size, key => settings[key]));
+      uri.add('god', movieSpec(settings.size, key => settings[key]));
       for (const group of groups.slice(1)) {
-        uri.addQueryParam('add', movieSpec(group.size, key => group.rings.some(r => r.variant === key)));
+        uri.add('add', movieSpec(group.size, key => group.rings.some(r => r.variant === key)));
       }
     }
-    if (fps !== (interiors ? 2 : 30)) uri.addQueryParam('fps', fps);
-    if (paused) uri.addQueryParam('paused', null);
+    if (fps !== (interiors ? 2 : 30)) uri.add('fps', fps);
+    if (paused) uri.add('paused', null);
     if (viewer) viewer.save(uri);
-    $('#share').prop('href', uri.toString());
+    $('share').href = uri.toString();
+  }
+
+  // Builds a query string, writing flags such as ?1l without a value.
+  function shareLink(base) {
+    const parts = [];
+    return {
+      add(key, value) {
+        parts.push(value === null ? key : key + '=' + encodeURIComponent(value).replace(/%2C/g, ','));
+      },
+      toString: () => parts.length ? base + '?' + parts.join('&') : base
+    };
   }
 
   function setPaused(value) {
     paused = value;
-    $('#pause').prop('ariaPressed', String(paused));
-    $('#pause').prop('textContent', paused ? 'Resume' : 'Pause');
+    $('pause').setAttribute('aria-pressed', String(paused));
+    $('pause').textContent = paused ? 'Resume' : 'Pause';
   }
 
   function setupShortcuts() {
@@ -302,7 +315,7 @@ function startMovie() {
       }
       const id = actions.get(key);
       if (!id) return;
-      const control = $('#' + id)[0];
+      const control = $(id);
       if (control.disabled || control.closest('[hidden]')) return;
       event.preventDefault();
       if (!event.repeat || repeatable.has(id)) control.click();
@@ -311,88 +324,65 @@ function startMovie() {
 
   function setupEvents() {
     setupShortcuts();
-    if (viewer) connectShareLink($('#share')[0], updateLink);
+    if (viewer) connectShareLink($('share'), updateLink);
     // History navigation can restore checkbox state without firing a click.
-    const syncGodMode = () => $('#godmode').prop('checked', godmode);
+    const syncGodMode = () => { $('godmode').checked = godmode; };
     syncGodMode();
     window.addEventListener('pageshow', syncGodMode);
 
-    $('#calculate').click(calculatePeriod);
-    $('#addGroup').click(addGroup);
-    $('#prev').click(function() {
-      var val = Number($('#current').val());
-      val--;
+    const current = $('current'), speed = $('fps');
+    on('calculate', calculatePeriod);
+    on('addGroup', addGroup);
+    on('prev', function() {
+      const val = Number(current.value) - 1;
       if (val > 0) {
-        $('#current').val(val);
-        $('#current').blur();
+        current.value = val;
+        applySize(true);
       }
     });
-    $('#next').click(function() {
-      var val = Number($('#current').val());
-      val++;
-      $('#current').val(val);
-      $('#current').blur();
+    on('next', function() {
+      current.value = Number(current.value) + 1;
+      applySize(true);
     });
 
-    $('#current').blur(function(event) {
-      var size = Number($(this).val());
-      if (size === settings.size && event && event.originalEvent) return;
-      if (!validSize(size)) {
-        $(this).val(settings.size);
-        return;
-      }
-      if (size !== settings.size)
-        settings.data = undefined;
-      settings.size = size;
-      if (godmode) return;
-      if (interiors) {
-        iteration = settings.level;
-        if (size !== 249 || !settings['1l'] || settings['1r'] || settings['2l'] || settings['2r']) {
-          interiors = false;
-          $('#interiorStatus').prop('hidden', true);
-        }
-      }
-      cleanUp();
-      updateLink();
-      makeUniverseGrid();
+    // Leaving the field rebuilds only when the size changed. Buttons and Enter
+    // always rebuild, which also restarts the current ring.
+    current.addEventListener('blur', () => applySize(false));
+    current.addEventListener('keyup', function(event) {
+      if (event.key !== 'Enter') return;
+      if (godmode) addGroup();
+      else applySize(true);
     });
 
-    $('#current').keyup(function(e) {
-      if (e.which == 13) {
-        if (godmode) addGroup();
-        else $('#current').blur();
-      }
-    });
-
-    $('#fps').keyup(function(e) {
-      if (e.which == 13) {
-        $('#fps').blur();
-      }
-    });
-
-    $('#fps').blur(function() {
-      const input = String($(this).val()).trim().toUpperCase();
+    function applySpeed() {
+      const input = String(speed.value).trim().toUpperCase();
       const value = Number(input);
       if (input === 'MAX')
         fps = 'MAX';
       else if (Number.isInteger(value) && value >= 1 && value <= 60)
         fps = value;
-      $(this).val(fps);
+      speed.value = fps;
+    }
+    speed.addEventListener('keyup', function(event) {
+      if (event.key !== 'Enter') return;
+      applySpeed();
+      speed.blur();
     });
+    speed.addEventListener('blur', applySpeed);
 
-    $('#slower').click(function() {
+    on('slower', function() {
       fps = fps === 'MAX' ? 60 : Math.max(1, fps - Math.ceil(fps / 3));
-      $('#fps').val(fps);
+      speed.value = fps;
     });
-    $('#faster').click(function() {
+    on('faster', function() {
       fps = fps === 'MAX' || fps === 60 ? 'MAX' : Math.min(60, fps + Math.ceil(fps / 3));
-      $('#fps').val(fps);
+      speed.value = fps;
     });
-    $('#pause').click(function() {
+    on('pause', function() {
       setPaused(!paused);
     });
 
-    $('#randomize').click(function() {
+    on('randomize', function() {
       resetPeriod();
       iteration = 0;
       multiverse.forEach(function(universe) {
@@ -409,7 +399,7 @@ function startMovie() {
       if (paused) drawFrame();
     });
 
-    $('#reboot').click(function() {
+    on('reboot', function() {
       resetPeriod();
       iteration = settings.level;
       multiverse.forEach(function(universe) {
@@ -423,24 +413,53 @@ function startMovie() {
       if (paused) drawFrame();
     });
 
-    $('#godmode').click(function() {
-      setGodMode($(this).is(':checked'));
+    on('godmode', function() {
+      setGodMode($('godmode').checked);
     });
 
-    $('#1l,#1r,#2l,#2r').click(function() {
-      settings[$(this).attr('id')] = $(this).is(':checked');
-      if (!godmode) $('#current').blur();
-      else $('#addGroup').prop('disabled', !variants.some(key => settings[key]));
-    });
+    for (const key of variants) {
+      on(key, function() {
+        settings[key] = $(key).checked;
+        if (!godmode) applySize(true);
+        else $('addGroup').disabled = !variants.some(key => settings[key]);
+      });
+    }
+  }
 
+  function on(id, handler) {
+    $(id).addEventListener('click', handler);
+  }
+
+  function applySize(force) {
+    const field = $('current');
+    const size = Number(field.value);
+    if (size === settings.size && !force) return;
+    if (!validSize(size)) {
+      field.value = settings.size;
+      return;
+    }
+    if (size !== settings.size)
+      settings.data = undefined;
+    settings.size = size;
+    if (godmode) return;
+    if (interiors) {
+      iteration = settings.level;
+      if (size !== 249 || !settings['1l'] || settings['1r'] || settings['2l'] || settings['2r']) {
+        interiors = false;
+        $('interiorStatus').hidden = true;
+      }
+    }
+    cleanUp();
+    updateLink();
+    makeUniverseGrid();
   }
 
   function getInitialSettings() {
     var rv = {};
     const uri = query;
 
-    var queryData = uri.getQueryParamValue('data');
-    var querySize = Number(uri.getQueryParamValue('size'));
+    var queryData = uri.get('data');
+    var querySize = Number(uri.get('size'));
     if (queryData && validSize(queryData.length) && /^[01]+$/.test(queryData)) {
       rv.size = queryData.length;
       rv.data = queryData.split('').map(Number);
@@ -450,7 +469,7 @@ function startMovie() {
       rv.size = defaultSize;
     }
 
-    var queryECA = uri.getQueryParamValue('ECA');
+    var queryECA = uri.get('ECA');
     if (/^\d+$/.test(queryECA) && Number(queryECA) <= 255) {
       showECA = true;
       rv.rule = Number(queryECA);
@@ -460,26 +479,23 @@ function startMovie() {
       ECA.rule = rule;
     }
 
-    // Which universes to show, query string has format 1l&2l, etc., without
-    // assignment
-    var vq = [uri.getQueryParamValue('1l') === null, uri.getQueryParamValue('1r') === null,
-      uri.getQueryParamValue('2l') === null, uri.getQueryParamValue('2r') === null
-    ];
+    // Which universes to show, as bare flags such as ?1l&2l
+    var vq = variants.map(key => uri.has(key));
 
-    // By default we sow all of them
-    if (vq.indexOf(true) === -1 && uri.getQueryParamValue('none') !== null)
+    // By default we show all of them
+    if (vq.indexOf(true) === -1 && !uri.has('none'))
       vq = [true, true, true, true];
 
     rv['1l'] = vq[0];
     rv['1r'] = vq[1];
     rv['2l'] = vq[2];
     rv['2r'] = vq[3];
-    rv.interiors = uri.getQueryParamValue('interiors') === null && rv.size === 249 &&
+    rv.interiors = uri.has('interiors') && rv.size === 249 &&
       rv['1l'] && !rv['1r'] && !rv['2l'] && !rv['2r'] && !showECA;
     rv.level = 0;
     if (rv.interiors && !rv.data) {
-      var t = uri.getQueryParamValue('t');
-      var level = uri.getQueryParamValue('level');
+      var t = uri.get('t');
+      var level = uri.get('level');
       rv.address = /^-?\d{1,120}$/.test(t) ? t : '0';
       rv.level = /^\d{1,5}$/.test(level) ? Number(level) : 0;
       rv.data = startingRow(BigInt(rv.address), rv.level);
@@ -496,7 +512,7 @@ function startMovie() {
     var row = Number(variant[0]);
     var column = variant[1] === 'l' ? 1 : 2;
     var label = variant.toUpperCase() + ' · ' + size + ' bits';
-    $('#universes').append(
+    $('universes').insertAdjacentHTML('beforeend', 
       '<div class="container ' + (column === 1 ? 'left' : 'right') + '" id="container' + index + '" style="grid-area: ' + row + ' / ' + column + '" title="' + label + '">' +
       '<canvas id="universe' + index + '" width="' + size + '" height="' + size + '" aria-label="' + label + '"></canvas></div>'
     );
@@ -506,11 +522,11 @@ function startMovie() {
   function cleanUp() {
     groups.length = 0;
     multiverse = [];
-    $('.container').remove();
+    document.querySelectorAll('.container').forEach(element => element.remove());
   }
 
   function updateECA() {
-    var ctx = $('#ECA')[0].getContext('2d');
+    var ctx = $('ECA').getContext('2d');
     ctx.clearRect(0, 0, ECA.size, ECA.size);
     var y = 0;
     for (var a = 0; a < ECA.size; a++) {
@@ -570,10 +586,10 @@ function startMovie() {
       // of the 249 sweeps that render it.
       if (interiors) {
         var nextRow = inside(universe.data);
-        $('#ordinary').prop('href', '?1l&data=' + universe.data.join(''));
-        $('#iteration').prop('textContent', 'Iteration ' + iteration++);
+        $('ordinary').href = '?1l&data=' + universe.data.join('');
+        $('iteration').textContent = 'Iteration ' + iteration++;
       }
-      const ctx = $('#universe' + universe.index)[0].getContext('2d');
+      const ctx = $('universe' + universe.index).getContext('2d');
       const frame = frameBuffers.get(universe);
       const pixels = frame.data;
       const stride = universe.size * 4;

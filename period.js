@@ -74,7 +74,7 @@ function moviePeriod(rings, report = () => {}) {
   }
 
   // All rings of one width share the same update. In the coordinates
-  // used by circuits/model.js seed(), a row is the prefix XOR of p.
+  // used by stream.js seed(), a row is the prefix XOR of p.
   // One write multiplies p by x^-1. Type 2 undoes a type 1 sweep.
   // Only factors absent from EVERY row can be dropped from the grid.
   const groups = new Map();

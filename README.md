@@ -4,6 +4,9 @@ A world-generator using only XOR. Live demo:
 
 https://eloquence.github.io/elixor/
 
+[Further mathematical analysis (AI-driven)](analysis.html) is an illustrated guide to the main findings.
+The [supplements](supplements/README.md) collect its proofs, tables and the scripts that check them.
+
 **Calculate period** finds the shortest repeating movie loop in frames
 for all the Elixor rings currently on screen, including randomized rings.
 The first guaranteed repeat may be a multiple of the true period.
@@ -24,10 +27,9 @@ Open [index.html](index.html) locally to use all three views offline.
 The entry point is `app.js`. Depth and Travel share the tracing and layout
 code in `molecules/` and run the larger folds in local workers.
 
-Run the JavaScript tests with
-`node --test $(find . -name '*.test.cjs') quantum/root/test.cjs`.
-The independent event search and circuit survey run with
-`python3 circuits/survey.py`.
+Run the JavaScript tests, including the analysis examples, with
+`node --test $(find . -name '*.test.cjs')`. The exact calculations for
+the two smallest molecules run with `python3 -B supplements/persistence.py`.
 
 Different presentation, same idea:
 

@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const { startingRow, stream, inside } = require('../circuits/model.js');
+const { startingRow, stream, inside } = require('../stream.js');
 
 // Load the browser factories in isolation, just as a local worker does.
 function load() {

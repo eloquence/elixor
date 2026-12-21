@@ -204,8 +204,8 @@ function createViewer(stage) {
   watchRatio();
 
   function save(uri) {
-    if (!auto) uri.addQueryParam('zoom', views.map(view => view.zoom).join('.'));
-    if (focus) uri.addQueryParam('focus', views.indexOf(focus) + 1);
+    if (!auto) uri.add('zoom', views.map(view => view.zoom).join('.'));
+    if (focus) uri.add('focus', views.indexOf(focus) + 1);
     // Store fractions of the scroll range so the view adapts to other screens.
     for (const {port} of visible()) {
       const dx = port.scrollWidth - port.clientWidth;
@@ -213,31 +213,31 @@ function createViewer(stage) {
       if (Math.abs(port.scrollLeft - dx / 2) <= 1 && Math.abs(port.scrollTop - dy / 2) <= 1) continue;
       const x = dx ? port.scrollLeft / dx : 0.5;
       const y = dy ? port.scrollTop / dy : 0.5;
-      uri.addQueryParam('pan' + (views.findIndex(v => v.port === port) + 1),
+      uri.add('pan' + (views.findIndex(v => v.port === port) + 1),
         x.toFixed(6) + ',' + y.toFixed(6));
     }
     if (wall.scrollHeight > wall.clientHeight)
-      uri.addQueryParam('scroll', (wall.scrollTop / (wall.scrollHeight - wall.clientHeight)).toFixed(5));
+      uri.add('scroll', (wall.scrollTop / (wall.scrollHeight - wall.clientHeight)).toFixed(5));
   }
 
   function restore(uri) {
-    const scales = (uri.getQueryParamValue('zoom') || '').split('.').map(Number);
+    const scales = (uri.get('zoom') || '').split('.').map(Number);
     if (scales.length === views.length && scales.every(z => Number.isInteger(z) && z >= 1 && z <= levels.at(-1))) {
       auto = false;
       views.forEach((view, i) => { view.zoom = scales[i]; });
     }
-    const selected = views[Number(uri.getQueryParamValue('focus')) - 1];
+    const selected = views[Number(uri.get('focus')) - 1];
     if (selected?.tile) setFocus(selected);
     else layout();
     views.forEach(({port}, i) => {
-      const pan = uri.getQueryParamValue('pan' + (i + 1));
+      const pan = uri.get('pan' + (i + 1));
       if (!pan) return;
       const coords = pan.split(',').map(Number);
       if (coords.length !== 2 || !coords.every(n => n >= 0 && n <= 1)) return;
       port.scrollLeft = coords[0] * (port.scrollWidth - port.clientWidth);
       port.scrollTop = coords[1] * (port.scrollHeight - port.clientHeight);
     });
-    const scroll = Number(uri.getQueryParamValue('scroll'));
+    const scroll = uri.has('scroll') ? Number(uri.get('scroll')) : NaN;
     if (scroll >= 0 && scroll <= 1) wall.scrollTop = scroll * (wall.scrollHeight - wall.clientHeight);
   }
   return {refresh, compare, single, save, restore};
